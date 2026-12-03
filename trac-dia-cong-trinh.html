@@ -98,6 +98,77 @@ sub,sup{line-height:0}
 }
 
 </style>
+<style>
+/* ===== Nâng cấp giao diện (nạp sau style.css) ===== */
+:root{--c4:#c2410c;--c5:#be185d;--c6:#4d7c0f;--soft:rgba(31,95,191,.07)}
+:root[data-theme=dark]{--soft:rgba(110,163,255,.09)}
+html{scroll-behavior:auto}
+body{font-size:16.5px}
+main{min-width:0}
+main h3{font-size:18.5px;margin:26px 0 8px;padding-left:12px;border-left:4px solid var(--accent);color:var(--brand2);line-height:1.35}
+.card h3,.mini h3{border:0;padding:0;margin:0 0 8px;color:var(--ink)}
+main p{margin:10px 0}
+main li{margin:4px 0}
+h2.st{font-size:27px;line-height:1.25;margin-bottom:10px}
+.hero{background:linear-gradient(135deg,#0f3d82,#1f5fbf 55%,#0e8a7d);position:relative;overflow:hidden;padding:32px}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h2{font-size:30px;letter-spacing:.3px}
+.hero .cta{display:inline-block;margin-top:14px;background:#fff;color:#0f3d82;font-weight:700;padding:9px 16px;border-radius:10px;text-decoration:none}
+.card{border-radius:16px}
+.card:has([data-w]){border-top:4px solid var(--brand);background:linear-gradient(180deg,var(--soft),var(--panel) 90px)}
+.card:has([data-w])>h3:before{content:"🧪 "}
+table{border-radius:10px;overflow:hidden}
+tr:nth-child(even) td{background:var(--soft)}
+th{background:rgba(31,95,191,.16);font-weight:700}
+.key{box-shadow:var(--shadow)}
+.fx{font-family:Cambria,"Times New Roman",serif;font-size:20px;text-align:center;background:var(--panel);border:1px dashed var(--brand);border-radius:12px;padding:12px 14px;margin:12px 0;line-height:1.7;overflow-x:auto}
+.fx small{display:block;font:13.5px "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.fr{display:inline-block;vertical-align:middle;text-align:center;line-height:1.25;margin:0 3px}
+.fr>span{display:block;padding:0 5px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.sq{border-top:1.5px solid currentColor;padding:0 3px}
+.sum{background:linear-gradient(135deg,rgba(27,154,91,.13),rgba(31,95,191,.08));border:1px solid rgba(27,154,91,.4);border-radius:14px;padding:14px 18px;margin:26px 0 0}
+.sum b.h{display:block;color:var(--ok);font-size:15px;margin-bottom:4px;letter-spacing:.3px}
+.sum ul{margin:0;padding-left:0;list-style:none}
+.sum li{padding-left:26px;position:relative;margin:5px 0}
+.sum li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}
+.lbar{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.lbar .dots{display:flex;gap:5px}
+.lbar .dots a{width:22px;height:7px;border-radius:5px;background:var(--line);display:block}
+.lbar .dots a.done{background:var(--ok)}
+.lbar .dots a.cur{background:var(--brand);width:34px}
+.search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:14px inherit;margin:10px 0 2px}
+.sres a{display:block;padding:6px 10px;font-size:13px;color:var(--ink);text-decoration:none;border-radius:6px}
+.sres a:hover{background:var(--bg)}
+.sres small{color:var(--muted);display:block}
+details.sol{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:var(--panel);overflow:hidden}
+details.sol>summary{cursor:pointer;padding:11px 16px;font-weight:600;color:var(--brand2);list-style:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary:before{content:"▸ ";color:var(--accent)}
+details.sol[open]>summary:before{content:"▾ "}
+details.sol>div{padding:8px 16px 14px;border-top:1px dashed var(--line)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps>li{counter-increment:s;position:relative;padding:10px 14px 10px 54px;margin:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.steps>li:before{content:counter(s);position:absolute;left:14px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.mini{transition:.15s}
+.mini:hover{box-shadow:var(--shadow)}
+.pill2{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--brand);border:1px solid var(--line);margin-right:6px}
+input[type=range]{accent-color:var(--brand)}
+.res{line-height:1.75}
+.res b{color:var(--brand2)}
+.pager .btn{padding:10px 14px;border-radius:10px;max-width:48%;text-decoration:none}
+.homeprog{height:6px;border-radius:4px;background:var(--bg);overflow:hidden;margin-top:8px}
+.homeprog i{display:block;height:100%;background:var(--ok)}
+.totop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);font-size:18px;display:none;z-index:15}
+.kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+@media(max-width:860px){h2.st{font-size:23px}.fx{font-size:17px}.hero h2{font-size:24px}}
+.lab input[type=range]{min-width:90px}
+.lab:has(input[type=range])>span:first-child{min-width:0!important;flex:0 1 auto}
+.val{min-width:44px;text-align:right}
+
+</style>
 </head>
 <body>
 <div class="topbar"><button class="btn" id="menuBtn">☰ Mục lục</button><b>Trắc địa công trình</b></div>
@@ -125,6 +196,9 @@ window.CHAPTERS.push({
     <div class="mini"><h4>③ Kiểm soát khối lượng</h4>Ví dụ khối lượng đào, đắp trong quá trình xây dựng.</div>
     <div class="mini"><h4>④ Theo dõi sau thi công</h4>Quan trắc độ võng, biến dạng… của công trình đã hoàn thành.</div>
    </div>
+   <h3>Trắc địa đi cùng một công trình như thế nào?</h3>
+   <p>Bấm từng giai đoạn để xem kỹ sư trắc địa làm gì (ghép từ bốn vai trò ở trên).</p>
+   <div data-w="timeline" data-items='[["Khảo sát – thiết kế","Đo vẽ hiện trạng, lập bản đồ/bản vẽ địa hình: cung cấp dữ liệu cơ bản cho thiết kế và lập kế hoạch."],["Chuẩn bị thi công","Lập lưới khống chế trên công trường; chuyển thiết kế từ bản vẽ ra thực địa (bố trí công trình)."],["Trong khi thi công","Duy trì trật tự hình học (vị trí, hướng, cao độ của từng bộ phận) và kiểm soát khối lượng, ví dụ khối lượng đào đắp."],["Hoàn thành","Đo hoàn công: ghi nhận vị trí cuối cùng của công trình và các thay đổi so với thiết kế."],["Khai thác, sử dụng","Quan trắc công trình sau thi công: độ võng, lún, biến dạng…"]]'></div>
    <h3>Trắc địa xuất hiện ở đâu?</h3>
    <ul><li>Quy hoạch đô thị và phân lô đất đai.</li><li>Đường cao tốc, đường sắt và cầu.</li><li>Khai thác mỏ, đường ống dẫn và các dự án dầu khí.</li><li>Công trình thủy lợi như đập và kênh.</li></ul>
    <div class="note"><b>Tóm tắt chương (bốn ý chính)</b>1) Trắc địa = khoa học đo đạc + nghệ thuật biểu diễn. 2) Các khái niệm chính: khảo sát sơ bộ, lưới khống chế, xác định vị trí, đo chi tiết. 3) Luôn cân bằng giữa độ chính xác và tính kinh tế. 4) Dụng cụ hiện đại: máy toàn đạc điện tử, GPS, mô hình số địa hình (DTM).</div>` },
@@ -136,6 +210,8 @@ window.CHAPTERS.push({
     <div class="card"><h3>Trắc địa trắc lượng <span class="tag">Geodetic</span></h3>Xét đến <b>hình dạng thật</b> của Trái Đất. Độ chính xác cao, bao quát <b>khu vực rộng lớn</b>.</div>
     <div class="card"><h3>Trắc địa phẳng <span class="tag">Plane</span></h3>Coi bề mặt trung bình của Trái Đất là <b>mặt phẳng</b>, bỏ qua dạng cầu khi tính khoảng cách và phương ngang.</div>
    </div>
+   <div class="card"><h3>Khi nào được coi mặt đất là phẳng?</h3><p style="margin-top:0">Kéo khoảng cách d và so sánh hai ảnh hưởng của độ cong Trái Đất: lên <b>chiều dài</b> và lên <b>độ cao</b>.</p><div data-w="curv" data-min="1" data-max="100" data-step="1" data-val="10"></div></div>
+   <div class="note"><b>Mở rộng</b>Hai công thức gần đúng dùng trong khung trên (R = 6371 km): độ lệch độ cao ≈ d²/2R, hiệu giữa cung và dây cung ≈ d³/24R². Ở 10 km, chiều dài chỉ sai khoảng 1 mm nhưng độ cao đã sai gần 8 m — vì thế trắc địa phẳng dùng tốt cho vị trí mặt bằng trong phạm vi công trình, còn độ cao thì luôn phải xét mặt thủy chuẩn.</div>
    <div class="key"><b>Ghi nhớ</b>Ngoại trừ trắc địa khống chế, hầu hết các loại trắc địa dưới đây thường làm theo phương pháp trắc địa phẳng. Tuy nhiên có thể dùng phương pháp trắc lượng nếu khảo sát phủ một khu vực rộng hoặc đòi hỏi độ chính xác cao.</div>
    <h3>Theo mục đích: 10 loại trắc địa cụ thể</h3>
    <p>Bấm vào thẻ hoặc dùng bộ lọc để xem từng loại.</p>
@@ -184,7 +260,7 @@ window.CHAPTERS.push({
    </div>
    <div class="card"><h3>Vì sao lưới khống chế giữ sai số không tích lũy?</h3>
    <p style="margin-top:0">So sánh hai cách xác định 10 điểm chi tiết: (đỏ) đo nối tiếp điểm này sang điểm khác; (xanh) mỗi điểm đo độc lập từ lưới khống chế đã có. Mỗi cột là sai số vị trí của điểm đó. Bấm “Mô phỏng lại” nhiều lần để thấy quy luật.</p><div data-w="ctrlnet"></div></div>
-   <div class="note"><b>Mở rộng</b>Hình trên là mô phỏng ngẫu nhiên nhằm minh hoạ ý tưởng “từ tổng thể đến chi tiết” (xem bài cuối chương), không phải số liệu của một loại lưới cụ thể. Lưới khống chế có hai loại theo bản chất: lưới <b>mặt bằng</b> (cho vị trí ngang) và lưới <b>độ cao</b> (cho cao độ, xem Chương 2).</div>` },
+   <div class="note"><b>Mở rộng</b>Hình trên là mô phỏng ngẫu nhiên nhằm minh hoạ ý tưởng “từ tổng thể đến chi tiết” (xem bài cuối chương), không phải số liệu của một loại lưới cụ thể. Lưới khống chế có hai loại theo bản chất: lưới <b>mặt bằng</b> (cho vị trí ngang) và lưới <b>độ cao</b> (cho cao độ, xem Chương 2A và Chương 4).</div>` },
 
   { id: 'don-vi', title: '5. Đơn vị đo lường', html: `
    <p>Trắc địa chỉ có hai loại đại lượng đo chính: <b>chiều dài</b> và <b>góc</b>. Cần thuộc các đơn vị và hệ số quy đổi.</p>
@@ -218,7 +294,7 @@ window.CHAPTERS.push({
    <div class="card"><h3>Máy tính tỷ lệ</h3><div data-w="scaleCalc"></div></div>` },
 
   { id: 'sai-so', title: '7. Lý thuyết sai số', html: `
-   <p>Không có phép đo nào hoàn hảo. Lý thuyết sai số cho ta ngôn ngữ để nói về chất lượng phép đo, phân loại sai số theo nguồn gốc và theo tính chất, rồi biết cách giảm chúng.</p>
+   <p>Không có phép đo nào hoàn hảo. (Phần tính toán định lượng — sai số trung phương, sai số giới hạn — học ở Chương 3.) Lý thuyết sai số cho ta ngôn ngữ để nói về chất lượng phép đo, phân loại sai số theo nguồn gốc và theo tính chất, rồi biết cách giảm chúng.</p>
    <h3>Hai chỉ số chất lượng: chính xác và tinh vi</h3>
    <div class="two">
     <div class="card"><h3>Độ chính xác <span class="tag">Accuracy</span></h3>Mức độ <b>gần nhau giữa giá trị đo được và giá trị “thật”</b>. Giá trị đo càng xa giá trị thật thì độ chính xác càng thấp.</div>
@@ -277,6 +353,7 @@ window.CHAPTERS.push({
    </div>
    <p>Vì biển chiếm phần lớn diện tích, người ta chọn <b>mặt nước biển trung bình</b> để biểu thị hình dạng Trái Đất. Mặt đó gọi là <b>mặt geoid</b>.</p>
    <div class="key"><b>Định nghĩa mặt geoid</b>Là mặt nước biển trung bình, yên tĩnh, <b>xuyên qua các lục địa và hải đảo</b> tạo thành một mặt cong khép kín.</div>
+   <div class="card"><h3>Mặt đất – geoid – ellipsoid</h3><p style="margin-top:0">Ba “mặt” của Trái Đất trên một lát cắt. Kéo điểm P dọc mặt đất để xem độ cao H của nó so với geoid và khoảng chênh N giữa geoid với ellipsoid (bài sau).</p><div data-w="geoidDemo"></div></div>
    <h3>Đặc điểm và công dụng</h3>
    <div class="two"><div class="card"><h3>Đặc điểm</h3><ul><li>Là <b>mặt đẳng thế</b> (thế năng trọng trường bằng nhau tại mọi điểm).</li><li><b>Pháp tuyến trùng với phương dây dọi</b>: tại mỗi điểm, hướng vuông góc với geoid chính là hướng của dây dọi.</li><li><b>Không có phương trình toán học cụ thể.</b></li></ul></div>
    <div class="card"><h3>Công dụng</h3><ul><li>Dùng để <b>xác định độ cao</b> của các điểm trên bề mặt đất.</li></ul></div></div>
@@ -319,6 +396,7 @@ window.CHAPTERS.push({
    <div class="card"><h3>Tra múi theo kinh độ</h3><p style="margin-top:0">Chọn kinh độ hoặc bấm một địa danh. Bảng cho số hiệu múi và kinh tuyến trục theo cả Gauss lẫn UTM (bài UTM phía sau).</p><div data-w="zoneCalc"></div></div>
    <h3>Cách chiếu</h3>
    <ol><li>Cho ellipsoid Trái Đất <b>nội tiếp</b> (tiếp xúc) bên trong một <b>hình trụ ngang</b>; kinh tuyến trục của múi cần chiếu tiếp xúc với mặt trụ.</li><li>Lần lượt chiếu từng múi lên hình trụ.</li><li>Cắt hình trụ theo phương dọc để trải ra <b>mặt phẳng chiếu</b>.</li></ol>
+   <div class="card"><h3>Hình trụ ngang ôm lấy Trái Đất</h3><p style="margin-top:0">Kéo chuột để xoay. Chuyển giữa hai nút để so sánh trụ <b>tiếp xúc</b> (Gauss) với trụ <b>cắt</b> (UTM, học ở bài 6).</p><div data-w="cylinder"></div></div>
    <h3>Đặc điểm của phép chiếu</h3>
    <ul><li>Là phép chiếu <b>hình trụ ngang, đồng góc</b> (bảo toàn góc, không bảo toàn diện tích/độ dài).</li><li>Trên mỗi múi, <b>kinh tuyến trục và xích đạo là hai đường thẳng vuông góc nhau</b>.</li><li>Đoạn thẳng nằm trên kinh tuyến trục <b>không bị biến dạng</b> khoảng cách (k = 1); <b>càng xa kinh tuyến trục thì biến dạng càng lớn</b>, đạt cỡ <b>k = 1,0014</b> ở biên múi.</li></ul>
    <div class="key"><b>Số hiệu chỉnh độ dài do biến dạng của phép chiếu</b><br>ΔS = (y² / 2R²)·S<br>trong đó y là <b>tọa độ y trung bình</b> của hai đầu đoạn thẳng, R = 6371 km, S là chiều dài đoạn thẳng.</div>
@@ -355,7 +433,7 @@ window.CHAPTERS.push({
    <div class="key"><b>Chênh cao (h)</b>Chênh cao giữa hai điểm là <b>hiệu độ cao</b> của điểm này so với điểm kia:<br>h<sub>AB</sub> = H<sub>B</sub> − H<sub>A</sub> &nbsp;·&nbsp; h<sub>BC</sub> = H<sub>C</sub> − H<sub>B</sub><br>⇒ H<sub>B</sub> = H<sub>A</sub> + h<sub>AB</sub> &nbsp;·&nbsp; H<sub>C</sub> = H<sub>B</sub> + h<sub>BC</sub></div>
    <div class="key"><b>Độ cao giả định</b>Là khoảng cách từ điểm đó đến một <b>mặt geoid giả định</b> (một mặt chuẩn tự chọn) tính theo phương dây dọi. Khi khu vực chưa nối được với hệ độ cao quốc gia, ta có thể chọn mặt giả định cho tiện.</div>
    <div class="card"><h3>Độ cao, chênh cao, mặt giả định</h3><p style="margin-top:0">Đổi H<sub>A</sub> và các chênh cao để tính H<sub>B</sub>, H<sub>C</sub>. Kéo “geoid giả định” lên: độ cao giả định đổi nhưng <b>chênh cao không đổi</b>.</p><div data-w="heights"></div></div>
-   <div class="note"><b>Mở rộng</b>Vì chênh cao không phụ thuộc mặt chuẩn nên đo cao (Chương 2) chỉ cần đo chênh cao rồi cộng vào một độ cao khởi tính. Ở Việt Nam, hệ độ cao quốc gia lấy mực nước biển trung bình tại Hòn Dấu (Hải Phòng) làm gốc. Lưu ý: độ cao đọc trực tiếp từ máy thu GNSS thường là độ cao so với ellipsoid, khác độ cao so với geoid một lượng N (độ cao geoid); phải quy đổi mới dùng như độ cao thủy chuẩn.</div>` },
+   <div class="note"><b>Mở rộng</b>Vì chênh cao không phụ thuộc mặt chuẩn nên đo cao (Chương 2A, 2B) chỉ cần đo chênh cao rồi cộng vào một độ cao khởi tính. Ở Việt Nam, hệ độ cao quốc gia lấy mực nước biển trung bình tại Hòn Dấu (Hải Phòng) làm gốc. Lưu ý: độ cao đọc trực tiếp từ máy thu GNSS thường là độ cao so với ellipsoid, khác độ cao so với geoid một lượng N (độ cao geoid); phải quy đổi mới dùng như độ cao thủy chuẩn.</div>` },
 
   { id: 'phuong-vi', title: '8. Góc phương vị và góc định hướng', html: `
    <p>Để định hướng một đoạn thẳng trên mặt đất ta cần một <b>hướng gốc</b> (hướng Bắc) và đo góc <b>theo chiều kim đồng hồ</b> từ hướng gốc đến đoạn thẳng. Tuỳ chọn hướng Bắc nào mà có ba loại góc.</p>
@@ -414,7 +492,7 @@ window.CHAPTERS.push({
 /* Chương 2: Khống chế cao độ */
 window.CHAPTERS = window.CHAPTERS || [];
 window.CHAPTERS.push({
- id: 'c3', num: 2, title: 'Khống chế cao độ',
+ id: 'c3', num: '2A', title: 'Khống chế cao độ',
  blurb: 'Đo cao: khái niệm, thiết bị, hiệu chỉnh máy thủy chuẩn (thử nghiệm hai mốc), nguyên lý và sổ đo cao (Rise & Fall, HPC).',
  sections: [
   { id: 'khai-niem', title: '1. Quy chuẩn và khái niệm khống chế cao độ', html: `
@@ -428,6 +506,7 @@ window.CHAPTERS.push({
    <p><b>Khống chế độ cao</b> gồm các quy trình đo cao khác nhau dùng để xác định cao độ của các điểm quan tâm <b>so với (hoặc thấp hơn) một mốc chuẩn</b> (reference datum).</p>
    <div class="key"><b>Mốc chuẩn thường dùng nhất: mực nước biển trung bình (MSL)</b><br>Không tồn tại một MSL toàn cầu chung, vì nó thay đổi từ nơi này sang nơi khác theo điều kiện địa phương. Do đó điều quan trọng là <b>MSL phải được xác định rõ ràng ở bất cứ nơi nào nó được sử dụng</b>.</div>
    <p>Cao độ của điểm so với mốc chuẩn gọi là <b>cao độ quy chiếu</b> (reduced level, RL), hoặc đơn giản là <b>cao độ</b> của điểm.</p>
+   <div class="card"><h3>Cao độ phụ thuộc mốc chuẩn, chênh cao thì không</h3><p style="margin-top:0">Ba điểm A, B, C trên mặt đất. Kéo thanh cuối cùng để đổi mặt chuẩn (ví dụ dùng một mốc giả định thay cho MSL): mọi cao độ đổi theo, nhưng chênh cao giữa các điểm giữ nguyên — đó là lý do phải nói rõ đang dùng mốc chuẩn nào.</p><div data-w="heights"></div></div>
    <h3>Cao độ dùng vào việc gì?</h3>
    <div class="grid"><div class="mini">Vẽ <b>đường đồng mức</b> trên bản đồ.</div><div class="mini">Thiết kế tối ưu <b>độ dốc</b> của đường bộ, đường sắt hoặc kênh.</div><div class="mini">Mô hình hóa địa hình cho <b>tính khối lượng chính xác</b>.</div></div>
    <p>Nói cách khác, hầu như không có lĩnh vực nào trong xây dựng mà không phụ thuộc vào cao độ tương đối của các điểm trên mặt đất.</p>` },
@@ -442,6 +521,7 @@ window.CHAPTERS.push({
     <div class="mini"><h4 style="color:var(--accent)">Mốc chuẩn (Datum)</h4>Bất kỳ mặt tham chiếu nào dùng để quy chiếu cao độ các điểm. Phổ biến nhất là mực nước biển trung bình (MSL).</div>
    </div>
    <div class="note"><b>Hình 2.1 đọc thế nào?</b>Trong hình: đường thủy chuẩn qua A và đường thủy chuẩn qua B là hai mặt cong; một đường nằm ngang đi qua điểm C cắt các mặt đó. Vì B nằm trên mặt thủy chuẩn của nó, <b>sự chênh lệch cao độ giữa A và B chính là khoảng cách A′B</b> (đo theo phương lực hấp dẫn, từ mặt qua A đến mặt qua B), chứ không phải khoảng cách tới đường nằm ngang.</div>
+   <div class="card"><h3>Đường nằm ngang tách khỏi mặt thủy chuẩn bao nhiêu?</h3><p style="margin-top:0">Kéo khoảng cách ngắm d. Số liệu thật, hình vẽ phóng đại.</p><div data-w="curv" data-min="0.05" data-max="2" data-step="0.05" data-val="0.1"></div></div>
    <div class="note"><b>Mở rộng</b>Hai mặt này lệch nhau rất ít trong tầm ngắm ngắn: chênh lệch giữa mặt phẳng ngang và mặt thủy chuẩn ở khoảng cách d xấp xỉ d²/(2R), với R = 6371 km. Ở d = 100 m chỉ khoảng 0,8 mm; ở d = 1 km khoảng 78 mm. Đó là lý do khi đo cao ta giữ tầm ngắm ngắn và đặt máy giữa hai mia.</div>` },
 
   { id: 'thiet-bi', title: '3. Thiết bị đo cao', html: `
@@ -521,9 +601,406 @@ window.CHAPTERS.push({
 
 </script>
 <script>
+/* Chương 2B: Dụng cụ và phương pháp đo các yếu tố cơ bản */
+window.CHAPTERS = window.CHAPTERS || [];
+window.CHAPTERS.push({
+ id: 'c4', num: '2B', title: 'Dụng cụ và phương pháp đo các yếu tố cơ bản',
+ blurb: 'Đo góc bằng máy kinh vĩ, đo dài bằng thước và thị cự, đo chênh cao hình học và lượng giác.',
+ sections: [
+  { id: 'nguyen-ly-do-goc', title: '1. Nguyên lý đo góc', html: `
+   <p>Ba yếu tố cơ bản mà trắc địa đo ngoài thực địa là <b>góc</b>, <b>chiều dài</b> và <b>chênh cao</b>. Chương này lần lượt xem dụng cụ và cách đo từng yếu tố. Bắt đầu với góc: ta cần phân biệt ba loại góc gắn với một hướng ngắm.</p>
+   <div class="grid">
+    <div class="mini"><h4 style="color:var(--accent)">Góc bằng β</h4>Là góc hợp bởi <b>hình chiếu của 2 hướng ngắm lên mặt phẳng nằm ngang</b>.</div>
+    <div class="mini"><h4 style="color:var(--bad)">Góc đứng V</h4>Là góc hợp bởi <b>hướng ngắm và hình chiếu của nó</b> lên mặt phẳng nằm ngang. Góc đứng có giá trị <b>dương hoặc âm</b>.</div>
+    <div class="mini"><h4 style="color:var(--ok)">Góc thiên đỉnh Z</h4>Là góc hợp bởi <b>hướng thiên đỉnh</b> (thẳng đứng lên trên) và hướng ngắm.</div>
+   </div>
+   <div class="fx">Z = 90° − V</div>
+   <div class="card"><h3>Ba loại góc trong không gian</h3><p style="margin-top:0">Máy đặt tại O ngắm hai điểm A và B ở độ cao khác nhau. Đường đỏ là hướng ngắm thật, đường xanh là hình chiếu của chúng trên mặt phẳng ngang. Kéo các thanh trượt và xoay hình để thấy góc bằng chỉ “sống” trên mặt phẳng ngang.</p><div data-w="angles3d"></div></div>
+   <div class="warn"><b>Hay nhầm</b>Góc bằng <b>không phải</b> góc AOB trong không gian giữa hai tia ngắm; nó là góc A′OB′ giữa hai hình chiếu. Hai điểm A, B dù cao thấp khác nhau thế nào, miễn nằm trên cùng hai mặt phẳng đứng thì góc bằng vẫn vậy.</div>
+   <div class="note"><b>Mở rộng</b>V dương khi hướng ngắm ngước lên trên mặt phẳng ngang (Z &lt; 90°), âm khi chúc xuống (Z &gt; 90°). Nhiều máy điện tử hiển thị trực tiếp Z thay cho V.</div>` },
+
+  { id: 'may-kinh-vi', title: '2. Cấu tạo máy kinh vĩ', html: `
+   <p>Thiết bị đo góc gồm <b>máy kinh vĩ quang học</b>, <b>máy kinh vĩ điện tử</b> và <b>máy toàn đạc điện tử</b>. Dù khác nhau về cách đọc số, chúng đều có chung ba bộ phận chính.</p>
+   <div class="grid">
+    <div class="mini" style="border-top:4px solid #1fa56a"><h4>① Bộ phận định tâm, cân bằng máy</h4>Đưa máy về đúng vị trí trên mốc và đúng tư thế thẳng đứng.</div>
+    <div class="mini" style="border-top:4px solid #3b7de0"><h4>② Bộ phận ngắm</h4>Ống kính để bắt mục tiêu.</div>
+    <div class="mini" style="border-top:4px solid #e8912d"><h4>③ Bộ phận đọc số</h4>Bàn độ ngang, bàn độ đứng và cơ cấu đọc số.</div>
+   </div>
+   <div class="card"><h3>Sơ đồ máy kinh vĩ</h3><div data-w="theoParts"></div></div>
+   <h3>Bộ phận định tâm, cân bằng</h3>
+   <ol class="steps">
+    <li><b>Định tâm</b> (bằng dây dọi, dọi tâm quang học hoặc dọi tâm laser). <i>Mục đích:</i> đưa trục chính LL của máy đi qua tâm mốc. <i>Thực hiện:</i> thay đổi vị trí chân ba cho đến khi trục chính qua tâm mốc. <i>Lưu ý:</i> sau khi đã định tâm xong, <b>không được thay đổi vị trí của chân ba nữa</b>.</li>
+    <li><b>Cân bằng sơ bộ</b> bằng <b>thủy bình tròn</b>: nâng, hạ chân ba cho đến khi bọt thủy tròn vào giữa.</li>
+    <li><b>Cân bằng chính xác</b> bằng <b>thủy bình dài</b>: điều chỉnh 3 ốc cân ở đế máy cho đến khi bọt thủy vào giữa.</li>
+   </ol>
+   <div class="card"><h3>Thử cân bằng máy</h3><p style="margin-top:0">Vòng tròn là ống thủy tròn nhìn từ trên xuống, ba chấm xanh là ba điểm tựa (ba chân máy hoặc ba ốc cân). Hãy kéo ba thanh trượt để đưa bọt khí vào vòng giữa.</p><div data-w="levelUp"></div></div>
+   <h3>Bộ phận ngắm: ống kính</h3>
+   <ul><li>Gồm một hệ <b>3 thấu kính</b>: vật kính, thị kính, kính điều quang.</li>
+   <li><b>Hệ số phóng đại</b> V<sup>x</sup> = f<sub>v</sub> / f<sub>m</sub>, trong đó f<sub>v</sub> là tiêu cự vật kính, f<sub>m</sub> là tiêu cự thị kính. Nó cho biết ảnh của vật được phóng to bao nhiêu lần khi quan sát bằng ống kính.</li>
+   <li><b>Màng chữ thập</b>: dùng để bắt chính xác mục tiêu, gồm <b>1 chỉ đứng và 3 chỉ ngang</b>: chỉ trên, chỉ giữa, chỉ dưới.</li></ul>
+   <div class="card"><h3>Hệ số phóng đại</h3><div data-w="magni"></div></div>
+   <p>Trên ống kính có <b>3 trục cơ bản</b>:</p>
+   <div class="tw"><table><tr><th>Trục</th><th>Định nghĩa</th></tr><tr><td><b>Trục ngắm</b></td><td>Đường nối quang tâm kính vật và giao điểm dây chữ thập</td></tr><tr><td><b>Trục quang học</b></td><td>Đường nối quang tâm kính vật và quang tâm kính mắt</td></tr><tr><td><b>Trục hình học</b></td><td>Trục đối xứng của ống kính</td></tr></table></div>
+   <h3>Bộ phận đọc số</h3>
+   <div class="tw"><table><tr><th>Bàn độ</th><th>Dùng để</th><th>Giá trị số đọc</th></tr><tr><td><b>Bàn độ ngang</b></td><td>Trị số đọc phục vụ tính góc bằng</td><td>0° ÷ 360°</td></tr><tr><td><b>Bàn độ đứng</b></td><td>Trị số đọc phục vụ tính góc đứng</td><td>0° ÷ 360° hoặc 0° ÷ ±60°</td></tr></table></div>
+   <div class="note"><b>Mở rộng</b>Ba chỉ ngang không chỉ để ngắm: chỉ trên và chỉ dưới còn dùng để đo khoảng cách (xem bài 6 về thị cự), chỉ giữa để đọc số mia khi đo cao.</div>` },
+
+  { id: 'do-goc-don-gian', title: '3. Đo góc bằng theo phương pháp đo đơn giản', html: `
+   <p>Phương pháp đo đơn giản áp dụng khi <b>tại trạm máy chỉ có 2 hướng ngắm</b>. Nếu tại trạm máy có nhiều hơn 2 hướng ngắm thì dùng <b>phương pháp đo toàn vòng</b>.</p>
+   <div class="key"><b>Một lần đo góc đơn giản gồm 2 nửa lần đo</b>• Nửa lần đo <b>thuận kính</b>: bàn độ đứng (BĐĐ) nằm bên <b>trái</b> người đo.<br>• Nửa lần đo <b>đảo kính</b>: bàn độ đứng nằm bên <b>phải</b> người đo.</div>
+   <h3>Trình tự đo góc tại trạm 1, ngắm hai điểm 2 và 3</h3>
+   <ol class="steps">
+    <li><b>Thuận kính:</b> ngắm điểm 2, đọc số bàn độ ngang được <b>a₁</b>. Ví dụ a₁ = 20°10′00″.</li>
+    <li>Quay máy <b>theo chiều kim đồng hồ</b> ngắm điểm 3, đọc số được <b>b₁</b>. Ví dụ b₁ = 80°20′10″.<br>Góc bằng trong nửa lần đo thuận kính: <b>β′ = b₁ − a₁</b> = 60°10′10″.</li>
+    <li><b>Đảo kính</b>, ngắm lại <b>điểm 3</b>, đọc số được <b>b₂</b>. Ví dụ b₂ = 260°20′16″.</li>
+    <li>Quay máy theo chiều kim đồng hồ ngắm điểm 2, đọc số được <b>a₂</b>. Ví dụ a₂ = 200°10′10″.<br>Góc bằng trong nửa lần đo đảo kính: <b>β″ = b₂ − a₂</b> = 60°10′06″.</li>
+    <li><b>Kiểm tra</b> (điều kiện lý thuyết): nếu giá trị góc giữa 2 nửa lần đo chênh lệch <b>không quá 30″</b> thì kết quả đo đạt.</li>
+    <li><b>Kết quả</b> một lần đo đơn giản: β = (b₂ − a₂ + b₁ − a₁)/2.</li>
+   </ol>
+   <div class="fx">β = <span class="fr"><span>(b₁ − a₁) + (b₂ − a₂)</span><span>2</span></span><small>Với ví dụ trên: β = (60°10′10″ + 60°10′06″)/2 = 60°10′08″; hai nửa lần đo lệch 4″ ≤ 30″ nên đạt.</small></div>
+   <div class="card"><h3>Sổ đo góc tương tác</h3><p style="margin-top:0">Bốn số đọc của ví dụ đã điền sẵn. Hãy sửa thử một số đọc (ví dụ đổi b₂ thành 260 21 00) để xem khi nào phép đo bị loại.</p><div data-w="angleSet"></div></div>
+   <div class="warn"><b>Hay nhầm</b>Khi đảo kính, số đọc cùng một hướng thay đổi khoảng 180° (20°10′ → 200°10′). Đó là bình thường. Nếu hiệu b − a ra số âm (do số đọc vượt qua vạch 0°/360°) thì cộng thêm 360°.</div>
+   <div class="note"><b>Vì sao phải đo cả hai vị trí bàn độ? (Mở rộng)</b>Một số sai số của máy làm số đọc thuận kính lệch về một phía và số đọc đảo kính lệch về phía ngược lại với cùng độ lớn; lấy trung bình hai nửa lần đo thì chúng triệt tiêu. Bài sau nói rõ hơn.</div>` },
+
+  { id: 'sai-so-may-kinh-vi', title: '4. Các nguồn sai số của máy kinh vĩ', html: `
+   <p>Máy kinh vĩ không bao giờ hoàn hảo. Hai sai số của máy thường được nhắc đến gắn với hai loại góc đo:</p>
+   <div class="two">
+    <div class="card"><h3>Khi đo góc bằng: sai số 2C</h3><b>Nguyên nhân:</b> trục ngắm của ống kính <b>không vuông góc với trục quay của ống kính</b>. Trục ngắm thực tế lệch khỏi trục ngắm lý thuyết một góc nhỏ C.</div>
+    <div class="card"><h3>Khi đo góc đứng: sai số MO</h3><b>Nguyên nhân:</b> <b>đường vạch chuẩn trên bàn độ đứng không nằm ngang</b>; nó lệch khỏi đường nằm ngang một góc MO.</div>
+   </div>
+   <div class="card"><h3>Vì sao đo thuận – đảo kính khử được 2C?</h3><p style="margin-top:0">Giả sử hướng thật là 45°00′00″ và trục ngắm lệch một góc c. Kéo thanh trượt và xem trung bình của hai vị trí bàn độ.</p><div data-w="faceAvg"></div></div>
+   <div class="note"><b>Mở rộng</b>Mô hình trong khung trên đã đơn giản hoá (tia ngắm nằm ngang). Ý chính: sai số 2C đổi dấu khi đảo kính nên trung bình của hai nửa lần đo không còn chứa nó. Tương tự, MO được xác định và loại trừ nhờ đọc bàn độ đứng ở cả hai vị trí thuận – đảo kính. Đây là lý do quy trình đo góc luôn có đủ hai nửa lần đo.</div>
+   <div class="key"><b>Ghi nhớ</b>2C ↔ đo góc bằng ↔ trục ngắm không vuông góc trục quay ống kính.<br>MO ↔ đo góc đứng ↔ vạch chuẩn bàn độ đứng không nằm ngang.</div>` },
+
+  { id: 'do-dai-bang-thuoc', title: '5. Nguyên lý đo dài và đo dài bằng thước', html: `
+   <p>Giữa hai điểm trên mặt đất có <b>hai</b> khoảng cách khác nhau; nhầm lẫn giữa chúng là lỗi rất phổ biến.</p>
+   <div class="two">
+    <div class="card"><h3>Khoảng cách ngang S<sub>ij</sub></h3>Khoảng cách nối giữa <b>2 hình chiếu</b> của 2 điểm đó lên mặt phẳng nằm ngang.</div>
+    <div class="card"><h3>Khoảng cách nghiêng D<sub>ij</sub></h3>Khoảng nối <b>trực tiếp</b> giữa 2 điểm đó.</div>
+   </div>
+   <div class="note"><b>Mở rộng</b>Bản đồ và tọa độ luôn dùng khoảng cách ngang. Nếu biết góc đứng V của đoạn thẳng: S = D·cos V (đã gặp ở Chương 1A, bài “Các phép đo cơ bản”).</div>
+   <h3>Đo dài bằng thước</h3>
+   <p><b>Mục tiêu:</b> dùng thước để xác định khoảng cách giữa 2 điểm trên mặt đất. <b>Dụng cụ:</b> thước dây (20 m ÷ 50 m), 2 sào tiêu, bộ thẻ 11 cây. Các loại thước: <span class="tag">thước nhựa</span><span class="tag">thước vải</span><span class="tag">thước thép</span><span class="tag">thước invar</span></p>
+   <ol class="steps">
+    <li><b>Định hướng đường thẳng:</b> dựng sào tiêu ở hai đầu A, B (và các điểm trung gian) để các đoạn thước nằm trên cùng một đường thẳng AB.</li>
+    <li><b>Đo từng đoạn thước</b>, giữ thước <b>nằm ngang</b> (trên đất dốc phải nâng một đầu thước và chiếu điểm xuống đất) để cộng lại được khoảng cách ngang S<sub>AB</sub>.</li>
+    <li><b>Mỗi cạnh phải đo 2 lần:</b> đo đi A → B (S<sub>đi</sub>) và đo về B → A (S<sub>về</sub>).</li>
+    <li><b>Kiểm tra</b> sai số tương đối giữa hai lần đo rồi lấy trung bình.</li>
+   </ol>
+   <div class="fx"><span class="fr"><span>ΔS</span><span>S<sub>TB</sub></span></span> ≤ <span class="fr"><span>1</span><span>2000</span></span> (đất bằng phẳng) &nbsp;&nbsp;&nbsp; <span class="fr"><span>ΔS</span><span>S<sub>TB</sub></span></span> ≤ <span class="fr"><span>1</span><span>1000</span></span> (đất dốc)<small>ΔS = |S<sub>đi</sub> − S<sub>về</sub>|, S<sub>TB</sub> = (S<sub>đi</sub> + S<sub>về</sub>)/2</small></div>
+   <div class="card"><h3>Kiểm tra đo đi – đo về</h3><div data-w="tapeCheck"></div></div>
+   <h3>Độ chính xác và ứng dụng</h3>
+   <ul><li>Đo dài bằng <b>thước thép thông thường</b>: độ chính xác khoảng <b>1/1000 ÷ 1/2000</b>.</li><li>Có dùng <b>lực căng</b> tại hai đầu thước và <b>thủy bình dài</b>: đạt khoảng <b>1/5000 ÷ 1/10.000</b>.</li><li><b>Ứng dụng:</b> đo khoảng cách giữa các điểm khống chế đo vẽ đường chuyền kinh vĩ, hoặc các phép đo dài với khoảng cách ngắn.</li></ul>` },
+
+  { id: 'thi-cu', title: '6. Đo dài bằng máy kinh vĩ và mia (thị cự)', html: `
+   <p><b>Mục tiêu:</b> dùng <b>chỉ lượng cự</b> (chỉ trên và chỉ dưới của màng chữ thập) trên ống kính máy kinh vĩ và mia để xác định <b>khoảng cách ngang</b> giữa 2 điểm trên thực địa, mà không cần kéo thước.</p>
+   <h3>Phương pháp đo</h3>
+   <ol class="steps"><li>Đặt máy kinh vĩ tại A.</li><li>Dựng mia thẳng đứng tại B.</li><li>Quay ống kính ngắm về mia, đọc số <b>chỉ trên CT</b>, <b>chỉ giữa CG</b>, <b>chỉ dưới CD</b> và <b>góc đứng V</b>.</li></ol>
+   <div class="fx">S<sub>AB</sub> = k · n · cos²V<small>k = 100 là hằng số nhân của máy &nbsp;·&nbsp; n = CT − CD &nbsp;·&nbsp; V là góc đứng (đọc trên bàn độ đứng của máy kinh vĩ)</small></div>
+   <div class="card"><h3>Máy tính thị cự</h3><p style="margin-top:0">Nhập ba số đọc trên mia và góc đứng. Khung này tính luôn chênh cao theo phương pháp lượng giác (dùng ở bài 8).</p><div data-w="stadia"></div></div>
+   <div class="check"><b>Ví dụ nhanh</b>CT = 1,800; CD = 1,200; V = 5° ⇒ n = 0,600 m; cos²5° = 0,9924 ⇒ S = 100 × 0,600 × 0,9924 = <b>59,54 m</b>. Khi tia ngắm nằm ngang (V = 0) thì đơn giản S = 100·n = 60 m: mỗi 1 cm trên mia ứng với 1 m ngoài thực địa.</div>
+   <p><b>Ứng dụng:</b> xác định khoảng cách giữa điểm trạm máy với các <b>điểm chi tiết</b> khi đo chi tiết phục vụ công tác thành lập bản đồ.</p>
+   <div class="note"><b>Mở rộng</b>Vì sao có cos²V? Khi ống kính nghiêng góc V, mia đứng không vuông góc với tia ngắm nên đoạn n “hiệu dụng” chỉ còn n·cosV, cho khoảng cách nghiêng D = k·n·cosV; quy về ngang nhân thêm cosV nữa. Do đọc mia chỉ tới milimét mà k = 100, sai 1 mm trên mia đã thành 10 cm ngoài thực địa — phương pháp nhanh nhưng độ chính xác thấp, chỉ hợp cho điểm chi tiết.</div>` },
+
+  { id: 'do-cao-hinh-hoc', title: '7. Đo chênh cao hình học', html: `
+   <p>Dụng cụ đo chênh cao là <b>máy thủy bình</b> (còn gọi là máy thủy chuẩn, nivô), gồm ba nhóm: <span class="tag">thủy bình không tự động</span><span class="tag">thủy bình tự động</span><span class="tag">thủy bình điện tử</span>. Đo cao hình học dựa vào <b>tia ngắm nằm ngang</b> của máy, và có hai cách đặt máy.</p>
+   <div class="two">
+    <div class="card"><h3>Đo cao hình học phía trước</h3>Máy đặt tại A, đo chiều cao máy i<sub>a</sub>; mia dựng tại B. Ngắm mia đọc CT, CG, CD.<div class="fx">h<sub>AB</sub> = i<sub>a</sub> − l<sub>b</sub><small>l<sub>b</sub> là số đọc chỉ giữa (CG) trên mia tại B</small></div></div>
+    <div class="card"><h3>Đo cao hình học từ giữa</h3>Máy đặt ở <b>khoảng giữa</b> hai điểm, dựng 2 mia tại 2 điểm cần đo. Mia tại A là <b>mia sau</b>, tại B là <b>mia trước</b>. Ngắm mia sau đọc CT, CG (l<sub>a</sub>), CD; ngắm mia trước đọc CT, CG (l<sub>b</sub>), CD.<div class="fx">h<sub>AB</sub> = l<sub>a</sub> − l<sub>b</sub></div></div>
+   </div>
+   <div class="key"><b>Kết luận quan trọng</b>Trong 2 cách đo của phương pháp đo cao hình học, <b>đo cao hình học từ giữa cho độ chính xác xác định chênh cao tốt hơn</b>.</div>
+   <div class="card"><h3>So sánh hai cách đặt máy</h3><p style="margin-top:0">Chọn cách đo, đặt chênh cao thật và cho trục ngắm bị nghiêng một chút. Ở cách “từ giữa”, hãy thử kéo hai khoảng cách bằng nhau rồi lệch nhau để thấy sai số biến mất và xuất hiện.</p><div data-w="geoLevel"></div></div>
+   <div class="note"><b>Vì sao đo từ giữa tốt hơn? (Mở rộng)</b>Nếu trục ngắm không thật nằm ngang, số đọc trên mia sai một lượng tỉ lệ với khoảng cách từ máy đến mia. Khi máy ở giữa, hai số đọc l<sub>a</sub>, l<sub>b</sub> sai <b>bằng nhau</b> nên hiệu l<sub>a</sub> − l<sub>b</sub> không bị ảnh hưởng; ảnh hưởng độ cong Trái Đất cũng triệt tiêu theo cách đó. Ngoài ra cách đo phía trước còn phải đo chiều cao máy i bằng thước, kém chính xác hơn đọc mia. Chi tiết ghi sổ và kiểm tra tuyến đo cao xem Chương 2A.</div>` },
+
+  { id: 'do-cao-luong-giac', title: '8. Đo chênh cao lượng giác', html: `
+   <p>Khi địa hình dốc, đo cao hình học phải chuyển rất nhiều trạm máy. Đo cao lượng giác dùng <b>tia ngắm nghiêng</b> của máy kinh vĩ hoặc toàn đạc điện tử nên đo được chênh cao lớn chỉ với một trạm máy.</p>
+   <ol class="steps"><li>Đặt máy kinh vĩ (hoặc toàn đạc điện tử) tại một điểm, <b>đo chiều cao máy i</b>.</li><li>Dựng mia (hoặc gương) tại điểm còn lại.</li><li>Quay ống kính ngắm về mia, đọc CT, CG (l), CD và <b>góc đứng V</b>.</li></ol>
+   <div class="fx">h<sub>AB</sub> = S<sub>AB</sub> · tgV + i − l<small>S<sub>AB</sub> = 100·(CT − CD)·cos²V là khoảng cách ngang (thị cự) &nbsp;·&nbsp; i: chiều cao máy &nbsp;·&nbsp; l: số đọc chỉ giữa</small></div>
+   <div class="card"><h3>Tính chênh cao lượng giác</h3><p style="margin-top:0">Thử đổi dấu góc đứng V (ngắm lên / ngắm xuống), và đổi chiều cao máy i để thấy từng số hạng đóng góp thế nào.</p><div data-w="stadia"></div></div>
+   <div class="check"><b>Đọc công thức bằng hình</b>Từ A đi lên chiều cao máy <b>+i</b> tới trục quay ống kính; theo tia ngắm lên/xuống thêm <b>S·tgV</b> tới điểm ngắm trên mia; từ điểm ngắm đi xuống chân mia <b>−l</b> thì tới B. Cộng ba đoạn lại được h<sub>AB</sub>.</div>
+   <p><b>Ứng dụng:</b> phương pháp đo cao lượng giác <b>chỉ áp dụng khi xác định độ cao điểm độ cao đo vẽ hoặc điểm đo chi tiết</b>.</p>
+   <div class="tw"><table><tr><th></th><th>Đo cao hình học</th><th>Đo cao lượng giác</th></tr><tr><td>Dụng cụ</td><td>Máy thủy bình + mia</td><td>Máy kinh vĩ / toàn đạc + mia (gương)</td></tr><tr><td>Tia ngắm</td><td>Nằm ngang</td><td>Nghiêng góc V</td></tr><tr><td>Công thức</td><td>h = l<sub>a</sub> − l<sub>b</sub> (từ giữa)</td><td>h = S·tgV + i − l</td></tr><tr><td>Dùng cho</td><td>Lưới khống chế độ cao</td><td>Điểm độ cao đo vẽ, điểm chi tiết</td></tr></table></div>
+   <div class="note"><b>Mở rộng</b>Đo cao lượng giác kém chính xác hơn vì chênh cao phụ thuộc cả sai số khoảng cách, sai số góc đứng (gồm MO) và sai số đo chiều cao máy; bù lại rất nhanh trên địa hình dốc.</div>` }
+ ]
+});
+
+</script>
+<script>
+/* Chương 3: Sai số trong đo đạc */
+window.CHAPTERS = window.CHAPTERS || [];
+window.CHAPTERS.push({
+ id: 'c5', num: 3, title: 'Sai số trong đo đạc',
+ blurb: 'Các loại phép đo, ba loại sai số, sai số trung phương, sai số giới hạn, sai số tương đối và sai số của hàm trị đo.',
+ sections: [
+  { id: 'cac-phep-do', title: '1. Các phép đo trong trắc địa', html: `
+   <p>Chương 1A đã giới thiệu sai số ở mức khái niệm. Chương này đi vào <b>định lượng</b>: làm sao chấm điểm một dãy kết quả đo bằng con số. Trước hết cần gọi đúng tên các kiểu phép đo.</p>
+   <h3>Theo cách có được kết quả</h3>
+   <div class="two">
+    <div class="card"><h3>Đo trực tiếp</h3>Đem <b>so sánh đại lượng cần xác định với đơn vị đo</b> (dụng cụ đo).<br><i>Ví dụ:</i> kéo thước đo một cạnh; đọc góc trên bàn độ.</div>
+    <div class="card"><h3>Đo gián tiếp</h3><b>Tính</b> đại lượng cần xác định thông qua các đại lượng đo trực tiếp bằng một <b>quan hệ hàm số</b> nào đó.<br><i>Ví dụ:</i> S = k·n·cos²V; h = S·tgV + i − l; diện tích = a·b.</div>
+   </div>
+   <div class="card"><h3>Trực tiếp hay gián tiếp? Lọc theo nhóm để đối chiếu</h3><div data-w="filtercards" data-items='[["Kéo thước đo chiều dài một cạnh","So trực tiếp với thước.","Đo trực tiếp"],["Đọc số bàn độ ngang khi ngắm một hướng","Đọc trên dụng cụ đo.","Đo trực tiếp"],["Đọc số chỉ giữa trên mia","Đọc trên dụng cụ đo.","Đo trực tiếp"],["Góc bằng β = b − a","Tính từ hai số đọc bàn độ.","Đo gián tiếp"],["Chênh cao h = lₐ − l_b","Tính từ hai số đọc mia.","Đo gián tiếp"],["Khoảng cách thị cự S = k·n·cos²V","Tính từ CT, CD và góc đứng.","Đo gián tiếp"],["Diện tích thửa đất F = a·b","Tính từ hai cạnh đo được.","Đo gián tiếp"]]'></div></div>
+   <h3>Theo điều kiện đo</h3>
+   <div class="two">
+    <div class="card"><h3>Đo cùng độ chính xác</h3>Các kết quả đo lặp được tiến hành với <b>cùng một người đo, cùng dụng cụ đo và cùng điều kiện ngoại cảnh</b> như nhau.</div>
+    <div class="card"><h3>Đo khác độ chính xác</h3>Các kết quả đo lặp được tiến hành với <b>khác người đo, hoặc khác thiết bị đo, hoặc khác điều kiện ngoại cảnh</b>.</div>
+   </div>
+   <h3>Theo số lượng phép đo</h3>
+   <div class="two">
+    <div class="card"><h3>Đo vừa đủ</h3>Số lượng đo vừa đủ là số lần đo để <b>biết được giá trị</b> của đại lượng. Với từng đại lượng riêng biệt, <b>kết quả đo lần đầu tiên</b> là số lượng đo vừa đủ.</div>
+    <div class="card"><h3>Đo thừa</h3>Số lượng đo <b>nhiều hơn vừa đủ</b>. Khi đo lặp một đại lượng n lần thì <b>n − 1</b> lần là số lượng đo thừa.</div>
+   </div>
+   <div class="key"><b>Vì sao phải đo thừa?</b>Một lần đo cho ta giá trị nhưng không cho biết nó đáng tin đến đâu. Đo thừa giúp <b>phát hiện sai số nhầm lẫn</b>, <b>nâng cao độ chính xác</b> (lấy trung bình) và <b>đánh giá được độ chính xác</b> của kết quả. Ví dụ: đo 3 góc của tam giác dù chỉ cần 2 góc — góc thứ ba là trị đo thừa cho phép kiểm tra tổng 180°.</div>
+   <div class="note"><b>Liên hệ</b>Đo đi – đo về một cạnh, đo thuận kính – đảo kính một góc, khép tuyến đo cao về mốc đã biết… đều là các dạng đo thừa bạn đã gặp ở Chương 2A, 2B.</div>` },
+
+  { id: 'ba-loai-sai-so', title: '2. Sai số của kết quả đo và ba loại sai số', html: `
+   <p>Sai số là độ lệch giữa giá trị đo và giá trị “đúng”. Tuỳ việc có biết giá trị thực hay không mà có hai cách tính độ lệch.</p>
+   <div class="two">
+    <div class="card"><h3>Biết trước giá trị thực X</h3>x<sub>i</sub>: giá trị đo lần thứ i.<div class="fx">Δ<sub>i</sub> = x<sub>i</sub> − X</div>Δ<sub>i</sub> là <b>sai số thực</b> của lần đo thứ i (i = 1 ÷ n).</div>
+    <div class="card"><h3>Chưa biết giá trị thực</h3>X<sub>TB</sub>: <b>giá trị xác suất nhất</b> của đại lượng (trị trung bình).<div class="fx">v<sub>i</sub> = x<sub>i</sub> − X<sub>TB</sub></div>v<sub>i</sub> là <b>sai số xác suất nhất</b> của lần đo thứ i.</div>
+   </div>
+   <h3>Sai số được chia thành 3 loại</h3>
+   <div class="grid">
+    <div class="mini"><h4 style="color:var(--bad)">1. Sai số nhầm lẫn</h4>Sinh ra do <b>người đo thiếu cẩn thận</b>. Có thể <b>phát hiện nếu đo lặp ít nhất 1 lần</b>.</div>
+    <div class="mini"><h4 style="color:var(--accent)">2. Sai số hệ thống</h4>Sinh ra do <b>tật của người đo</b>, do <b>dụng cụ đo chưa hoàn chỉnh</b> hoặc do <b>điều kiện ngoại cảnh thay đổi theo quy luật</b>. Có <b>giá trị và dấu không đổi</b>, lặp đi lặp lại trong các lần đo.<br><b>Khắc phục:</b> kiểm nghiệm và điều chỉnh dụng cụ đo; dùng phương pháp đo thích hợp; tính số hiệu chỉnh vào kết quả đo.</div>
+    <div class="mini"><h4 style="color:var(--brand)">3. Sai số ngẫu nhiên</h4>Sinh ra từ kết quả <b>tác động qua lại của nhiều nguồn sai số khác nhau</b>. Có <b>giá trị và dấu không thể xác định trước</b>.</div>
+   </div>
+   <div class="note"><b>Liên hệ thực tế</b>Đo thuận – đảo kính để khử 2C, đặt máy thủy bình giữa hai mia để khử sai số trục ngắm chính là “dùng phương pháp đo thích hợp” để loại sai số hệ thống. Sau khi đã loại nhầm lẫn và hệ thống, phần còn lại trong kết quả đo chỉ là sai số ngẫu nhiên — đối tượng của các công thức đánh giá độ chính xác ở bài sau.</div>
+   <h3>Bốn tính chất của sai số ngẫu nhiên</h3>
+   <div class="grid">
+    <div class="mini"><h4>① Giới hạn</h4>Trong điều kiện đo đạc xác định, sai số ngẫu nhiên <b>không vượt quá một giới hạn</b> nhất định.</div>
+    <div class="mini"><h4>② Tập trung</h4>Sai số có <b>giá trị tuyệt đối càng nhỏ thì số lần xuất hiện càng nhiều</b>.</div>
+    <div class="mini"><h4>③ Đối xứng</h4>Các sai số có giá trị tuyệt đối bằng nhau nhưng <b>trái dấu</b> thì số lần xuất hiện <b>ngang nhau</b>.</div>
+    <div class="mini"><h4>④ Bù trừ</h4>Số <b>trung bình cộng</b> của các sai số ngẫu nhiên <b>tiến về 0</b> khi số lần đo tăng lên vô hạn.</div>
+   </div>
+   <div class="fx">lim<sub>n→∞</sub> <span class="fr"><span>[Δ]</span><span>n</span></span> = 0<small>[Δ] là ký hiệu tổng Δ₁ + Δ₂ + … + Δ<sub>n</sub></small></div>
+   <div class="card"><h3>Nhìn thấy bốn tính chất</h3><p style="margin-top:0">Mỗi lần bấm “Đo lại” máy mô phỏng n lần đo chỉ có sai số ngẫu nhiên và vẽ biểu đồ số lần xuất hiện theo giá trị sai số. Kéo n từ 20 lên 3000 để thấy hình chuông hiện rõ dần và trung bình tiến về 0.</p><div data-w="randProps"></div></div>
+   <div class="note"><b>Mở rộng</b>Đường cong cam là phân bố chuẩn (hình chuông Gauss) mà sai số ngẫu nhiên tuân theo; theo đó khoảng 68% sai số nằm trong ±m và khoảng 95% nằm trong ±2m — cơ sở của “sai số giới hạn” ở bài sau.</div>` },
+
+  { id: 'sai-so-trung-phuong', title: '3. Sai số trung phương và sai số giới hạn', html: `
+   <p>Để nói “dãy đo này chính xác đến đâu” bằng <b>một con số</b>, người ta dùng <b>sai số trung phương một lần đo m</b>: m càng nhỏ, các lần đo càng chụm, phép đo càng chính xác. (Bài này áp dụng cho các kết quả đo <b>trực tiếp, cùng độ chính xác</b>.)</p>
+   <div class="two">
+    <div class="card"><h3>Công thức Gauss</h3>Dùng khi <b>biết giá trị thực</b> (có sai số thực Δ<sub>i</sub>).<div class="fx">m = ± √<span class="sq"> <span class="fr"><span>[ΔΔ]</span><span>n</span></span> </span></div></div>
+    <div class="card"><h3>Công thức Bessel</h3>Dùng khi <b>chưa biết giá trị thực</b> (chỉ có v<sub>i</sub> so với trị trung bình).<div class="fx">m = ± √<span class="sq"> <span class="fr"><span>[vv]</span><span>n − 1</span></span> </span></div></div>
+   </div>
+   <p>Trong đó [ΔΔ] = Δ₁² + Δ₂² + … + Δ<sub>n</sub>² và [vv] = v₁² + v₂² + … + v<sub>n</sub>².</p>
+   <div class="note"><b>Vì sao chia n − 1? (Mở rộng)</b>Trị trung bình được tính từ chính n số đo, nên chỉ còn n − 1 độ lệch “độc lập” (đúng bằng số lần đo thừa). Dễ thấy với n = 1: không có trị đo thừa nên không thể đánh giá độ chính xác.</div>
+   <h3>Ví dụ 1 — so sánh hai tổ đo (công thức Gauss)</h3>
+   <p>Hai tổ dùng thước thép cùng đo 10 lần một cạnh AB đã biết trước chiều dài chính xác. Sau khi loại sai số nhầm lẫn và sai số hệ thống, còn lại hai dãy sai số thực (cm):<br>Tổ 1: +4; −3; −5; +3; +2; −1; +5; −4; −3; +4<br>Tổ 2: −1; +2; +8; +3; +2; −2; +9; +1; −4; −2<br>Hỏi tổ nào đo chính xác hơn?</p>
+   <details class="sol"><summary>Xem lời giải từng bước</summary><div>
+    <b>Tổ 1:</b> [ΔΔ] = 16 + 9 + 25 + 9 + 4 + 1 + 25 + 16 + 9 + 16 = <b>130</b> ⇒ m₁ = √(130/10) = <b>±3,6 cm</b><br>
+    <b>Tổ 2:</b> [ΔΔ] = 1 + 4 + 64 + 9 + 4 + 4 + 81 + 1 + 16 + 4 = <b>188</b> ⇒ m₂ = √(188/10) = <b>±4,3 cm</b><br>
+    <b>Kết luận:</b> m₁ &lt; m₂ nên <b>tổ 1 đo chính xác hơn</b>. Chú ý tổ 2 có nhiều sai số rất nhỏ nhưng lại có hai sai số lớn (+8, +9): phép bình phương làm sai số lớn bị “phạt nặng”.</div></details>
+   <h3>Ví dụ 2 — chưa biết giá trị thực (công thức Bessel)</h3>
+   <p>Dùng thước thép đo lặp một đoạn thẳng 4 lần (cùng độ chính xác) được: 1,01 m; 1,02 m; 0,98 m; 1,02 m. Tính sai số trung phương một lần đo.</p>
+   <details class="sol"><summary>Xem lời giải từng bước</summary><div>
+    Trị trung bình: L<sub>TB</sub> = (1,01 + 1,02 + 0,98 + 1,02)/4 = 1,0075 ≈ <b>1,01 m</b><br>
+    v₁ = 0 cm; v₂ = +1 cm; v₃ = −3 cm; v₄ = +1 cm ⇒ [vv] = 0 + 1 + 9 + 1 = 11<br>
+    m = √(11/(4 − 1)) = <b>±1,9 cm</b><br><i>Ghi chú:</i> nếu giữ trị trung bình chưa làm tròn 1,0075 m thì [vv] = 10,75 và m = 1,89 ≈ 1,9 cm — cùng kết quả.</div></details>
+   <h3>Sai số giới hạn</h3>
+   <div class="fx">Δ<sub>gh</sub> = 2m</div>
+   <p>Theo tính chất giới hạn, sai số ngẫu nhiên hiếm khi vượt quá 2m. Lần đo nào có sai số lớn hơn Δ<sub>gh</sub> bị xem là <b>vượt giới hạn cho phép</b> (nghi có nhầm lẫn) và phải loại bỏ hoặc đo lại.</p>
+   <details class="sol"><summary>Ví dụ: ở ví dụ 1 có kết quả đo nào vượt giới hạn?</summary><div>Δ<sub>gh1</sub> = 2m₁ = 2 × 3,6 = ±7,2 cm → tổ 1 không có sai số nào vượt (lớn nhất là 5).<br>Δ<sub>gh2</sub> = 2m₂ = 2 × 4,3 = ±8,6 cm → <b>kết quả đo lần thứ 7 của tổ 2 (+9 cm) vượt quá giới hạn</b>; lần thứ 3 (+8 cm) chưa vượt.</div></details>
+   <div class="card"><h3>Máy tính sai số trung phương</h3><p style="margin-top:0">Chọn một ví dụ có sẵn hoặc gõ dãy số của bạn. Máy tự chọn công thức, tìm lần đo vượt giới hạn và tính luôn sai số của trị trung bình (bài sau).</p><div data-w="mseCalc"></div></div>
+   <div class="warn"><b>Hay nhầm</b>Biết giá trị thực → Gauss, chia <b>n</b>. Chưa biết giá trị thực → Bessel, chia <b>n − 1</b>. Đừng lấy trung bình cộng các sai số (chúng bù trừ nhau về 0); phải <b>bình phương</b> trước rồi mới cộng.</div>` },
+
+  { id: 'tri-trung-binh-tuong-doi', title: '4. Sai số của trị trung bình và sai số tương đối', html: `
+   <h3>Sai số trung phương của trị trung bình cộng M</h3>
+   <p>m đo “chất lượng của một lần đo”. Nhưng kết quả ta giao nộp thường là <b>trị trung bình</b> của n lần đo — nó đáng tin hơn từng lần đo riêng lẻ, và sai số của nó là M:</p>
+   <div class="fx">M = <span class="fr"><span>m</span><span>√n</span></span></div>
+   <h3>Ví dụ 3</h3>
+   <p>Hai tổ cùng đo một cạnh AB chưa biết trước chiều dài chính xác. Tổ 1 đo 3 lần được AB<sub>TB</sub> = 20,12 m với m₁ = ±3 cm. Tổ 2 đo 6 lần được AB<sub>TB</sub> = 20,22 m với m₂ = ±4 cm. Kết quả đo của tổ nào chính xác hơn?</p>
+   <details class="sol"><summary>Xem lời giải</summary><div>M₁ = m₁/√3 = 3/1,732 = <b>±1,7 cm</b> &nbsp;·&nbsp; M₂ = m₂/√6 = 4/2,449 = <b>±1,6 cm</b><br><b>Kết luận: tổ 2 đo chính xác hơn</b> — dù từng lần đo của tổ 2 kém hơn (m₂ &gt; m₁), nhờ đo nhiều lần hơn nên trị trung bình của họ tin cậy hơn.</div></details>
+   <div class="card"><h3>So sánh hai trị trung bình</h3><p style="margin-top:0">Đổi m và số lần đo của mỗi tổ. Đường cong cho thấy M giảm thế nào khi tăng số lần đo.</p><div data-w="meanErr"></div></div>
+   <div class="warn"><b>Đừng lạm dụng đo lặp</b>M giảm theo √n: đo 4 lần mới giảm sai số còn một nửa, đo 100 lần mới còn 1/10. Và M chỉ nói về sai số <b>ngẫu nhiên</b>; sai số hệ thống không giảm khi đo lặp.</div>
+   <h3>Sai số trung phương tương đối</h3>
+   <p>Sai 1 cm trên cạnh 100 m và sai 1 cm trên cạnh 2 m rõ ràng không “tốt” như nhau. Với các đại lượng mà <b>sai số đo phụ thuộc vào độ lớn của đại lượng</b>, ta so sánh độ chính xác bằng sai số tương đối:</p>
+   <div class="fx"><span class="fr"><span>1</span><span>T<sub>S</sub></span></span> = <span class="fr"><span>m<sub>S</sub></span><span>S</span></span></div>
+   <div class="key"><b>Phạm vi áp dụng</b>Sai số trung phương tương đối <b>chỉ áp dụng cho trị đo khoảng cách, diện tích</b>. <b>Không áp dụng cho trị đo góc, chênh cao.</b></div>
+   <p><b>Ví dụ:</b> đo cạnh S₁ = 100 m 5 lần với m₁ = ±1 cm; đo cạnh S₂ = 2 m 5 lần với m₂ = ±1 mm. Cạnh nào được đo chính xác hơn?</p>
+   <details class="sol"><summary>Xem lời giải</summary><div>m₁/S₁ = 1 cm / 100 m = <b>1/10.000</b> &nbsp;·&nbsp; m₂/S₂ = 1 mm / 2 m = <b>1/2.000</b><br><b>Kết luận: cạnh S₁ đo chính xác hơn</b> (mẫu số lớn hơn), dù sai số tuyệt đối của nó lớn gấp 10 lần.</div></details>
+   <div class="card"><h3>So sánh hai cạnh</h3><div data-w="relErr"></div></div>
+   <div class="note"><b>Vì sao không dùng cho góc và chênh cao? (Mở rộng)</b>Sai số đo góc không phụ thuộc góc lớn hay nhỏ (đo góc 5° hay 150° đều sai cỡ như nhau), và sai số đo chênh cao phụ thuộc chiều dài tuyến đo chứ không phụ thuộc chênh cao lớn hay nhỏ — nên lấy tỷ số m/giá trị là vô nghĩa. Bạn đã gặp sai số tương đối ở điều kiện đo đi – đo về: ΔS/S<sub>TB</sub> ≤ 1/2000.</div>` },
+
+  { id: 'ham-tri-do', title: '5. Sai số của hàm các trị đo (đo gián tiếp)', html: `
+   <p>Nhiều đại lượng không đo trực tiếp mà <b>tính ra</b> từ các trị đo: chênh cao là hiệu hai số đọc mia, diện tích là tích hai cạnh, khoảng cách thị cự là k·n·cos²V… Các trị đo đều có sai số, vậy kết quả tính ra sai bao nhiêu?</p>
+   <div class="key"><b>Sai số trung phương của hàm trị đo</b>F = f(x₁; x₂; …; x<sub>n</sub>), trong đó F là đại lượng đo gián tiếp; x₁, x₂, …, x<sub>n</sub> là các đại lượng đo trực tiếp có sai số trung phương tương ứng m₁, m₂, …, m<sub>n</sub>.</div>
+   <div class="fx">m<sub>F</sub>² = <span style="font-size:24px">(</span><span class="fr"><span>∂f</span><span>∂x₁</span></span><span style="font-size:24px">)</span>² m₁² + <span style="font-size:24px">(</span><span class="fr"><span>∂f</span><span>∂x₂</span></span><span style="font-size:24px">)</span>² m₂² + … + <span style="font-size:24px">(</span><span class="fr"><span>∂f</span><span>∂x<sub>n</sub></span></span><span style="font-size:24px">)</span>² m<sub>n</sub>²</div>
+   <p>Cách dùng: lấy <b>đạo hàm riêng</b> của hàm theo từng trị đo, bình phương, nhân với bình phương sai số của trị đo đó, rồi <b>cộng</b> lại.</p>
+   <h3>Ba trường hợp đặc biệt</h3>
+   <div class="tw"><table><tr><th>Trường hợp</th><th>Hàm</th><th>Sai số trung phương</th></tr>
+   <tr><td><b>TH1</b> – tổng</td><td>F = x₁ + x₂ + … + x<sub>n</sub></td><td>m<sub>F</sub>² = m₁² + m₂² + … + m<sub>n</sub>²</td></tr>
+   <tr><td><b>TH2</b> – hiệu / dấu âm</td><td>F = −x₁ − x₂ − … − x<sub>n</sub></td><td>m<sub>F</sub>² = (−1)²m₁² + (−1)²m₂² + … = m₁² + m₂² + … + m<sub>n</sub>²</td></tr>
+   <tr><td><b>TH3</b> – tuyến tính</td><td>F = k₁x₁ + k₂x₂ + … + k<sub>n</sub>x<sub>n</sub></td><td>m<sub>F</sub>² = k₁²m₁² + k₂²m₂² + … + k<sub>n</sub>²m<sub>n</sub>²</td></tr></table></div>
+   <div class="warn"><b>Hay nhầm nhất chương</b>Sai số <b>không bao giờ trừ nhau</b>: hiệu F = x₁ − x₂ vẫn có m<sub>F</sub>² = m₁² + m₂². Và ta cộng <b>bình phương</b> chứ không cộng trực tiếp: hai trị đo cùng sai ±3 thì tổng sai ±√18 = ±4,2 chứ không phải ±6.</div>
+   <div class="card"><h3>Máy tính cho hàm tuyến tính</h3><p style="margin-top:0">Ba ví dụ có sẵn (phần mở rộng để luyện công thức): tổng ba góc tam giác, chênh cao h = a − b, chu vi hình chữ nhật.</p><div data-w="propag"></div></div>
+   <div class="check"><b>Đọc kết quả của ba ví dụ (Mở rộng)</b>• Tổng 3 góc, mỗi góc m = 15″: m<sub>F</sub> = 15″·√3 ≈ 26″ — đây là cơ sở của dạng giới hạn “hằng số × √n” cho sai số khép góc.<br>• Chênh cao h = a − b, mỗi số đọc mia m = 1 mm: m<sub>h</sub> = √2 ≈ 1,4 mm.<br>• Chu vi 2a + 2b với m<sub>a</sub> = 3, m<sub>b</sub> = 4 mm: m<sub>F</sub> = √(4·9 + 4·16) = 10 mm.</div>
+   <h3>Khi hàm không tuyến tính</h3>
+   <p>Dùng công thức tổng quát với đạo hàm riêng. Ví dụ quen thuộc: diện tích hình chữ nhật F = a·b có ∂F/∂a = b và ∂F/∂b = a, nên m<sub>F</sub>² = b²·m<sub>a</sub>² + a²·m<sub>b</sub>².</p>
+   <div class="card"><h3>Sai số diện tích hình chữ nhật (Mở rộng)</h3><div data-w="propagArea"></div></div>
+   <div class="note"><b>Liên hệ</b>Trị trung bình X<sub>TB</sub> = (x₁ + … + x<sub>n</sub>)/n là hàm tuyến tính với mọi k<sub>i</sub> = 1/n. Áp dụng TH3: M² = n·(1/n)²·m² = m²/n ⇒ M = m/√n — chính là công thức ở bài trước.</div>` }
+ ]
+});
+
+</script>
+<script>
+/* Chương 4: Lưới khống chế trắc địa */
+window.CHAPTERS = window.CHAPTERS || [];
+window.CHAPTERS.push({
+ id: 'c6', num: 4, title: 'Lưới khống chế trắc địa',
+ blurb: 'Khái niệm và cấp hạng lưới khống chế, đường chuyền đo vẽ, lưới độ cao kỹ thuật và các chỉ tiêu sai số khép.',
+ sections: [
+  { id: 'khai-niem-chung', title: '1. Khái niệm chung và cấp hạng lưới khống chế', html: `
+   <p>Chương 1A đã nói vì sao cần lưới khống chế. Chương này nói rõ nó gồm những gì, được chia cấp thế nào và phải đạt chỉ tiêu kỹ thuật nào.</p>
+   <div class="key"><b>Lưới khống chế trắc địa</b>là một hệ thống các <b>điểm khống chế với các cấp hạng khác nhau</b>, gồm thành phần <b>tọa độ</b> và <b>cao độ</b>, trong một <b>hệ quy chiếu thống nhất</b>.</div>
+   <div class="two">
+    <div class="card"><h3>Lưới khống chế tọa độ</h3>Hệ thống các điểm khống chế quan hệ với nhau bởi các <b>trị đo góc và cạnh</b>.</div>
+    <div class="card"><h3>Lưới khống chế cao độ</h3>Hệ thống các điểm khống chế quan hệ với nhau bởi các <b>trị đo chênh cao</b>.</div>
+   </div>
+   <h3>Điểm khống chế và mục đích xây dựng lưới</h3>
+   <ul><li>Các điểm khống chế là những <b>điểm hiện hữu trên thực địa</b> do con người xây dựng nên (mốc).</li><li>Phải đặt ở những nơi <b>ổn định, có khả năng tồn tại lâu dài</b>.</li><li><b>Mục đích:</b> các điểm khống chế là <b>cơ sở để xác định tọa độ và cao độ của các đối tượng xung quanh</b>.</li></ul>
+   <div class="key"><b>Nguyên tắc phát triển lưới khống chế</b>Từ <b>tổng thể đến cục bộ</b>, từ <b>độ chính xác cao đến độ chính xác thấp</b>. Các điểm hạng cao là cơ sở để phát triển xuống các điểm hạng thấp hơn.</div>
+   <h3>Các cấp hạng lưới khống chế</h3>
+   <div class="card"><h3>Sơ đồ cấp hạng</h3><div data-w="netLevels"></div></div>
+   <div class="tw"><table><tr><th>Cấp lưới</th><th>Tọa độ</th><th>Độ cao</th></tr>
+   <tr><td><b>Lưới nhà nước</b></td><td>cấp 0, hạng I, hạng II, hạng III</td><td>hạng I, hạng II, hạng III, hạng IV</td></tr>
+   <tr><td><b>Lưới cơ sở</b></td><td>cơ sở cấp 1, cơ sở cấp 2</td><td>lưới độ cao kỹ thuật</td></tr>
+   <tr><td><b>Cấp đo vẽ</b></td><td colspan="2">lưới chung về tọa độ và độ cao: đo vẽ cấp 1, đo vẽ cấp 2</td></tr></table></div>
+   <div class="note"><b>Mở rộng</b>Lưới nhà nước phủ cả nước và thưa; lưới cơ sở chêm dày cho từng khu vực; lưới đo vẽ là cấp cuối cùng, đặt ngay trong khu đo để đặt máy đo vẽ chi tiết hay bố trí công trình. Kỹ sư công trình làm việc chủ yếu với lưới cơ sở và lưới đo vẽ — nội dung các bài tiếp theo.</div>` },
+
+  { id: 'duong-chuyen', title: '2. Lưới khống chế đo vẽ tọa độ: đường chuyền', html: `
+   <p>Lưới khống chế đo vẽ tọa độ thường được lập dưới dạng <b>đường chuyền</b>: một chuỗi các điểm nối nhau thành đường gãy khúc, tại mỗi điểm đo <b>góc bằng</b> và giữa các điểm đo <b>chiều dài cạnh</b>. Từ một điểm gốc và một góc định hướng gốc, ta tính chuyền tọa độ cho mọi điểm (bài toán thuận ở Chương 1B).</p>
+   <h3>Ba dạng đường chuyền</h3>
+   <div class="card"><h3>Hình dạng đường chuyền</h3><p style="margin-top:0">Tam giác đỏ là điểm gốc đã biết tọa độ; chấm xanh là điểm mới.</p><div data-w="travTypes"></div></div>
+   <div class="tw"><table><tr><th>Dạng</th><th>Đặc điểm</th><th>Khả năng kiểm tra</th></tr>
+   <tr><td><b>Khép kín</b></td><td>Bắt đầu và kết thúc tại cùng một điểm gốc</td><td>Có (đa giác kín)</td></tr>
+   <tr><td><b>Phù hợp</b></td><td>Nối giữa hai điểm/cạnh gốc khác nhau</td><td>Có (hai đầu đều có số liệu gốc)</td></tr>
+   <tr><td><b>Treo</b></td><td>Chỉ một đầu nối với điểm gốc</td><td>Không</td></tr></table></div>
+   <div class="note"><b>Mở rộng</b>Cột “khả năng kiểm tra” là kiến thức bổ sung: chính vì có trị đo thừa mà đường chuyền khép kín và phù hợp cho phép tính sai số khép (bài sau), còn đường chuyền treo thì không — nên trong thực tế hạn chế dùng.</div>
+   <div class="card"><h3>Nhắc lại: chuyền góc định hướng và tọa độ dọc đường chuyền</h3><p style="margin-top:0">Đây là khung tính đã gặp ở Chương 1B: từ α<sub>AB</sub>, các góc bằng và chiều dài cạnh suy ra tọa độ các điểm.</p><div data-w="azchain"></div></div>` },
+
+  { id: 'quy-dinh-luoi-do-ve', title: '3. Quy định kỹ thuật và bình sai lưới đo vẽ', html: `
+   <p>Để đường chuyền đủ tin cậy làm khống chế đo vẽ, hình dạng lưới và các phép đo phải thoả các quy định kỹ thuật sau.</p>
+   <h3>Hình dạng đường chuyền (lưới đo vẽ cấp 1)</h3>
+   <ul><li>Chiều dài các cạnh chọn <b>gần bằng nhau</b>; 2 cạnh liền kề <b>không được chênh nhau quá 2 lần</b>.</li><li>Cạnh ngắn nhất: <b>20 m</b>. Trường hợp khó khăn đặc biệt cho phép cạnh ngắn nhất <b>10 m</b>.</li><li><b>Số cạnh trong đường chuyền</b> giới hạn theo tỷ lệ đo vẽ, sai số trung phương đo góc và chiều dài cạnh:</li></ul>
+   <div class="tw"><table><tr><th rowspan="2">Tỷ lệ</th><th colspan="5">m<sub>β</sub> = ±5″ — cạnh dài (m)</th><th colspan="5">m<sub>β</sub> = ±10″ — cạnh dài (m)</th><th colspan="5">m<sub>β</sub> = ±15″ — cạnh dài (m)</th></tr>
+   <tr>${[1, 2, 3].map(() => [100, 200, 300, 400, 500].map(x => '<th>' + x + '</th>').join('')).join('')}</tr>
+   <tr><td><b>1:500</b></td><td>9</td><td>9</td><td>7</td><td>6</td><td>6</td><td>8</td><td>6</td><td>5</td><td>4</td><td>3</td><td>7</td><td>5</td><td>4</td><td>3</td><td>2</td></tr>
+   <tr><td><b>1:1000</b></td><td>18</td><td>16</td><td>14</td><td>13</td><td>11</td><td>16</td><td>13</td><td>10</td><td>8</td><td>7</td><td>15</td><td>8</td><td>7</td><td>6</td><td>5</td></tr>
+   <tr><td><b>1:2000</b></td><td>34</td><td>32</td><td>29</td><td>25</td><td>23</td><td>31</td><td>25</td><td>20</td><td>16</td><td>14</td><td>28</td><td>20</td><td>15</td><td>12</td><td>9</td></tr>
+   <tr><td><b>1:5000</b></td><td>50</td><td>50</td><td>50</td><td>50</td><td>50</td><td>50</td><td>50</td><td>50</td><td>40</td><td>34</td><td>50</td><td>50</td><td>37</td><td>29</td><td>23</td></tr></table></div>
+   <div class="note"><b>Đọc bảng thế nào?</b>Tỷ lệ càng lớn (1:500) yêu cầu càng chặt nên số cạnh cho phép càng ít; máy đo góc càng kém (m<sub>β</sub> lớn) hay cạnh càng dài thì sai số tích lũy càng nhanh nên số cạnh càng phải ít.</div>
+   <h3>Quy định về đo góc và đo dài</h3>
+   <div class="two">
+    <div class="card"><h3>1. Đo góc</h3>Thiết bị: <b>máy kinh vĩ</b>, đo bằng <b>phương pháp đo góc đơn giản</b>.<br>• Sai số trung phương đo góc: <b>m<sub>β</sub> = 15″</b><br>• Sai số khép góc giới hạn:<div class="fx">f<sub>β</sub><sup>gh</sup> = ±30″·√n</div>(n là số góc đo)</div>
+    <div class="card"><h3>2. Đo dài</h3>Thiết bị: <b>máy toàn đạc điện tử</b>.<br>• Sai số trung phương đo dài:<div class="fx">m<sub>S</sub> ≤ 10 mm + 1 mm·D</div>(D là chiều dài cạnh đo tính bằng km)<br>• <b>Mỗi cạnh phải được đo 2 lần.</b></div>
+   </div>
+   <div class="card"><h3>Tra cứu nhanh các chỉ tiêu</h3><div data-w="travSpec"></div></div>
+   <div class="card"><h3>Kiểm tra sai số khép góc của đường chuyền khép kín (Mở rộng)</h3><p style="margin-top:0">Với đa giác n đỉnh, tổng các góc trong lý thuyết là (n − 2)·180°. Sai số khép góc là hiệu giữa tổng đo được và tổng lý thuyết, so với giới hạn ±30″√n. Ví dụ điền sẵn là một tứ giác.</p><div data-w="angClose"></div></div>
+   <div class="note"><b>Vì sao giới hạn là 30″√n?</b>Theo Chương 3: tổng n góc, mỗi góc có m<sub>β</sub> = 15″, có sai số trung phương 15″√n; sai số giới hạn bằng 2 lần sai số trung phương ⇒ 2 × 15″√n = 30″√n.</div>
+   <h3>Tính toán bình sai lưới đo vẽ</h3>
+   <div class="key">Tính toán <b>bình sai chặt chẽ theo phương pháp số bình phương nhỏ nhất</b>.</div>
+   <div class="note"><b>Bình sai là gì? (Mở rộng)</b>Do có trị đo thừa, các trị đo không khớp hoàn toàn với nhau (tồn tại sai số khép). Bình sai là tìm các số hiệu chỉnh v cho từng trị đo sao cho lưới khép kín về hình học, đồng thời tổng bình phương các số hiệu chỉnh (có xét trọng số) là nhỏ nhất: [pvv] = min. Kết quả là bộ tọa độ xác suất nhất kèm đánh giá độ chính xác.</div>` },
+
+  { id: 'luoi-do-cao-ky-thuat', title: '4. Lưới độ cao kỹ thuật', html: `
+   <p>Lưới độ cao kỹ thuật là lưới khống chế <b>độ cao</b> cấp cơ sở cho khu đo. Có <b>2 dạng</b>: <span class="tag">lưới khép kín</span><span class="tag">lưới phù hợp</span></p>
+   <h3>Độ dài tuyến cho phép</h3>
+   <p>Độ dài tuyến độ cao kỹ thuật phụ thuộc <b>khoảng cao đều cơ bản</b> của bản đồ cần đo vẽ: khoảng cao đều càng nhỏ (địa hình cần thể hiện càng chi tiết) thì tuyến càng phải ngắn.</p>
+   <div class="tw"><table><tr><th rowspan="2">Loại tuyến độ cao kỹ thuật</th><th colspan="4">Khoảng cao đều cơ bản</th></tr><tr><th>0,25 m</th><th>0,5 m</th><th>1 m</th><th>2,5 m và 5 m</th></tr>
+   <tr><td>Tuyến đơn (km)</td><td>2</td><td>8</td><td>16</td><td>25</td></tr>
+   <tr><td>Giữa điểm gốc và điểm nút (km)</td><td>1,5</td><td>6</td><td>12</td><td>16</td></tr>
+   <tr><td>Giữa hai điểm nút (km)</td><td>1</td><td>4</td><td>8</td><td>12</td></tr></table></div>
+   <div class="note"><b>Mở rộng</b>“Điểm nút” là điểm mà từ ba tuyến đo cao trở lên gặp nhau; “điểm gốc” là mốc độ cao hạng cao hơn đã biết.</div>
+   <h3>Dụng cụ, nội dung và phương pháp đo</h3>
+   <ul><li><b>Dụng cụ:</b> máy thủy bình tự động + mia (nhôm, gỗ), hoặc thủy bình điện tử + mia mã vạch.</li><li><b>Nội dung đo:</b> đo chênh cao giữa các điểm khống chế trong lưới.</li><li><b>Phương pháp đo:</b> đo cao hình học <b>từ giữa</b>, theo <b>2 mặt mia</b> hoặc <b>2 chiều cao máy</b> trên 1 trạm đo.</li></ul>
+   <div class="note"><b>Vì sao đo 2 mặt mia hoặc 2 chiều cao máy? (Mở rộng)</b>Mỗi cách cho hai giá trị chênh cao độc lập trên cùng một trạm (một trị đo thừa), nhờ đó phát hiện ngay đọc nhầm số trước khi dời máy.</div>
+   <h3>Chỉ tiêu kỹ thuật tại mỗi trạm đo</h3>
+   <ul><li>Chiều dài tia ngắm từ máy đến mia trung bình <b>120 m</b>, dài nhất <b>không quá 200 m</b>.</li><li>Chênh lệch khoảng cách từ máy đến hai mia <b>không quá 5 m</b> trên 1 trạm. Tổng chênh lệch về khoảng cách trên tuyến đo <b>không quá 50 m</b>.</li><li>Chênh lệch chênh cao trên 1 trạm máy giữa 2 mặt mia hoặc giữa 2 chiều cao máy <b>không quá 5 mm</b>.</li></ul>
+   <div class="card"><h3>Kiểm tra một trạm đo</h3><div data-w="sightCheck"></div></div>` },
+
+  { id: 'sai-so-khep-do-cao', title: '5. Sai số khép chênh cao và lưới đo vẽ độ cao', html: `
+   <p>Giống như đo đi – đo về một cạnh, một tuyến đo cao luôn được thiết kế để có điều kiện kiểm tra: tổng chênh cao đo được phải khớp với hiệu độ cao của hai mốc đầu – cuối. Độ không khớp đó là <b>sai số khép chênh cao f<sub>h</sub></b>.</p>
+   <div class="two">
+    <div class="card"><h3>Tuyến phù hợp</h3>Đi từ mốc đầu có độ cao H<sub>đ</sub> đến mốc cuối có độ cao H<sub>c</sub>.<div class="fx">f<sub>h</sub> = Σh<sub>đo</sub> − (H<sub>c</sub> − H<sub>đ</sub>)</div></div>
+    <div class="card"><h3>Tuyến khép kín</h3>Xuất phát và khép về cùng một mốc, nên tổng chênh cao lý thuyết bằng 0.<div class="fx">f<sub>h</sub> = Σh<sub>đo</sub></div></div>
+   </div>
+   <h3>Điều kiện: |f<sub>h</sub>| ≤ f<sub>h</sub><sup>gh</sup></h3>
+   <div class="tw"><table><tr><th>Loại lưới</th><th>Sai số khép giới hạn</th><th>Ghi chú</th></tr>
+   <tr><td rowspan="2"><b>Lưới độ cao kỹ thuật</b></td><td>f<sub>h</sub><sup>gh</sup> = ±50·√L (mm)</td><td>L là tổng chiều dài tuyến đo tính bằng km</td></tr>
+   <tr><td>f<sub>h</sub><sup>gh</sup> = ±10·√N (mm)</td><td>N là tổng số trạm trên tuyến đo; áp dụng khi số trạm đo trên 1 km <b>từ 25 trạm trở lên</b> (địa hình dốc)</td></tr>
+   <tr><td><b>Lưới đo vẽ độ cao cấp 1</b></td><td>f<sub>h</sub><sup>gh</sup> = ±75·√L (mm)</td><td rowspan="2">L tính bằng km</td></tr>
+   <tr><td><b>Lưới đo vẽ độ cao cấp 2</b></td><td>f<sub>h</sub><sup>gh</sup> = ±100·√L (mm)</td></tr></table></div>
+   <div class="card"><h3>Máy tính sai số khép chênh cao</h3><p style="margin-top:0">Ví dụ điền sẵn (số liệu minh hoạ): tuyến phù hợp dài 1,6 km từ mốc 5,000 m đến mốc 7,512 m, tổng chênh cao đo được 2,530 m.</p><div data-w="fhCalc"></div></div>
+   <details class="sol"><summary>Lời giải tay cho ví dụ trong khung trên</summary><div>f<sub>h</sub> = Σh<sub>đo</sub> − (H<sub>c</sub> − H<sub>đ</sub>) = 2,530 − (7,512 − 5,000) = 2,530 − 2,512 = +0,018 m = <b>+18 mm</b><br>f<sub>h</sub><sup>gh</sup> = ±50·√1,6 = <b>±63 mm</b> ⇒ |f<sub>h</sub>| ≤ f<sub>h</sub><sup>gh</sup>: <b>đạt</b>.</div></details>
+   <div class="warn"><b>Hay nhầm</b>L phải tính bằng <b>km</b>, kết quả giới hạn ra <b>mm</b>. Tuyến 400 m thì L = 0,4 chứ không phải 400: f<sub>h</sub><sup>gh</sup> = 50·√0,4 ≈ 32 mm.</div>
+   <div class="note"><b>Mở rộng</b>Dạng “hằng số × √L” đến từ quy luật cộng sai số ở Chương 3: tổng chênh cao là tổng của nhiều trạm đo độc lập nên sai số tăng theo căn bậc hai của số trạm (tức của chiều dài tuyến), không tăng tỷ lệ thuận. Lưới cấp càng thấp thì hằng số càng lớn (50 → 75 → 100), nghĩa là yêu cầu càng lỏng. Khi f<sub>h</sub> đạt, nó được phân phối ngược dấu vào các chênh cao đo (bình sai) trước khi tính độ cao các điểm.</div>` }
+ ]
+});
+
+</script>
+<script>
+/* "Điểm cần nhớ" hiển thị cuối mỗi bài. Khoá = id chương/id bài. */
+window.SUMMARIES = {
+ 'c1/trac-dia-la-gi': ['Trắc địa = khoa học đo đạc + nghệ thuật biểu diễn kết quả (đồ họa hoặc số liệu).', 'Kỹ sư trắc địa: giữ trật tự hình học khi thi công, cấp dữ liệu thiết kế, kiểm soát khối lượng, theo dõi biến dạng.', 'Luôn cân bằng giữa độ chính xác và tính kinh tế.'],
+ 'c1/phan-loai': ['Trắc lượng: xét hình dạng thật của Trái Đất; trắc địa phẳng: coi mặt đất là mặt phẳng.', 'Trừ trắc địa khống chế, đa số công việc làm theo trắc địa phẳng.', 'Theo phương tiện: mặt đất – hàng không – vệ tinh (GNSS).'],
+ 'c1/phep-do-co-ban': ['Bốn phép đo cơ bản: khoảng cách ngang, khoảng cách đứng, góc ngang, góc đứng.', 'Bản vẽ thể hiện hình chiếu lên mặt phẳng ngang: D = S·cos α, ΔH = S·sin α.'],
+ 'c1/luoi-khong-che': ['Lưới khống chế là khung tham chiếu tọa độ và độ cao cho mọi phép đo sau đó.', 'Sáu vai trò: khung tham chiếu, kiểm soát sai số, bố trí công trình, đo vẽ chi tiết, quan trắc biến dạng, kinh tế.', 'Đo từ lưới khống chế thì sai số không cộng dồn.'],
+ 'c1/don-vi': ['1° = 60′ = 3600″; 360° = 400 gon = 2π rad.', '1 inch = 25,4 mm; 1 foot = 0,3048 m; 1 yard = 0,9144 m; 1 mile = 1,609344 km.', '1 ha = 10.000 m²; 1 acre ≈ 4046,86 m².'],
+ 'c1/ty-le': ['Tỷ lệ = khoảng cách trên bản vẽ : khoảng cách thực địa; mẫu số càng nhỏ, tỷ lệ càng lớn.', 'Bản đồ dùng ký hiệu quy ước; bản vẽ (plan) thể hiện mọi thứ đúng tỷ lệ.'],
+ 'c1/sai-so': ['Chính xác (accuracy) = gần giá trị thật; tinh vi (precision) = các lần đo gần nhau.', 'Nguồn sai số: cá nhân – dụng cụ – tự nhiên.', 'Sai sót phải loại bỏ; sai số hệ thống phải hiệu chỉnh (đo lặp không khử được); sai số ngẫu nhiên giảm nhờ đo lặp.'],
+ 'c1/quy-trinh-nguyen-tac': ['Quy trình: kế hoạch → khảo sát sơ bộ → đo → tính → lập bản đồ → bố trí → phản hồi.', 'Nguyên tắc: từ tổng thể đến chi tiết; luôn kiểm tra độc lập; độ chính xác vừa đủ; kinh tế.', 'Sai số hướng bị khuếch đại theo khoảng cách/chiều cao.'],
+ 'c2/geoid': ['Geoid = mặt nước biển trung bình yên tĩnh kéo dài xuyên qua lục địa, khép kín.', 'Geoid là mặt đẳng thế, pháp tuyến trùng phương dây dọi, không có phương trình toán học.', 'Geoid dùng để xác định độ cao.'],
+ 'c2/ellipsoid': ['Ellipsoid có phương trình x²/a² + y²/a² + z²/b² = 1 nên dùng để xác định tọa độ.', 'Độ dẹt = (a − b)/a ≈ 1/298; a − b chỉ khoảng 21 km; R trung bình ≈ 6371 km.', 'Việt Nam đã dùng: Everest, Krasovski, WGS 84.'],
+ 'c2/toa-do-dia-ly': ['Kinh tuyến: mặt phẳng chứa trục quay cắt ellipsoid; vĩ tuyến: mặt phẳng vuông góc trục quay.', 'Kinh độ λ tính từ Greenwich (0–180° Đ/T); vĩ độ φ tính từ xích đạo (0–90° B/N).'],
+ 'c2/gauss': ['60 múi 6°, đánh số từ Greenwich sang Đông; kinh tuyến trục múi n (bán cầu Đông): 6n − 3.', 'Hình trụ ngang tiếp xúc tại kinh tuyến trục; phép chiếu đồng góc.', 'k = 1 trên kinh tuyến trục, lớn dần ra biên múi (≈ 1,0014); ΔS = (y²/2R²)·S.'],
+ 'c2/toa-do-gauss': ['Trục x trùng kinh tuyến trục (hướng Bắc), trục y trùng xích đạo (hướng Đông).', 'Quy ước: ghi số múi trước y và cộng 500 km vào y.', 'y thực = y quy ước − 500 km: dương là phía Đông, âm là phía Tây kinh tuyến trục.'],
+ 'c2/utm': ['UTM: 60 múi 6° đánh số từ 180° Tây; trụ cắt ellipsoid tại 2 cát tuyến cách kinh tuyến trục 180 km.', 'k = 0,9996 tại kinh tuyến trục, k = 1 tại cát tuyến; biến dạng đều hơn Gauss.', 'VN-2000 dùng phép chiếu UTM; múi UTM = múi Gauss + 30 (bán cầu Đông).'],
+ 'c2/he-do-cao': ['Độ cao H: khoảng cách từ điểm đến geoid theo phương dây dọi.', 'h_AB = H_B − H_A ⇒ H_B = H_A + h_AB.', 'Đổi mặt chuẩn (độ cao giả định) thì độ cao đổi nhưng chênh cao không đổi.'],
+ 'c2/phuong-vi': ['Ba hướng Bắc: thật (A_th), từ (A_t), tọa độ (α) — đều đo theo chiều kim đồng hồ.', 'A_th = A_t ± δ; α = A_th ± γ với γ = Δλ·sin φ.', 'α_NM = α_MN + 180°; α có giá trị 0–360° và không đo trực tiếp được.'],
+ 'c2/bai-toan-goc': ['β = α_OB − α_OA; α_OB = α_OA + β.', 'Góc bên trái: α_sau = α_trước + β − 180°; góc bên phải: α_sau = α_trước − β + 180°.', 'Luôn chuẩn hóa kết quả về 0–360°.'],
+ 'c2/bai-toan-co-ban': ['Thuận: x_C = x_B + S·cos α; y_C = y_B + S·sin α.', 'Nghịch: S = √(Δx² + Δy²); α₀ = arctg(|Δy|/|Δx|) rồi xét dấu để chọn góc phần tư.', 'I: α₀ · II: 180° − α₀ · III: 180° + α₀ · IV: 360° − α₀.'],
+ 'c3/khai-niem': ['Khống chế độ cao: xác định cao độ các điểm so với một mốc chuẩn, thường là mực nước biển trung bình (MSL).', 'MSL không thống nhất toàn cầu nên phải nói rõ dùng mốc nào.', 'Cao độ quy chiếu (RL) dùng cho đường đồng mức, thiết kế độ dốc, tính khối lượng.'],
+ 'c3/do-cao-dinh-nghia': ['Đo cao = đo khoảng cách thẳng đứng so với một đường ngắm ngang (cần mia + máy thủy chuẩn).', 'Mặt thủy chuẩn cong, vuông góc phương dây dọi tại mọi điểm; đường nằm ngang là tiếp tuyến của nó.', 'Giữ tầm ngắm ngắn và đặt máy giữa hai mia.'],
+ 'c3/thiet-bi': ['Máy thủy chuẩn: ống ngắm + ống thủy + đế có vít cân bằng.', 'Số đọc mia = m + dm + cm + mm (mm ước lượng).', 'Ống thủy có bán kính cong càng lớn thì càng nhạy.'],
+ 'c3/nguyen-ly-do-cao': ['HPC = RL_A + BS; RL_B = HPC − FS.', 'BS − FS > 0: độ dâng (rise); < 0: độ hạ (fall).', 'Đặt máy giữa hai điểm để các sai số theo khoảng cách triệt tiêu.'],
+ 'c3/hieu-chinh-may': ['Thử nghiệm hai mốc: máy ở giữa cho ΔH_TRUE; máy ra ngoài cho ΔH_FALSE.', 'Sai số ngắm chuẩn = ΔH_FALSE − ΔH_TRUE (trên khoảng AB); dương là tia ngắm nghiêng lên.', 'Số đọc đúng a₄ = a₂ − sai số × AC/AB.'],
+ 'c3/so-do-cao': ['Tuyến đo bắt đầu bằng BS, kết thúc bằng FS; điểm chuyển CP là FS/BS.', 'Rise & Fall: so từng số đọc với số đọc liền trước; HPC: RL = HPC − số đọc.', 'Kiểm tra: ΣBS − ΣFS = Σrise − Σfall = RL cuối − RL đầu; luôn khép tuyến về mốc đã biết.'],
+ 'c4/nguyen-ly-do-goc': ['Góc bằng β: góc giữa hai hình chiếu của hai hướng ngắm trên mặt phẳng ngang.', 'Góc đứng V: góc giữa hướng ngắm và hình chiếu của nó (có dấu ±).', 'Góc thiên đỉnh Z = 90° − V.'],
+ 'c4/may-kinh-vi': ['Ba bộ phận: định tâm – cân bằng; ngắm; đọc số.', 'Định tâm bằng chân ba; cân bằng sơ bộ bằng thủy bình tròn (chân ba), chính xác bằng thủy bình dài (3 ốc cân).', 'Màng chữ thập: 1 chỉ đứng + 3 chỉ ngang; V = f_v/f_m.'],
+ 'c4/do-goc-don-gian': ['Một lần đo = nửa lần thuận kính + nửa lần đảo kính.', 'β′ = b₁ − a₁; β″ = b₂ − a₂; hai giá trị lệch ≤ 30″ thì đạt.', 'β = (β′ + β″)/2.'],
+ 'c4/sai-so-may-kinh-vi': ['2C (đo góc bằng): trục ngắm không vuông góc trục quay ống kính.', 'MO (đo góc đứng): vạch chuẩn bàn độ đứng không nằm ngang.', 'Đo đủ thuận kính và đảo kính để loại ảnh hưởng của chúng.'],
+ 'c4/do-dai-bang-thuoc': ['Khoảng cách ngang S (giữa hai hình chiếu) khác khoảng cách nghiêng D (nối trực tiếp).', 'Mỗi cạnh đo đi và đo về: ΔS/S_TB ≤ 1/2000 (đất phẳng), ≤ 1/1000 (đất dốc).', 'Thước thép thường: 1/1000 ÷ 1/2000; có lực căng và thủy bình: 1/5000 ÷ 1/10.000.'],
+ 'c4/thi-cu': ['Đọc CT, CG, CD và góc đứng V trên mia dựng thẳng đứng.', 'S = k·n·cos²V với k = 100, n = CT − CD.', 'Dùng cho điểm chi tiết khi đo vẽ bản đồ.'],
+ 'c4/do-cao-hinh-hoc': ['Phía trước: h_AB = i_a − l_b. Từ giữa: h_AB = l_a − l_b.', 'Đo cao từ giữa chính xác hơn.'],
+ 'c4/do-cao-luong-giac': ['h_AB = S·tgV + i − l, với S = 100·(CT − CD)·cos²V.', 'Chỉ dùng cho điểm độ cao đo vẽ hoặc điểm chi tiết.'],
+ 'c5/cac-phep-do': ['Đo trực tiếp: so với đơn vị đo; đo gián tiếp: tính qua hàm số.', 'Cùng độ chính xác: cùng người, cùng dụng cụ, cùng điều kiện.', 'Đo n lần thì có n − 1 lần đo thừa.'],
+ 'c5/ba-loai-sai-so': ['Sai số thực Δ = x − X; sai số xác suất nhất v = x − X_TB.', 'Ba loại: nhầm lẫn, hệ thống, ngẫu nhiên.', 'Sai số ngẫu nhiên: giới hạn, tập trung, đối xứng, bù trừ.'],
+ 'c5/sai-so-trung-phuong': ['Gauss: m = √([ΔΔ]/n). Bessel: m = √([vv]/(n − 1)).', 'm nhỏ hơn thì đo chính xác hơn.', 'Sai số giới hạn Δ_gh = 2m.'],
+ 'c5/tri-trung-binh-tuong-doi': ['Sai số của trị trung bình: M = m/√n.', 'Sai số tương đối 1/T = m_S/S; chỉ dùng cho khoảng cách, diện tích.', 'Không dùng sai số tương đối cho góc và chênh cao.'],
+ 'c5/ham-tri-do': ['m_F² = Σ (∂f/∂x_i)²·m_i².', 'Tổng hay hiệu: m_F² = m₁² + m₂² + …', 'Tuyến tính: m_F² = Σ k_i²·m_i².'],
+ 'c6/khai-niem-chung': ['Lưới khống chế: hệ thống điểm nhiều cấp hạng, có tọa độ và cao độ trong một hệ quy chiếu thống nhất.', 'Phát triển từ tổng thể đến cục bộ, từ chính xác cao đến chính xác thấp.', 'Nhà nước → cơ sở → đo vẽ.'],
+ 'c6/duong-chuyen': ['Ba dạng đường chuyền: khép kín, phù hợp, treo.', 'Tại mỗi điểm đo góc bằng, giữa các điểm đo cạnh.'],
+ 'c6/quy-dinh-luoi-do-ve': ['Cạnh gần bằng nhau, liền kề không chênh quá 2 lần; ngắn nhất 20 m (đặc biệt 10 m).', 'm_β = 15″; f_β giới hạn = ±30″√n.', 'm_S ≤ 10 mm + 1 mm·D (km); mỗi cạnh đo 2 lần; bình sai chặt chẽ theo số bình phương nhỏ nhất.'],
+ 'c6/luoi-do-cao-ky-thuat': ['Hai dạng: khép kín và phù hợp.', 'Đo cao hình học từ giữa, 2 mặt mia hoặc 2 chiều cao máy.', 'Tia ngắm ≤ 200 m; lệch khoảng cách ≤ 5 m/trạm và ≤ 50 m/tuyến; lệch chênh cao trên trạm ≤ 5 mm.'],
+ 'c6/sai-so-khep-do-cao': ['f_h = Σh_đo − (H_c − H_đ); tuyến khép kín: f_h = Σh_đo.', 'Độ cao kỹ thuật: ±50√L (mm) hoặc ±10√N khi ≥ 25 trạm/km.', 'Đo vẽ cấp 1: ±75√L; cấp 2: ±100√L (L tính bằng km).']
+};
+
+</script>
+<script>
 /* Thư viện hình tương tác dùng chung. Gắn vào trang bằng <div data-w="tên"></div>.
    Thêm widget riêng cho từng môn: W.tenMoi = el => { ... }  (xem các mẫu bên dưới). */
 const W = {};
+// Canvas nét hơn: tự tăng độ phân giải điểm ảnh, toạ độ vẽ giữ nguyên
+(function () {
+  const gc = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (t, ...a) {
+    const first = t === '2d' && !this.__hd, w = this.width, h = this.height;
+    if (first) { this.__hd = Math.min(3, Math.max(2, (window.devicePixelRatio || 1) * 1.5)); this.width = w * this.__hd; this.height = h * this.__hd; }
+    const g = gc.call(this, t, ...a);
+    if (first && g) g.scale(this.__hd, this.__hd);
+    return g;
+  };
+})();
 const D2R = Math.PI / 180;
 function ink() { return getComputedStyle(document.body).color; }
 function mk(el, html) { el.innerHTML = html; return el; }
@@ -1110,37 +1587,431 @@ W.levelBook = el => {
 
 </script>
 <script>
-/* Khung ứng dụng: mục lục, định tuyến theo hash, tiến độ học, giao diện sáng/tối.
-   Đổi SITE.title / SITE.sub cho từng môn. Không chứa câu hỏi kiểm tra (quiz làm ở web khác). */
+/* Widget cho các chương: Dụng cụ và phương pháp đo, Sai số trong đo đạc, Lưới khống chế trắc địa,
+   và các hình bổ sung cho chương 1, 2. Dùng tiện ích trong widgets.js và widgets_tc.js. */
+function parseDMS(s) { const p = String(s).trim().replace(/[°′″'"dms]/g, ' ').replace(/,/g, '.').split(/\s+/).filter(Boolean).map(Number); if (!p.length || p.some(isNaN)) return NaN; const sg = String(s).trim().startsWith('-') ? -1 : 1; return sg * (Math.abs(p[0]) + (p[1] || 0) / 60 + (p[2] || 0) / 3600); }
+function fmtDMS(deg, dec) { const sg = deg < 0 ? '−' : ''; let t = Math.round(Math.abs(deg) * 3600 * Math.pow(10, dec || 0)) / Math.pow(10, dec || 0); const d = Math.floor(t / 3600); t -= d * 3600; const m = Math.floor(t / 60); const s = t - m * 60; return `${sg}${d}°${String(m).padStart(2, '0')}′${(dec ? s.toFixed(dec) : String(Math.round(s))).padStart(dec ? 3 + dec : 2, '0').replace('.', ',')}″`; }
+function tfield(id, label, val, w) { return `<label class="lab"><span style="min-width:150px">${label}</span><input type="text" id="${id}" value="${val}" style="width:${w || 130}px"></label>`; }
+function tabs(el, sel, fn) { qa(el, sel).forEach(b => b.onclick = () => { qa(el, sel).forEach(x => x.classList.toggle('on', x === b)); fn(b); }); }
+function line(g, x0, y0, x1, y1, col, w, dash) { g.strokeStyle = col; g.lineWidth = w || 1.5; g.setLineDash(dash || []); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.setLineDash([]); }
+function dot(g, x, y, col, r) { g.fillStyle = col; g.beginPath(); g.arc(x, y, r || 4, 0, 7); g.fill(); }
+function sliders(el, fn, unit) { qa(el, 'input[type=range]').forEach(i => i.addEventListener('input', () => { const u = typeof unit === 'function' ? unit(i.id) : unit || ''; q(el, '#' + i.id + 'v').textContent = String(i.value).replace('.', ',') + u; fn(); })); }
+
+/* ---------- Bổ sung cho chương 1, 2 ---------- */
+// Độ cong Trái Đất: coi mặt đất là phẳng thì sai bao nhiêu?
+W.curv = el => {
+  const mn = +(el.dataset.min || 1), mx = +(el.dataset.max || 100), st = +(el.dataset.step || 1), v0 = +(el.dataset.val || 10);
+  mk(el, `<canvas width="600" height="210" style="width:100%"></canvas>` + slider('d', 'Khoảng cách d', mn, mx, st, v0, ' km') + `<div class="res" id="out"></div>`);
+  const g = q(el, 'canvas').getContext('2d'), R = 6371;
+  const draw = () => {
+    const d = +q(el, '#d').value, dh = d * d / (2 * R) * 1e6, dl = d * d * d / (24 * R * R) * 1e6;
+    g.clearRect(0, 0, 600, 210); const cx = 90, cy = 900, r = 820, th = .25 + .35 * (d - mn) / (mx - mn);
+    g.strokeStyle = CL.green; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2 - .08, -Math.PI / 2 + .75); g.stroke();
+    const ax = cx, ay = cy - r, bx = cx + r * Math.sin(th), by = cy - r * Math.cos(th), tx = cx + r * Math.tan(th);
+    line(g, ax - 30, ay, 590, ay, CL.blue, 2); line(g, bx, by, tx, ay, CL.red, 2.5);
+    line(g, ax, ay, bx, by, CL.grey, 1.5, [5, 4]);
+    dot(g, ax, ay, ink()); dot(g, bx, by, ink()); dot(g, tx, ay, CL.blue);
+    txt(g, 'A', ax - 6, ay - 10, ink(), 14); txt(g, 'B', bx - 4, by + 20, ink(), 14);
+    txt(g, 'đường nằm ngang (tiếp tuyến tại A)', 590, ay - 8, CL.blue, 12, 'right'); txt(g, 'mặt thủy chuẩn (cong)', bx + 60, by + 44, CL.green, 12);
+    txt(g, 'Δh', tx + 6, (ay + by) / 2 + 4, CL.red, 14); txt(g, '(hình vẽ phóng đại độ cong rất nhiều lần)', 300, 200, CL.grey, 11, 'center');
+    const f = (v, u) => v >= 1000 ? fmt(v / 1000, 2) + ' m' : fmt(v, v < 10 ? 2 : 1) + ' ' + u;
+    q(el, '#out').innerHTML = `Ở d = <b>${String(d).replace('.', ',')} km</b>: đường nằm ngang tách khỏi mặt thủy chuẩn <b>Δh ≈ d²/2R = ${f(dh, 'mm')}</b>; còn chiều dài cung chỉ khác dây cung <b>≈ d³/24R² = ${f(dl, 'mm')}</b>.<br>⇒ Coi mặt đất là phẳng thì <b>khoảng cách gần như không sai</b>, nhưng <b>độ cao sai rất nhanh</b> khi d tăng.`;
+  };
+  sliders(el, draw, ' km'); draw();
+};
+
+// Mặt đất – geoid – ellipsoid tại một điểm
+W.geoidDemo = el => {
+  mk(el, `<canvas width="600" height="270" style="width:100%"></canvas>` + slider('x', 'Di chuyển điểm P', 40, 560, 1, 330, '') + `<div class="res" id="out"></div>`);
+  const g = q(el, 'canvas').getContext('2d');
+  const ell = x => 222 - 14 * Math.sin(Math.PI * (x - 10) / 580), Npx = x => 13 * Math.sin(x / 85 + .4), geo = x => ell(x) - Npx(x), Hpx = x => 58 + 32 * Math.sin(x / 120 + 1) + 12 * Math.sin(x / 45), ter = x => geo(x) - Hpx(x);
+  const draw = () => {
+    const x = +q(el, '#x').value; g.clearRect(0, 0, 600, 270);
+    const path = (f, col, w, dash) => { g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.beginPath(); for (let i = 10; i <= 590; i += 4) i === 10 ? g.moveTo(i, f(i)) : g.lineTo(i, f(i)); g.stroke(); g.setLineDash([]); };
+    g.fillStyle = 'rgba(138,148,171,.18)'; g.beginPath(); g.moveTo(10, geo(10)); for (let i = 10; i <= 590; i += 4) g.lineTo(i, ter(i)); for (let i = 590; i >= 10; i -= 4) g.lineTo(i, geo(i)); g.fill();
+    path(ter, CL.grey, 3); path(geo, CL.orange, 2.5, [7, 4]); path(ell, CL.blue, 2.5);
+    txt(g, 'mặt đất thật', 16, ter(16) - 9, CL.grey, 12); txt(g, 'geoid', 548, geo(570) - 8, CL.orange, 12); txt(g, 'ellipsoid', 530, ell(570) + 18, CL.blue, 12);
+    const yt = ter(x), yg = geo(x), ye = ell(x);
+    line(g, x, yt, x, yg, CL.red, 3); line(g, x, yg, x, ye, CL.purple, 5); dot(g, x, yt, CL.red, 5.5); dot(g, x, yg, CL.orange, 3.5); txt(g, 'P', x - 5, yt - 10, ink(), 15);
+    txt(g, 'H', x + 8, (yt + yg) / 2 + 5, CL.red, 15); txt(g, 'N', x - 18, (yg + ye) / 2 + 5, CL.purple, 14);
+    const H = Hpx(x) * 10, N = Npx(x) * 2.5;
+    q(el, '#out').innerHTML = `<b style="color:${CL.red}">H ≈ ${fmt(H, 0)} m</b>: độ cao của P, đo theo phương dây dọi từ P xuống <b>geoid</b>. &nbsp; <b style="color:${CL.purple}">N ≈ ${fmt(Math.abs(N), 0)} m</b>: tại đây geoid nằm ${N >= 0 ? 'cao hơn' : 'thấp hơn'} ellipsoid.<br><span style="color:var(--muted)">Số liệu và hình dạng chỉ minh hoạ; độ gợn của geoid so với ellipsoid được vẽ phóng đại rất nhiều.</span>`;
+  };
+  sliders(el, draw, ''); draw();
+};
+
+// Hình trụ ngang: tiếp xúc (Gauss) hay cắt (UTM)
+W.cylinder = el => {
+  mk(el, `<div class="mtab"><button data-m="g" class="on">Gauss: trụ tiếp xúc</button><button data-m="u">UTM: trụ cắt</button></div><canvas width="600" height="330" style="width:100%"></canvas><div class="res" id="out"></div>`);
+  const c = q(el, 'canvas'), g = c.getContext('2d'), st = { rx: .35, ry: -.75 }; let m = 'g';
+  const P = (phi, lam) => [Math.cos(phi) * Math.sin(lam), Math.sin(phi), Math.cos(phi) * Math.cos(lam)];
+  const draw = () => {
+    const R = 105, cx = 300, cy = 165, r = m === 'g' ? 1 : .9; g.clearRect(0, 0, 600, 330);
+    const curve = (fn, col, w, n) => { let p0 = null; for (let i = 0; i <= (n || 72); i++) { const p = rotXY(fn(i / (n || 72)), st.rx, st.ry); if (p0) { g.globalAlpha = (p[2] >= 0 || p0[2] >= 0) ? 1 : .18; line(g, cx + R * p0[0], cy - R * p0[1], cx + R * p[0], cy - R * p[1], col, w); } p0 = p; } g.globalAlpha = 1; };
+    for (let d = -150; d <= 180; d += 30) curve(t => P((t * 180 - 90) * D2R, d * D2R), CL.grey, 1);
+    for (let d = -60; d <= 60; d += 30) curve(t => P(d * D2R, (t * 360 - 180) * D2R), CL.grey, 1);
+    [-1.9, 1.9].forEach(x => curve(t => [x, r * Math.cos(t * 2 * Math.PI), r * Math.sin(t * 2 * Math.PI)], CL.orange, 2));
+    for (let k = 0; k < 12; k++) { const a = k / 12 * 2 * Math.PI; curve(t => [-1.9 + 3.8 * t, r * Math.cos(a), r * Math.sin(a)], CL.orange, 1, 8); }
+    curve(t => P((t * 360 - 180) * D2R, 0), m === 'g' ? CL.red : CL.green, 3);
+    if (m === 'u') { const x = Math.sqrt(1 - r * r); [-x, x].forEach(xx => curve(t => [xx, r * Math.cos(t * 2 * Math.PI), r * Math.sin(t * 2 * Math.PI)], CL.red, 3)); }
+    [-3, 3].forEach(l => curve(t => P((t * 180 - 90) * D2R, l * D2R), CL.blue, 1.5));
+    q(el, '#out').innerHTML = m === 'g' ? `<b style="color:${CL.red}">Đường đỏ</b> = kinh tuyến trục, cũng là đường <b>tiếp xúc</b> giữa ellipsoid và mặt trụ: ở đó k = 1 (không biến dạng). Càng xa đường này, mặt cầu càng “hụt” vào trong trụ nên hình chiếu bị kéo dài (k &gt; 1). Hai đường xanh dương là biên múi 6°.`
+      : `Mặt trụ nhỏ hơn nên <b>cắt</b> ellipsoid theo <b style="color:${CL.red}">hai cát tuyến (đỏ)</b>, mỗi bên cách kinh tuyến trục (xanh lá) 180 km: trên cát tuyến k = 1; giữa hai cát tuyến hình chiếu bị co (k &lt; 1, nhỏ nhất 0,9996 tại kinh tuyến trục); ngoài cát tuyến bị giãn (k &gt; 1). <span style="color:var(--muted)">Hình vẽ phóng đại độ cắt.</span>`;
+  };
+  drag3(c, st, draw); tabs(el, '.mtab button', b => { m = b.dataset.m; draw(); }); draw();
+};
+
+/* ---------- Chương 2B: Dụng cụ và phương pháp đo ---------- */
+// Góc bằng, góc đứng, góc thiên đỉnh trong không gian
+W.angles3d = el => {
+  mk(el, `<canvas width="600" height="340" style="width:100%"></canvas><div style="font-size:12px;color:var(--muted)">Kéo chuột trên hình để xoay góc nhìn.</div><div class="two"><div>` +
+    slider('aa', 'Hướng OA', 0, 359, 1, 125, '°') + slider('va', 'Góc đứng OA', -40, 70, 1, 35, '°') + `</div><div>` + slider('ab', 'Hướng OB', 0, 359, 1, 215, '°') + slider('vb', 'Góc đứng OB', -40, 70, 1, -12, '°') + `</div></div><div class="res" id="out"></div>`);
+  const c = q(el, 'canvas'), g = c.getContext('2d'), st = { rx: .5, ry: -.35 };
+  const draw = () => {
+    const aa = +q(el, '#aa').value, va = +q(el, '#va').value, ab = +q(el, '#ab').value, vb = +q(el, '#vb').value, R = 150, cx = 300, cy = 215;
+    const pr = p => { const r = rotXY(p, st.rx, st.ry); return [cx + R * r[0], cy - R * r[1]]; };
+    const pt = (az, v, L) => [L * Math.cos(v * D2R) * Math.sin(az * D2R), L * Math.sin(v * D2R), L * Math.cos(v * D2R) * Math.cos(az * D2R)];
+    g.clearRect(0, 0, 600, 340);
+    const sq = [[-1.25, 0, -1.25], [1.25, 0, -1.25], [1.25, 0, 1.25], [-1.25, 0, 1.25]].map(pr); g.fillStyle = 'rgba(59,125,224,.10)'; g.strokeStyle = CL.grey; g.lineWidth = 1; g.beginPath(); sq.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.fill(); g.stroke();
+    const O = pr([0, 0, 0]), A = pr(pt(aa, va, 1.15)), B = pr(pt(ab, vb, 1.15)), A1 = pr(pt(aa, 0, 1.15 * Math.cos(va * D2R))), B1 = pr(pt(ab, 0, 1.15 * Math.cos(vb * D2R))), Zp = pr([0, 1.3, 0]);
+    line(g, ...O, ...Zp, CL.green, 1.5, [4, 4]); txt(g, 'thiên đỉnh', Zp[0] + 5, Zp[1] + 4, CL.green, 11);
+    line(g, ...A, ...A1, CL.grey, 1, [4, 3]); line(g, ...B, ...B1, CL.grey, 1, [4, 3]);
+    line(g, ...O, ...A1, CL.blue, 2.5); line(g, ...O, ...B1, CL.blue, 2.5); line(g, ...O, ...A, CL.red, 2.5); line(g, ...O, ...B, CL.red, 2.5);
+    let be = norm360(ab - aa); g.strokeStyle = CL.orange; g.lineWidth = 2.5; g.beginPath(); for (let i = 0; i <= 30; i++) { const p = pr(pt(aa + be * i / 30, 0, .42)); i ? g.lineTo(...p) : g.moveTo(...p); } g.stroke();
+    const bm = pr(pt(aa + be / 2, 0, .56)); txt(g, 'β', bm[0] - 4, bm[1] + 5, CL.orange, 15);
+    [['O', O], ['A', A], ['B', B], ["A′", A1], ["B′", B1]].forEach(([n, p]) => { dot(g, p[0], p[1], ink(), 3.5); txt(g, n, p[0] + 6, p[1] - 6, ink(), 13); });
+    q(el, '#out').innerHTML = `<span style="color:${CL.orange}">Góc bằng</span> β = góc A′OB′ (trên mặt phẳng ngang) = <b>${be}°</b><br><span style="color:${CL.red}">Góc đứng</span>: V<sub>OA</sub> = <b>${va}°</b>, V<sub>OB</sub> = <b>${vb}°</b> ${vb < 0 || va < 0 ? '(âm: hướng ngắm chúc xuống)' : ''}<br><span style="color:${CL.green}">Góc thiên đỉnh</span>: Z<sub>OA</sub> = 90° − V = <b>${90 - va}°</b>, Z<sub>OB</sub> = <b>${90 - vb}°</b><br>Thử đổi góc đứng: A, B lên xuống nhưng <b>β không đổi</b> vì β chỉ phụ thuộc hình chiếu.`;
+  };
+  drag3(c, st, draw); sliders(el, draw, '°'); draw();
+};
+
+// Sơ đồ máy kinh vĩ
+W.theoParts = el => {
+  const P = {
+    dt: ['Bộ phận định tâm', 'Dây dọi, dọi tâm quang học hoặc dọi tâm laser. Mục đích: đưa trục chính (trục đứng LL) của máy đi qua tâm mốc. Thực hiện bằng cách thay đổi vị trí chân ba; định tâm xong thì không được đổi vị trí chân ba nữa.', 1],
+    tt: ['Thủy bình tròn', 'Dùng để cân bằng sơ bộ: nâng, hạ chân ba cho đến khi bọt thủy tròn vào giữa.', 1],
+    td: ['Thủy bình dài', 'Dùng để cân bằng chính xác: điều chỉnh 3 ốc cân ở đế máy cho đến khi bọt thủy vào giữa.', 1],
+    oc: ['Ba ốc cân (đế máy)', 'Vặn để nâng/hạ từng phía của máy khi cân bằng chính xác theo thủy bình dài.', 1],
+    ok: ['Ống kính', 'Hệ 3 thấu kính: vật kính, thị kính, kính điều quang. Độ phóng đại V = f<sub>v</sub>/f<sub>m</sub>. Trong ống kính có màng chữ thập để bắt chính xác mục tiêu.', 2],
+    tq: ['Trục quay của ống kính', 'Trục nằm ngang để ống kính quay lên xuống trong mặt phẳng đứng (đo góc đứng, đảo kính).', 2],
+    bn: ['Bàn độ ngang', 'Vành khắc độ nằm ngang; trị số đọc phục vụ tính góc bằng, giá trị 0° ÷ 360°.', 3],
+    bd: ['Bàn độ đứng', 'Vành khắc độ đứng gắn với trục quay ống kính; trị số đọc phục vụ tính góc đứng, giá trị 0° ÷ 360° hoặc 0° ÷ ±60°.', 3],
+    ds: ['Bộ phận đọc số', 'Kính hiển vi đọc số (máy quang học) hoặc màn hình (máy điện tử) hiển thị số đọc bàn độ ngang và bàn độ đứng.', 3],
+    oh: ['Ốc hãm và ốc vi động', 'Mỗi chuyển động quay (quanh trục đứng và quanh trục ngang) có một ốc hãm để khoá và một ốc vi động để tinh chỉnh khi bắt mục tiêu.', 2]
+  }, GC = [null, CL.green, CL.blue, CL.orange];
+  const f = (id, sh) => `<g data-p="${id}" class="pt" style="cursor:pointer;color:${GC[P[id][2]]}" stroke="currentColor" fill="currentColor" fill-opacity=".25">${sh}</g>`;
+  mk(el, `<svg class="w" viewBox="0 0 560 330" style="width:100%;background:var(--bg)"><g stroke-width="2" fill="none">
+   <path d="M210 262 L150 325 M350 262 L410 325 M280 262 L280 325" stroke="${CL.grey}" stroke-width="5"/>
+   ${f('dt', `<line x1="280" y1="238" x2="280" y2="318" stroke-dasharray="5 4"/><path d="M272 318 h16 l-8 10 z"/>`)}
+   ${f('oc', `<rect x="200" y="238" width="160" height="12" rx="3"/><rect x="212" y="250" width="14" height="14"/><rect x="273" y="250" width="14" height="14"/><rect x="334" y="250" width="14" height="14"/>`)}
+   ${f('bn', `<ellipse cx="280" cy="222" rx="92" ry="15"/>`)}
+   ${f('tt', `<circle cx="228" cy="200" r="9"/><circle cx="228" cy="200" r="3" fill-opacity="1"/>`)}
+   ${f('td', `<rect x="256" y="190" width="50" height="11" rx="5"/><circle cx="281" cy="195.5" r="3" fill-opacity="1"/>`)}
+   <path d="M214 205 V100 q0 -10 10 -10 h8 v115 M346 205 V100 q0 -10 -10 -10 h-8 v115 M214 205 h132" stroke="${CL.grey}" stroke-width="2.5"/>
+   ${f('bd', `<circle cx="360" cy="118" r="34"/>`)}
+   ${f('tq', `<line x1="196" y1="118" x2="400" y2="118" stroke-dasharray="7 4"/>`)}
+   ${f('ok', `<g transform="rotate(-18 280 118)"><rect x="205" y="103" width="150" height="30" rx="6"/><rect x="190" y="98" width="18" height="40" rx="3"/><rect x="355" y="108" width="16" height="20"/></g>`)}
+   ${f('ds', `<rect x="238" y="150" width="84" height="26" rx="4"/><text x="280" y="168" font-size="12" text-anchor="middle" stroke="none" fill-opacity="1">60°10′08″</text>`)}
+   ${f('oh', `<circle cx="196" cy="160" r="8"/><circle cx="196" cy="182" r="6"/><circle cx="366" cy="170" r="7"/>`)}
+  </g></svg>
+  <div style="font-size:13px;margin:6px 0"><span class="sw" style="background:${CL.green}"></span> định tâm, cân bằng &nbsp; <span class="sw" style="background:${CL.blue}"></span> ngắm &nbsp; <span class="sw" style="background:${CL.orange}"></span> đọc số</div>
+  <div class="res" id="d">Bấm vào từng bộ phận trên sơ đồ hoặc tên bên dưới.</div><div class="mtab">${Object.keys(P).map(k => `<button data-k="${k}">${P[k][0]}</button>`).join('')}</div>`);
+  const show = k => { q(el, '#d').innerHTML = `<b>${P[k][0]}</b> <span class="pill2">${['', 'Định tâm – cân bằng', 'Ngắm', 'Đọc số'][P[k][2]]}</span><br>${P[k][1]}`; qa(el, '.mtab button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); qa(el, 'g.pt').forEach(x => x.style.opacity = x.dataset.p === k ? 1 : .4); };
+  qa(el, 'g.pt').forEach(x => x.onclick = () => show(x.dataset.p)); qa(el, '.mtab button').forEach(b => b.onclick = () => show(b.dataset.k));
+};
+
+// Trò chơi cân bằng máy: đưa bọt thủy vào giữa
+W.levelUp = el => {
+  mk(el, `<div class="two"><div><canvas width="300" height="300" style="width:100%;max-width:320px"></canvas></div><div>` + slider('s1', 'Ốc/chân số 1 (phía trên)', -10, 10, .1, 0, '') + slider('s2', 'Ốc/chân số 2 (trái dưới)', -10, 10, .1, 0, '') + slider('s3', 'Ốc/chân số 3 (phải dưới)', -10, 10, .1, 0, '') + `<button class="btn" id="re">🎲 Đặt máy lệch kiểu khác</button><div class="res" id="out"></div></div></div>`);
+  const g = q(el, 'canvas').getContext('2d'), U = [90, 210, 330].map(a => [Math.cos(a * D2R), -Math.sin(a * D2R)]); let t0 = [5.2, -3.4], seed = 4;
+  const draw = () => {
+    const s = ['s1', 's2', 's3'].map(i => +q(el, '#' + i).value); let tx = t0[0], ty = t0[1]; s.forEach((v, i) => { tx += v * U[i][0]; ty += v * U[i][1]; });
+    const d = Math.hypot(tx, ty), k = 11, lim = 100, bx = 150 + (d * k > lim ? tx / d * lim : tx * k), by = 150 + (d * k > lim ? ty / d * lim : ty * k), ok = d < .7;
+    g.clearRect(0, 0, 300, 300); g.fillStyle = 'rgba(31,165,106,.15)'; g.strokeStyle = CL.grey; g.lineWidth = 2; g.beginPath(); g.arc(150, 150, 125, 0, 7); g.fill(); g.stroke();
+    g.strokeStyle = ok ? CL.green : CL.red; g.lineWidth = 2.5; g.beginPath(); g.arc(150, 150, 27, 0, 7); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.9)'; g.strokeStyle = CL.grey; g.lineWidth = 1.5; g.beginPath(); g.arc(bx, by, 22, 0, 7); g.fill(); g.stroke();
+    U.forEach((u, i) => { dot(g, 150 + 140 * u[0], 150 + 140 * u[1], CL.blue, 9); txt(g, i + 1, 150 + 140 * u[0], 150 + 140 * u[1] + 4, '#fff', 12, 'center'); });
+    q(el, '#out').innerHTML = ok ? `<span class="ok">✓ Bọt đã vào giữa — máy đã cân bằng.</span> Lúc này trục đứng của máy trùng phương dây dọi.` : `Bọt còn lệch <b>${fmt(d, 1)}</b> vạch. Bọt khí luôn chạy về <b>phía cao</b>: muốn bọt rời xa một ốc thì hạ ốc đó xuống (hoặc nâng phía đối diện).`;
+  };
+  sliders(el, draw, ''); q(el, '#re').onclick = () => { const r = rng(seed++ * 97 + 3); t0 = [(r() - .5) * 14, (r() - .5) * 14]; ['s1', 's2', 's3'].forEach(i => { q(el, '#' + i).value = 0; q(el, '#' + i + 'v').textContent = '0'; }); draw(); }; draw();
+};
+
+// Độ phóng đại ống kính
+W.magni = el => {
+  mk(el, slider('fv', 'Tiêu cự vật kính f_v', 100, 500, 5, 250, ' mm') + slider('fm', 'Tiêu cự thị kính f_m', 5, 25, .5, 10, ' mm') + `<div class="res" id="out"></div>`);
+  const f = () => { const a = +q(el, '#fv').value, b = +q(el, '#fm').value; q(el, '#out').innerHTML = `V<sup>x</sup> = f<sub>v</sub> / f<sub>m</sub> = ${a} / ${String(b).replace('.', ',')} = <b>${fmt(a / b, 1)} lần</b> — ảnh của vật nhìn qua ống kính to gấp ${fmt(a / b, 0)} lần so với mắt thường.`; };
+  sliders(el, f, ' mm'); f();
+};
+
+// Một lần đo góc đơn giản: thuận kính + đảo kính
+W.angleSet = el => {
+  mk(el, `<div class="two"><div><canvas width="300" height="290" style="width:100%;max-width:340px"></canvas></div><div><b>Nửa lần đo thuận kính</b>${tfield('a1', 'a₁ (ngắm điểm 2)', '20 10 00')}${tfield('b1', 'b₁ (ngắm điểm 3)', '80 20 10')}<b>Nửa lần đo đảo kính</b>${tfield('b2', 'b₂ (ngắm điểm 3)', '260 20 16')}${tfield('a2', 'a₂ (ngắm điểm 2)', '200 10 10')}<div style="font-size:12px;color:var(--muted)">Nhập dạng “độ phút giây”, ví dụ 80 20 10</div></div></div><div class="res" id="out"></div>`);
+  const g = q(el, 'canvas').getContext('2d');
+  const draw = () => {
+    const v = ['a1', 'b1', 'b2', 'a2'].map(i => parseDMS(q(el, '#' + i).value));
+    if (v.some(isNaN)) { q(el, '#out').innerHTML = '<span class="bad">Hãy nhập đủ 4 số đọc dạng “độ phút giây”.</span>'; return; }
+    const [a1, b1, b2, a2] = v, B1 = norm360(b1 - a1), B2 = norm360(b2 - a2), df = (B1 - B2) * 3600, be = (B1 + B2) / 2, ok = Math.abs(df) <= 30.0001;
+    g.clearRect(0, 0, 300, 290); const cx = 150, cy = 150, R = 105, dir = a => [cx + R * Math.sin(a * D2R), cy - R * Math.cos(a * D2R)];
+    g.strokeStyle = CL.grey; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+    for (let a = 0; a < 360; a += 30) { const p = dir(a); line(g, cx + (p[0] - cx) * .93, cy + (p[1] - cy) * .93, p[0], p[1], CL.grey, 1); txt(g, a, cx + (p[0] - cx) * 1.14, cy + (p[1] - cy) * 1.14 + 4, CL.grey, 10, 'center'); }
+    const p2 = dir(a1), p3 = dir(b1); arrow(g, cx, cy, ...p2, CL.blue, 2.5); arrow(g, cx, cy, ...p3, CL.red, 2.5); txt(g, '2', p2[0] + 6, p2[1] - 6, CL.blue, 15); txt(g, '3', p3[0] + 6, p3[1] + 4, CL.red, 15);
+    g.strokeStyle = CL.orange; g.lineWidth = 2.5; g.beginPath(); g.arc(cx, cy, 38, (a1 - 90) * D2R, (a1 + B1 - 90) * D2R); g.stroke(); const pm = [cx + 52 * Math.sin((a1 + B1 / 2) * D2R), cy - 52 * Math.cos((a1 + B1 / 2) * D2R)]; txt(g, 'β', pm[0] - 4, pm[1] + 5, CL.orange, 15);
+    dot(g, cx, cy, ink()); txt(g, '1 (trạm máy)', cx, cy + 20, ink(), 12, 'center'); txt(g, 'bàn độ ngang (vị trí thuận kính)', 150, 284, CL.grey, 11, 'center');
+    q(el, '#out').innerHTML = `Thuận kính: β′ = b₁ − a₁ = <b>${fmtDMS(B1)}</b> &nbsp;·&nbsp; Đảo kính: β″ = b₂ − a₂ = <b>${fmtDMS(B2)}</b><br>Chênh lệch giữa hai nửa lần đo: <b>${fmt(Math.abs(df), 0)}″</b> ${ok ? '<span class="ok">≤ 30″ → kết quả đo đạt ✓</span>' : '<span class="bad">&gt; 30″ → không đạt, phải đo lại ✗</span>'}<br>Góc một lần đo: β = (β′ + β″)/2 = <b>${fmtDMS(be, 1)}</b>
+    <br><span style="color:var(--muted)">Mở rộng: 2C = số đọc thuận − (số đọc đảo ± 180°): hướng 2 là ${fmt((norm360(a1 - a2 + 180 + 180) - 180) * 3600, 0)}″, hướng 3 là ${fmt((norm360(b1 - b2 + 180 + 180) - 180) * 3600, 0)}″.</span>`;
+  };
+  qa(el, 'input').forEach(i => i.oninput = draw); draw();
+};
+
+// Đo hai vị trí bàn độ khử sai số 2C
+W.faceAvg = el => {
+  mk(el, slider('c', 'Sai số trục ngắm c', -60, 60, 1, 20, '″') + `<div class="res" id="out"></div>`);
+  const f = () => { const c = +q(el, '#c').value, T = 45, L = T + c / 3600, Rr = T + 180 - c / 3600; q(el, '#out').innerHTML = `Hướng thật (không sai số): 45°00′00″<br>Số đọc thuận kính: L = <b>${fmtDMS(L)}</b> (lệch ${c >= 0 ? '+' : '−'}${Math.abs(c)}″) &nbsp;·&nbsp; Số đọc đảo kính: R = <b>${fmtDMS(Rr)}</b> (lệch ${c >= 0 ? '−' : '+'}${Math.abs(c)}″)<br>2C = L − (R − 180°) = <b>${2 * c}″</b> &nbsp;·&nbsp; Trung bình (L + R − 180°)/2 = <b>${fmtDMS((L + Rr - 180) / 2)}</b> → sai số biến mất.`; };
+  sliders(el, f, '″'); f();
+};
+
+// Đo dài bằng thước: kiểm tra đo đi – đo về
+W.tapeCheck = el => {
+  mk(el, `<div class="mtab"><button data-t="2000" class="on">Đất bằng phẳng (1/2000)</button><button data-t="1000">Đất dốc (1/1000)</button></div>` + field('sd', 'Đo đi S_đi (m)', 124.36) + field('sv', 'Đo về S_về (m)', 124.31) + `<div class="res" id="out"></div>`);
+  let T = 2000; const f = () => { const a = num(el, 'sd', 0), b = num(el, 'sv', 0), d = Math.abs(a - b), m = (a + b) / 2; if (m <= 0) return; const t = d === 0 ? Infinity : m / d, ok = t >= T; q(el, '#out').innerHTML = `ΔS = |S<sub>đi</sub> − S<sub>về</sub>| = <b>${fmt(d, 3)} m</b> &nbsp;·&nbsp; S<sub>TB</sub> = <b>${fmt(m, 3)} m</b><br>ΔS / S<sub>TB</sub> = <b>1/${isFinite(t) ? Math.floor(t).toLocaleString('vi-VN') : '∞'}</b> ${ok ? `<span class="ok">≤ 1/${T} → đạt ✓ Lấy S = S<sub>TB</sub> = ${fmt(m, 3)} m</span>` : `<span class="bad">&gt; 1/${T} → không đạt, đo lại ✗</span>`}<br><span style="color:var(--muted)">Với cạnh này, chênh lệch cho phép tối đa là ${fmt(m / T * 100, 1)} cm.</span>`; };
+  qa(el, 'input').forEach(i => i.oninput = f); tabs(el, '.mtab button', b => { T = +b.dataset.t; f(); }); f();
+};
+
+// Thị cự + đo cao lượng giác
+W.stadia = el => {
+  mk(el, `<canvas width="600" height="260" style="width:100%"></canvas><div class="two"><div>${field('ct', 'Chỉ trên CT (m)', 1.8, .001)}${field('cg', 'Chỉ giữa CG = l (m)', 1.5, .001)}${field('cd', 'Chỉ dưới CD (m)', 1.2, .001)}</div><div>${field('v', 'Góc đứng V (độ)', 5, .1)}${field('i', 'Chiều cao máy i (m)', 1.45, .001)}</div></div><div class="res" id="out"></div>`);
+  const g = q(el, 'canvas').getContext('2d');
+  const draw = () => {
+    const ct = num(el, 'ct', 0), cg = num(el, 'cg', 0), cd = num(el, 'cd', 0), V = num(el, 'v', 0), ih = num(el, 'i', 0), n = ct - cd, c2 = Math.cos(V * D2R) ** 2, S = 100 * n * c2, h = S * Math.tan(V * D2R) + ih - cg;
+    g.clearRect(0, 0, 600, 260); const va = Math.max(-25, Math.min(25, V)) * D2R, ax = 80, ay = 215 - Math.max(0, -Math.tan(va)) * 0, bx = 500, gyB = 215 - Math.tan(va) * 300 * .55;
+    g.strokeStyle = CL.grey; g.lineWidth = 2.5; g.beginPath(); g.moveTo(20, 219); g.quadraticCurveTo(300, (219 + gyB) / 2 + 12, 585, gyB + 3); g.stroke();
+    const iy = 215 - 62; line(g, ax, iy, ax - 16, 217, CL.blue, 2); line(g, ax, iy, ax + 16, 217, CL.blue, 2); g.fillStyle = CL.blue; g.fillRect(ax - 13, iy - 7, 26, 12);
+    g.fillStyle = 'rgba(200,170,90,.9)'; g.fillRect(bx - 4, gyB - 150, 8, 150);
+    const yg = gyB - 78, yt = yg - 30, yd = yg + 30; [[yt, 'CT'], [yg, 'CG'], [yd, 'CD']].forEach(([y, nm], k) => { line(g, ax + 13, iy, bx, y, k === 1 ? CL.red : CL.orange, k === 1 ? 2 : 1.3, k === 1 ? [] : [5, 4]); dot(g, bx, y, k === 1 ? CL.red : CL.orange, 3.5); txt(g, nm, bx + 10, y + 4, ink(), 12); });
+    line(g, ax + 13, iy, bx - 40, iy, CL.grey, 1.2, [4, 4]); txt(g, 'V', ax + 90, iy - (yg < iy ? 6 : -16), CL.red, 14); txt(g, 'i', ax - 26, (iy + 215) / 2, CL.blue, 14);
+    txt(g, 'A', ax - 4, 240, ink(), 14); txt(g, 'B', bx - 4, gyB + 22, ink(), 14); txt(g, 'n = CT − CD', bx + 10, yg + 52, CL.orange, 12);
+    const warn = Math.abs((ct + cd) / 2 - cg) > .0025 ? `<br><span class="bad">Lưu ý: CG khác (CT + CD)/2 = ${fmt((ct + cd) / 2)} hơn 2 mm — nên đọc lại mia.</span>` : '';
+    q(el, '#out').innerHTML = n <= 0 ? '<span class="bad">CT phải lớn hơn CD.</span>' : `n = CT − CD = <b>${fmt(n)} m</b> &nbsp;·&nbsp; cos²V = ${fmt(c2, 4)}<br><b>Khoảng cách ngang</b> S<sub>AB</sub> = k·n·cos²V = 100 × ${fmt(n)} × ${fmt(c2, 4)} = <b>${fmt(S, 2)} m</b><br><b>Chênh cao (đo cao lượng giác)</b> h<sub>AB</sub> = S·tgV + i − l = ${fmt(S, 2)} × ${fmt(Math.tan(V * D2R), 4)} + ${fmt(ih)} − ${fmt(cg)} = <b>${fmt(h, 3)} m</b>${warn}`;
+  };
+  qa(el, 'input').forEach(i => i.oninput = draw); draw();
+};
+
+// Đo cao hình học: phía trước và từ giữa
+W.geoLevel = el => {
+  mk(el, `<div class="mtab"><button data-m="g" class="on">Đo cao từ giữa</button><button data-m="t">Đo cao phía trước</button></div><canvas width="600" height="250" style="width:100%"></canvas>` + slider('h', 'Chênh cao thật h_AB', -1.2, 1.2, .01, .65, ' m') + slider('ds', 'Khoảng cách máy → mia sau', 10, 100, 1, 50, ' m') + slider('dt', 'Khoảng cách máy → mia trước', 10, 100, 1, 50, ' m') + slider('e', 'Trục ngắm bị nghiêng (mm trên 10 m)', 0, 3, .1, 1, ' mm') + `<div class="res" id="out"></div>`);
+  const g = q(el, 'canvas').getContext('2d'); let m = 'g';
+  const draw = () => {
+    const h = +q(el, '#h').value, ds = +q(el, '#ds').value, dt = +q(el, '#dt').value, e = +q(el, '#e').value / 1e4, ih = 1.5;
+    q(el, '#ds').parentElement.style.display = m === 'g' ? '' : 'none';
+    g.clearRect(0, 0, 600, 250); const k = 42, yA = 185, yB = yA - h * k, xA = 90, xB = 510, xM = m === 'g' ? xA + (xB - xA) * ds / (ds + dt) : xA, zM = m === 'g' ? yA + (yB - yA) * (xM - xA) / (xB - xA) : yA, yH = m === 'g' ? Math.min(yA, yB) - 1.3 * k : yA - ih * k;
+    line(g, 20, yA + 2, xA, yA, CL.grey, 2.5); line(g, xA, yA, xB, yB, CL.grey, 2.5); line(g, xB, yB, 585, yB - 2, CL.grey, 2.5);
+    const mia = (x, y) => { g.fillStyle = 'rgba(200,170,90,.9)'; g.fillRect(x - 4, y - 3.4 * k, 8, 3.4 * k); };
+    if (m === 'g') mia(xA, yA); mia(xB, yB);
+    line(g, xM, yH, xM - 14, zM, CL.blue, 2); line(g, xM, yH, xM + 14, zM, CL.blue, 2); g.fillStyle = CL.blue; g.fillRect(xM - 14, yH - 6, 28, 11);
+    line(g, m === 'g' ? xA : xM, yH, xB, yH, CL.green, 1.5, [6, 4]);
+    const er = d => e * d * k * 12; // phóng đại để nhìn thấy
+    if (e > 0) { if (m === 'g') line(g, xM, yH, xA, yH - er(ds), CL.red, 1.5); line(g, xM, yH, xB, yH - er(dt), CL.red, 1.5); }
+    txt(g, 'A', xA - 5, yA + 20, ink(), 14); txt(g, 'B', xB - 5, yB + 20, ink(), 14); txt(g, 'tia ngắm ngang', (xM + xB) / 2, yH - 8, CL.green, 12, 'center');
+    let o;
+    if (m === 'g') {
+      const la0 = (yA - yH) / k, lb0 = la0 - h, la = la0 + e * ds, lb = lb0 + e * dt, hm = la - lb; dot(g, xA, yH, CL.green); dot(g, xB, yH, CL.green); txt(g, 'lₐ', xA + 8, yH + 16, ink(), 13); txt(g, 'l_b', xB + 8, yH + 16, ink(), 13);
+      o = `Số đọc mia sau l<sub>a</sub> = <b>${fmt(la)}</b>, mia trước l<sub>b</sub> = <b>${fmt(lb)}</b> ⇒ h<sub>AB</sub> = l<sub>a</sub> − l<sub>b</sub> = <b>${fmt(hm)} m</b><br>Sai so với chênh cao thật: <b>${fmt((hm - h) * 1000, 1)} mm</b> ${Math.abs(hm - h) < 5e-5 ? '<span class="ok">— hai tia ngắm dài bằng nhau nên sai số trục ngắm triệt tiêu ✓</span>' : `(vì hai khoảng cách lệch nhau ${Math.abs(ds - dt)} m)`}`;
+    } else {
+      const lb = ih - h + e * dt, hm = ih - lb; dot(g, xB, yH, CL.green); txt(g, 'l_b', xB + 8, yH + 16, ink(), 13); txt(g, 'iₐ', xA - 30, (yH + yA) / 2, CL.blue, 14);
+      o = `Chiều cao máy i<sub>a</sub> = <b>${fmt(ih)}</b>, số đọc chỉ giữa trên mia l<sub>b</sub> = <b>${fmt(lb)}</b> ⇒ h<sub>AB</sub> = i<sub>a</sub> − l<sub>b</sub> = <b>${fmt(hm)} m</b><br>Sai so với chênh cao thật: <b>${fmt((hm - h) * 1000, 1)} mm</b> ${e > 0 ? '<span class="bad">— toàn bộ sai số trục ngắm trên quãng ' + dt + ' m đi thẳng vào kết quả</span>' : ''}`;
+    }
+    q(el, '#out').innerHTML = o + `<br><span style="color:var(--muted)">Mở rộng: tia đỏ là tia ngắm thực khi trục ngắm bị nghiêng (vẽ phóng đại).</span>`;
+  };
+  sliders(el, draw, id => id === 'e' ? ' mm' : ' m'); tabs(el, '.mtab button', b => { m = b.dataset.m; draw(); }); draw();
+};
+
+/* ---------- Chương 3: Sai số ---------- */
+W.randProps = el => {
+  mk(el, `<canvas width="600" height="270" style="width:100%"></canvas>` + slider('n', 'Số lần đo n', 20, 3000, 10, 200, '') + slider('m', 'Sai số trung phương m', 1, 10, .5, 4, ' mm') + `<button class="btn" id="re">🎲 Đo lại</button><div class="res" id="out"></div>`);
+  const g = q(el, 'canvas').getContext('2d'); let seed = 11;
+  const draw = () => {
+    const n = +q(el, '#n').value, m = +q(el, '#m').value, r = rng(seed), v = []; for (let i = 0; i < n; i++) v.push(gauss(r) * m);
+    const nb = 32, lim = 4 * m, bw = 2 * lim / nb, bins = Array(nb).fill(0); v.forEach(x => { const b = Math.floor((x + lim) / bw); if (b >= 0 && b < nb) bins[b]++; });
+    const mxb = Math.max(...bins, n * bw / (m * Math.sqrt(2 * Math.PI))), X0 = 30, X1 = 580, Y0 = 225, kx = (X1 - X0) / (2 * lim), ky = 185 / mxb;
+    g.clearRect(0, 0, 600, 270); bins.forEach((b, i) => { const xa = -lim + i * bw; g.fillStyle = Math.abs(xa + bw / 2) > 2 * m ? 'rgba(224,82,82,.75)' : 'rgba(59,125,224,.6)'; g.fillRect(X0 + (xa + lim) * kx + 1, Y0 - b * ky, bw * kx - 2, b * ky); });
+    g.strokeStyle = CL.orange; g.lineWidth = 2; g.beginPath(); for (let x = -lim; x <= lim; x += lim / 60) { const y = n * bw / (m * Math.sqrt(2 * Math.PI)) * Math.exp(-x * x / (2 * m * m)); x === -lim ? g.moveTo(X0, Y0 - y * ky) : g.lineTo(X0 + (x + lim) * kx, Y0 - y * ky); } g.stroke();
+    line(g, X0, Y0, X1, Y0, CL.grey, 1); [-2, 2].forEach(s => { const x = X0 + (s * m + lim) * kx; line(g, x, 20, x, Y0, CL.red, 1.5, [5, 4]); txt(g, (s < 0 ? '−' : '+') + 'Δgh = ' + (s < 0 ? '−' : '') + '2m', x, 14, CL.red, 12, 'center'); });
+    line(g, X0 + lim * kx, 30, X0 + lim * kx, Y0, CL.grey, 1, [2, 3]); [-4, -2, 0, 2, 4].forEach(s => txt(g, fmt(s * m, 0), X0 + (s * m + lim) * kx, Y0 + 16, CL.grey, 11, 'center')); txt(g, 'giá trị sai số Δ (mm)', 300, 262, CL.grey, 11, 'center');
+    const pos = v.filter(x => x > 0).length, in1 = v.filter(x => Math.abs(x) <= m).length, in2 = v.filter(x => Math.abs(x) <= 2 * m).length, mean = v.reduce((a, b) => a + b, 0) / n, mx = Math.max(...v.map(Math.abs));
+    q(el, '#out').innerHTML = `<b>① Giới hạn:</b> sai số lớn nhất |Δ|<sub>max</sub> = ${fmt(mx, 1)} mm; có <b>${fmt(in2 / n * 100, 1)}%</b> nằm trong ±2m (cột đỏ là phần vượt).<br><b>② Tập trung:</b> <b>${fmt(in1 / n * 100, 1)}%</b> số lần đo có |Δ| ≤ m — sai số nhỏ xuất hiện nhiều hơn sai số lớn.<br><b>③ Đối xứng:</b> ${pos} sai số dương / ${n - pos} sai số âm.<br><b>④ Bù trừ:</b> [Δ]/n = <b>${fmt(mean, 2)} mm</b> — tăng n lên sẽ thấy tiến dần về 0.`;
+  };
+  sliders(el, draw, id => id === 'm' ? ' mm' : ''); q(el, '#re').onclick = () => { seed = (seed * 31 + 7) % 99991; draw(); }; draw();
+};
+
+W.mseCalc = el => {
+  const PRE = { 'VD1 – Tổ 1 (Δ, cm)': ['d', '+4; -3; -5; +3; +2; -1; +5; -4; -3; +4', 'cm'], 'VD1 – Tổ 2 (Δ, cm)': ['d', '-1; +2; +8; +3; +2; -2; +9; +1; -4; -2', 'cm'], 'VD2 – 4 lần đo (m)': ['x', '1,01; 1,02; 0,98; 1,02', 'm'] };
+  mk(el, `<div class="mtab" id="pre">${Object.keys(PRE).map((k, i) => `<button data-k="${k}" class="${i ? '' : 'on'}">${k}</button>`).join('')}</div>
+  <div class="mtab" id="md"><button data-m="d" class="on">Nhập sai số thực Δ (đã biết giá trị thực) → Gauss</button><button data-m="x">Nhập trị đo x (chưa biết giá trị thực) → Bessel</button></div>
+  <label class="lab"><span>Dãy số (cách nhau bằng dấu ; )</span></label><textarea id="t" rows="2" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px inherit"></textarea><div class="res" id="out"></div>`);
+  let md = 'd', unit = 'cm';
+  const f = () => {
+    const a = q(el, '#t').value.split(/[;\n]+/).map(s => s.trim().replace(',', '.')).filter(Boolean).map(Number);
+    if (a.length < 2 || a.some(isNaN)) { q(el, '#out').innerHTML = '<span class="bad">Nhập ít nhất 2 số, cách nhau bằng dấu chấm phẩy.</span>'; return; }
+    const n = a.length; let dev, s2, m, head, sc = 1, u = unit;
+    if (md === 'd') { dev = a; s2 = a.reduce((x, y) => x + y * y, 0); m = Math.sqrt(s2 / n); head = `n = ${n} · [ΔΔ] = <b>${fmt(s2, 2)}</b> ⇒ m = √([ΔΔ]/n) = √(${fmt(s2, 2)}/${n}) = <b>±${fmt(m, 2)} ${u}</b> (công thức Gauss)`; }
+    else { const mean = a.reduce((x, y) => x + y, 0) / n; if (unit === 'm') { sc = 100; u = 'cm'; } dev = a.map(x => (x - mean) * sc); s2 = dev.reduce((x, y) => x + y * y, 0); m = Math.sqrt(s2 / (n - 1)); head = `n = ${n} · x<sub>TB</sub> = <b>${fmt(mean, 4)} ${unit}</b> · v<sub>i</sub> = x<sub>i</sub> − x<sub>TB</sub> = ${dev.map(d => fmt(d, 2)).join('; ')} (${u})<br>[vv] = <b>${fmt(s2, 2)}</b> ⇒ m = √([vv]/(n−1)) = √(${fmt(s2, 2)}/${n - 1}) = <b>±${fmt(m, 2)} ${u}</b> (công thức Bessel)`; }
+    const gh = 2 * m, out = dev.map((d, i) => Math.abs(d) > gh ? `lần ${i + 1} (${d > 0 ? '+' : ''}${fmt(d, 1)})` : null).filter(Boolean);
+    q(el, '#out').innerHTML = head + `<br>Sai số giới hạn Δ<sub>gh</sub> = 2m = <b>±${fmt(gh, 2)} ${u}</b> → ${out.length ? '<span class="bad">vượt giới hạn: ' + out.join(', ') + '</span>' : '<span class="ok">không có lần đo nào vượt giới hạn ✓</span>'}<br>Sai số trung phương của trị trung bình cộng: M = m/√n = ${fmt(m, 2)}/√${n} = <b>±${fmt(m / Math.sqrt(n), 2)} ${u}</b>`;
+  };
+  const setP = k => { const p = PRE[k]; md = p[0]; unit = p[2]; q(el, '#t').value = p[1]; qa(el, '#md button').forEach(x => x.classList.toggle('on', x.dataset.m === md)); f(); };
+  tabs(el, '#pre button', b => setP(b.dataset.k)); tabs(el, '#md button', b => { md = b.dataset.m; f(); }); q(el, '#t').oninput = f; setP(Object.keys(PRE)[0]);
+};
+
+W.meanErr = el => {
+  mk(el, `<canvas width="600" height="200" style="width:100%"></canvas><div class="two"><div class="mini"><h4>Tổ 1</h4>${field('m1', 'm₁ (cm)', 3)}${field('n1', 'Số lần đo n₁', 3, 1)}</div><div class="mini"><h4>Tổ 2</h4>${field('m2', 'm₂ (cm)', 4)}${field('n2', 'Số lần đo n₂', 6, 1)}</div></div><div class="res" id="out"></div>`);
+  const g = q(el, 'canvas').getContext('2d');
+  const f = () => {
+    const m1 = num(el, 'm1', 1), n1 = Math.max(1, num(el, 'n1', 1)), m2 = num(el, 'm2', 1), n2 = Math.max(1, num(el, 'n2', 1)), M1 = m1 / Math.sqrt(n1), M2 = m2 / Math.sqrt(n2);
+    g.clearRect(0, 0, 600, 200); const X0 = 45, Y0 = 170, mm = Math.max(m1, m2), X = n => X0 + (n - 1) / 24 * 530, Y = v => Y0 - v / mm * 140;
+    line(g, X0, Y0, 585, Y0, CL.grey, 1); line(g, X0, Y0, X0, 14, CL.grey, 1); txt(g, 'M', 28, 22, CL.grey, 12); txt(g, 'số lần đo n →', 585, 190, CL.grey, 11, 'right'); [1, 5, 10, 15, 20, 25].forEach(n => txt(g, n, X(n), 186, CL.grey, 11, 'center'));
+    [[m1, n1, CL.blue, 'Tổ 1'], [m2, n2, CL.red, 'Tổ 2']].forEach(([m, n, c, nm]) => { g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); for (let k = 1; k <= 25; k += .5) k === 1 ? g.moveTo(X(k), Y(m / Math.sqrt(k))) : g.lineTo(X(k), Y(m / Math.sqrt(k))); g.stroke(); const nn = Math.min(25, n); dot(g, X(nn), Y(m / Math.sqrt(n)), c, 6); txt(g, nm, X(nn) + 9, Y(m / Math.sqrt(n)) - 8, c, 12); });
+    q(el, '#out').innerHTML = `M₁ = m₁/√n₁ = ${fmt(m1, 1)}/√${n1} = <b>±${fmt(M1, 1)} cm</b> &nbsp;·&nbsp; M₂ = m₂/√n₂ = ${fmt(m2, 1)}/√${n2} = <b>±${fmt(M2, 1)} cm</b><br>KL: <b>${Math.abs(M1 - M2) < 1e-9 ? 'hai tổ chính xác như nhau' : M1 < M2 ? 'Tổ 1 đo chính xác hơn' : 'Tổ 2 đo chính xác hơn'}</b> (trị trung bình nào có M nhỏ hơn thì chính xác hơn).<br><span style="color:var(--muted)">Đường cong M = m/√n giảm nhanh lúc đầu rồi thoải dần: muốn M giảm một nửa phải đo gấp 4 lần.</span>`;
+  };
+  qa(el, 'input').forEach(i => i.oninput = f); f();
+};
+
+W.relErr = el => {
+  mk(el, `<div class="two"><div class="mini"><h4>Cạnh S₁</h4>${field('s1', 'S₁ (m)', 100)}${field('m1', 'm₁ (mm)', 10)}</div><div class="mini"><h4>Cạnh S₂</h4>${field('s2', 'S₂ (m)', 2)}${field('m2', 'm₂ (mm)', 1)}</div></div><div class="res" id="out"></div>`);
+  const f = () => { const s1 = num(el, 's1', 1), m1 = num(el, 'm1', 1), s2 = num(el, 's2', 1), m2 = num(el, 'm2', 1); if (m1 <= 0 || m2 <= 0) return; const T1 = s1 * 1000 / m1, T2 = s2 * 1000 / m2; q(el, '#out').innerHTML = `m₁/S₁ = ${fmt(m1, 1)} mm / ${fmt(s1, 2)} m = <b>1/${Math.round(T1).toLocaleString('vi-VN')}</b> &nbsp;·&nbsp; m₂/S₂ = ${fmt(m2, 1)} mm / ${fmt(s2, 2)} m = <b>1/${Math.round(T2).toLocaleString('vi-VN')}</b><br>KL: <b>${Math.abs(T1 - T2) < 1e-9 ? 'hai cạnh đo chính xác như nhau' : T1 > T2 ? 'cạnh S₁ đo chính xác hơn' : 'cạnh S₂ đo chính xác hơn'}</b> — mẫu số T càng lớn càng chính xác, dù sai số tuyệt đối ${m1 > m2 ? 'm₁ lớn hơn m₂' : m1 < m2 ? 'm₁ nhỏ hơn m₂' : 'bằng nhau'}.`; };
+  qa(el, 'input').forEach(i => i.oninput = f); f();
+};
+
+W.propag = el => {
+  const PRE = { 'Tổng 3 góc tam giác (m = 15″)': [[1, 15], [1, 15], [1, 15], '″'], 'Chênh cao h = a − b (m = 1 mm)': [[1, 1], [-1, 1], [0, 0], ' mm'], 'Chu vi F = 2a + 2b': [[2, 3], [2, 4], [0, 0], ' mm'] };
+  mk(el, `<div class="mtab" id="pre">${Object.keys(PRE).map((k, i) => `<button data-k="${k}" class="${i ? '' : 'on'}">${k}</button>`).join('')}</div><p style="margin:6px 0">Hàm tuyến tính F = k₁x₁ + k₂x₂ + k₃x₃ (để k = 0 nếu không dùng):</p><div class="tw"><table><tr><th></th><th>Hệ số k<sub>i</sub></th><th>Sai số trung phương m<sub>i</sub></th><th>k<sub>i</sub>²·m<sub>i</sub>²</th></tr>${[1, 2, 3].map(i => `<tr><td>x<sub>${i}</sub></td><td><input type="number" id="k${i}" step="any" style="width:90px"></td><td><input type="number" id="m${i}" step="any" style="width:90px"></td><td id="p${i}"></td></tr>`).join('')}</table></div><div class="res" id="out"></div>`);
+  let u = '″';
+  const f = () => { let s = 0; const parts = []; [1, 2, 3].forEach(i => { const k = num(el, 'k' + i, 0), m = num(el, 'm' + i, 0), p = k * k * m * m; q(el, '#p' + i).textContent = fmt(p, 2); s += p; if (k) parts.push(`(${fmt(k, 2).replace(/,?0+$/, '')})²·${fmt(m, 2).replace(/,?0+$/, '')}²`); }); q(el, '#out').innerHTML = `m<sub>F</sub>² = ${parts.join(' + ') || '0'} = <b>${fmt(s, 2)}</b> ⇒ m<sub>F</sub> = <b>±${fmt(Math.sqrt(s), 2)}${u}</b><br><span style="color:var(--muted)">Dấu của hệ số không quan trọng vì k được bình phương: sai số của tổng và của hiệu như nhau.</span>`; };
+  const setP = k => { const p = PRE[k]; u = p[3]; [0, 1, 2].forEach(i => { q(el, '#k' + (i + 1)).value = p[i][0]; q(el, '#m' + (i + 1)).value = p[i][1]; }); f(); };
+  qa(el, 'input').forEach(i => i.oninput = f); tabs(el, '#pre button', b => setP(b.dataset.k)); setP(Object.keys(PRE)[0]);
+};
+
+W.propagArea = el => {
+  mk(el, `<div class="two"><div>${field('a', 'Cạnh a (m)', 40)}${field('ma', 'm_a (cm)', 2)}</div><div>${field('b', 'Cạnh b (m)', 25)}${field('mb', 'm_b (cm)', 2)}</div></div><div class="res" id="out"></div>`);
+  const f = () => { const a = num(el, 'a', 0), b = num(el, 'b', 0), ma = num(el, 'ma', 0) / 100, mb = num(el, 'mb', 0) / 100, mF = Math.sqrt(b * b * ma * ma + a * a * mb * mb), F = a * b; q(el, '#out').innerHTML = `Diện tích F = a·b = <b>${fmt(F, 2)} m²</b>. Đạo hàm riêng: ∂F/∂a = b = ${fmt(b, 2)}; ∂F/∂b = a = ${fmt(a, 2)}<br>m<sub>F</sub>² = b²·m<sub>a</sub>² + a²·m<sub>b</sub>² = ${fmt(b * b * ma * ma, 4)} + ${fmt(a * a * mb * mb, 4)} ⇒ m<sub>F</sub> = <b>±${fmt(mF, 2)} m²</b>${F > 0 ? ` (sai số tương đối 1/${Math.round(F / mF).toLocaleString('vi-VN')})` : ''}`; };
+  qa(el, 'input').forEach(i => i.oninput = f); f();
+};
+
+/* ---------- Chương 4: Lưới khống chế ---------- */
+W.netLevels = el => {
+  const D = { td: [['Lưới nhà nước', ['Cấp 0', 'Hạng I', 'Hạng II', 'Hạng III']], ['Lưới cơ sở', ['Cơ sở cấp 1', 'Cơ sở cấp 2']], ['Cấp đo vẽ (chung cho tọa độ và độ cao)', ['Đo vẽ cấp 1', 'Đo vẽ cấp 2']]], dc: [['Lưới nhà nước', ['Hạng I', 'Hạng II', 'Hạng III', 'Hạng IV']], ['Lưới cơ sở', ['Lưới độ cao kỹ thuật']], ['Cấp đo vẽ (chung cho tọa độ và độ cao)', ['Đo vẽ cấp 1', 'Đo vẽ cấp 2']]] };
+  mk(el, `<div class="mtab"><button data-m="td" class="on">Lưới khống chế tọa độ</button><button data-m="dc">Lưới khống chế độ cao</button></div><div id="b"></div><div class="res">⬇ Đi từ trên xuống: <b>độ chính xác giảm dần</b>, phạm vi mỗi lưới hẹp dần. Điểm hạng cao là cơ sở để phát triển các điểm hạng thấp hơn — đúng nguyên tắc “từ tổng thể đến cục bộ”.</div>`);
+  const cs = [CL.blue, CL.purple, CL.green], draw = m => q(el, '#b').innerHTML = D[m].map((r, i) => `<div style="margin:8px auto;width:${62 + i * 19}%;border-radius:12px;padding:10px 14px;background:${cs[i]}22;border:2px solid ${cs[i]};text-align:center"><b>${r[0]}</b><br>${r[1].map(x => `<span class="tag" style="font-size:13.5px">${x}</span>`).join(' → ')}</div>`).join('');
+  tabs(el, '.mtab button', b => draw(b.dataset.m)); draw('td');
+};
+
+W.travTypes = el => {
+  const T = {
+    k: ['Đường chuyền khép kín', 'Xuất phát từ một điểm đã biết (A, kèm góc định hướng gốc α<sub>AB</sub>), đi vòng qua các điểm mới rồi <b>khép về chính điểm xuất phát</b>. Mở rộng: vì tạo thành đa giác kín nên có điều kiện kiểm tra: tổng góc trong lý thuyết (n − 2)·180° và tổng số gia tọa độ bằng 0.'],
+    p: ['Đường chuyền phù hợp', 'Xuất phát từ một cạnh/điểm đã biết và <b>kết thúc ở một cạnh/điểm đã biết khác</b>. Mở rộng: số liệu gốc ở cả hai đầu cho phép kiểm tra cả góc lẫn tọa độ — dạng hay dùng dọc theo tuyến đường, kênh.'],
+    t: ['Đường chuyền treo', 'Xuất phát từ điểm đã biết nhưng <b>đầu kia để tự do</b>, không nối vào điểm đã biết nào. Mở rộng: không có điều kiện để kiểm tra sai số nên chỉ dùng hạn chế, với số cạnh ít.']
+  };
+  mk(el, `<div class="mtab"><button data-m="k" class="on">ĐC khép kín</button><button data-m="p">ĐC phù hợp</button><button data-m="t">ĐC treo</button></div><canvas width="600" height="250" style="width:100%"></canvas><div class="res" id="out"></div>`);
+  const g = q(el, 'canvas').getContext('2d');
+  const known = (x, y, n) => { g.fillStyle = CL.red; g.beginPath(); g.moveTo(x, y - 9); g.lineTo(x + 9, y + 7); g.lineTo(x - 9, y + 7); g.closePath(); g.fill(); txt(g, n, x + 11, y - 8, ink(), 14); }, nw = (x, y, n) => { dot(g, x, y, CL.blue, 5.5); txt(g, n, x + 9, y - 8, ink(), 13); };
+  const draw = m => {
+    g.clearRect(0, 0, 600, 250); let P, K;
+    if (m === 'k') { P = [[150, 190], [230, 60], [400, 50], [470, 150], [330, 215]]; K = [0]; arrow(g, 150, 190, 150, 110, CL.grey, 1.5); txt(g, 'x (Bắc)', 110, 108, CL.grey, 11); txt(g, 'α_AB', 160, 150, CL.orange, 12); P.forEach((p, i) => line(g, ...p, ...P[(i + 1) % P.length], CL.blue, 2.5)); }
+    else if (m === 'p') { P = [[40, 150], [120, 190], [220, 110], [320, 150], [410, 80], [500, 120], [570, 60]]; K = [0, 1, 5, 6]; P.forEach((p, i) => { if (i < P.length - 1) line(g, ...p, ...P[i + 1], (i === 0 || i === 5) ? CL.red : CL.blue, 2.5, (i === 0 || i === 5) ? [7, 4] : []); }); }
+    else { P = [[70, 60], [110, 180], [230, 150], [350, 190], [470, 140]]; K = [0, 1]; P.forEach((p, i) => { if (i < P.length - 1) line(g, ...p, ...P[i + 1], i === 0 ? CL.red : CL.blue, 2.5, i === 0 ? [7, 4] : []); }); txt(g, '(đầu tự do)', 480, 165, CL.grey, 12); }
+    let kn = 0, nn = 0; P.forEach((p, i) => K.includes(i) ? known(p[0], p[1], 'ABCD'[kn++]) : nw(p[0], p[1], ++nn));
+    g.fillStyle = CL.red; g.beginPath(); g.moveTo(22, 232); g.lineTo(30, 246); g.lineTo(14, 246); g.closePath(); g.fill(); txt(g, 'điểm đã biết (gốc)', 36, 245, ink(), 12); dot(g, 190, 240, CL.blue, 5); txt(g, 'điểm mới cần xác định', 200, 245, ink(), 12);
+    q(el, '#out').innerHTML = `<b>${T[m][0]}</b>: ${T[m][1]}`;
+  };
+  tabs(el, '.mtab button', b => draw(b.dataset.m)); draw('k');
+};
+
+W.travSpec = el => {
+  const TB = { '1:500': [[9, 9, 7, 6, 6], [8, 6, 5, 4, 3], [7, 5, 4, 3, 2]], '1:1000': [[18, 16, 14, 13, 11], [16, 13, 10, 8, 7], [15, 8, 7, 6, 5]], '1:2000': [[34, 32, 29, 25, 23], [31, 25, 20, 16, 14], [28, 20, 15, 12, 9]], '1:5000': [[50, 50, 50, 50, 50], [50, 50, 50, 40, 34], [50, 50, 37, 29, 23]] };
+  const sel = (id, o) => `<select id="${id}">${o.map(x => `<option>${x}</option>`).join('')}</select>`;
+  mk(el, `<div class="lab"><span>Tỷ lệ đo vẽ</span>${sel('tl', Object.keys(TB))}<span>m<sub>β</sub></span>${sel('mb', ['±5″', '±10″', '±15″'])}<span>Chiều dài cạnh</span>${sel('len', ['100 m', '200 m', '300 m', '400 m', '500 m'])}</div><div class="res" id="o1"></div>` + slider('n', 'Số góc đo n trong đường chuyền', 3, 50, 1, 9, '') + `<div class="res" id="o2"></div>` + slider('D', 'Chiều dài cạnh D', .02, 2, .01, .25, ' km') + `<div class="res" id="o3"></div>`);
+  q(el, '#tl').value = '1:1000'; q(el, '#mb').value = '±15″'; q(el, '#len').value = '200 m';
+  const f = () => {
+    const r = TB[q(el, '#tl').value][q(el, '#mb').selectedIndex][q(el, '#len').selectedIndex];
+    q(el, '#o1').innerHTML = `Đo vẽ tỷ lệ <b>${q(el, '#tl').value}</b>, sai số trung phương đo góc <b>${q(el, '#mb').value}</b>, cạnh dài khoảng <b>${q(el, '#len').value}</b> ⇒ số cạnh tối đa trong đường chuyền: <b style="font-size:20px">${r}</b>`;
+    const n = +q(el, '#n').value, D = +q(el, '#D').value;
+    q(el, '#o2').innerHTML = `Sai số khép góc giới hạn: f<sub>β</sub><sup>gh</sup> = ±30″·√n = ±30″·√${n} = <b>±${fmt(30 * Math.sqrt(n), 0)}″</b>${30 * Math.sqrt(n) >= 60 ? ' = ±' + Math.floor(30 * Math.sqrt(n) / 60) + '′' + String(Math.round(30 * Math.sqrt(n)) % 60).padStart(2, '0') + '″' : ''}`;
+    q(el, '#o3').innerHTML = `Sai số trung phương đo dài cho phép: m<sub>S</sub> ≤ 10 mm + 1 mm × ${String(D).replace('.', ',')} = <b>${fmt(10 + D, 2)} mm</b> (cạnh ${fmt(D * 1000, 0)} m)`;
+  };
+  qa(el, 'select').forEach(s => s.onchange = f); sliders(el, f, id => id === 'D' ? ' km' : ''); f();
+};
+
+W.angClose = el => {
+  mk(el, `<label class="lab"><span>Các góc trong đo được của đường chuyền khép kín (mỗi dòng một góc: độ phút giây)</span></label><textarea id="t" rows="5" style="width:100%;max-width:300px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px inherit">90 00 20
+89 59 50
+90 00 10
+90 00 05</textarea><div class="res" id="out"></div>`);
+  const f = () => { const a = q(el, '#t').value.split('\n').map(s => s.trim()).filter(Boolean).map(parseDMS); if (a.length < 3 || a.some(isNaN)) { q(el, '#out').innerHTML = '<span class="bad">Cần ít nhất 3 góc, mỗi dòng dạng “độ phút giây”.</span>'; return; } const n = a.length, s = a.reduce((x, y) => x + y, 0), th = (n - 2) * 180, fb = (s - th) * 3600, gh = 30 * Math.sqrt(n), ok = Math.abs(fb) <= gh + 1e-6; q(el, '#out').innerHTML = `n = ${n} góc · Σβ<sub>đo</sub> = <b>${fmtDMS(s)}</b> · Σβ<sub>lý thuyết</sub> = (n − 2)·180° = <b>${th}°</b><br>Sai số khép góc f<sub>β</sub> = Σβ<sub>đo</sub> − Σβ<sub>lt</sub> = <b>${fb >= 0 ? '+' : '−'}${fmt(Math.abs(fb), 0)}″</b> &nbsp;·&nbsp; giới hạn ±30″√${n} = <b>±${fmt(gh, 0)}″</b> ${ok ? '<span class="ok">→ đạt ✓</span>' : '<span class="bad">→ vượt giới hạn, phải đo lại ✗</span>'}`; };
+  q(el, '#t').oninput = f; f();
+};
+
+W.fhCalc = el => {
+  const K = { 'Lưới độ cao kỹ thuật: ±50√L': ['L', 50], 'Độ cao kỹ thuật, ≥ 25 trạm/km: ±10√N': ['N', 10], 'Lưới đo vẽ cấp 1: ±75√L': ['L', 75], 'Lưới đo vẽ cấp 2: ±100√L': ['L', 100] };
+  mk(el, `<div class="mtab" id="md"><button data-m="p" class="on">Tuyến phù hợp (đi từ mốc đầu đến mốc cuối)</button><button data-m="k">Tuyến khép kín</button></div><label class="lab"><span style="min-width:150px">Loại lưới</span><select id="k">${Object.keys(K).map(x => `<option>${x}</option>`).join('')}</select></label><div class="two"><div>${field('sh', 'Σh đo (m)', 2.530, .001)}<div id="hh">${field('hd', 'H mốc đầu H_đ (m)', 5, .001)}${field('hc', 'H mốc cuối H_c (m)', 7.512, .001)}</div></div><div>${field('L', 'Tổng chiều dài L (km)', 1.6)}${field('N', 'Tổng số trạm N', 40, 1)}</div></div><div class="res" id="out"></div>`);
+  let md = 'p';
+  const f = () => { q(el, '#hh').style.display = md === 'p' ? '' : 'none'; const sh = num(el, 'sh', 0), hd = num(el, 'hd', 0), hc = num(el, 'hc', 0), L = num(el, 'L', 0), N = num(el, 'N', 0), k = K[q(el, '#k').value], fh = (md === 'p' ? sh - (hc - hd) : sh) * 1000, x = k[0] === 'L' ? L : N, gh = k[1] * Math.sqrt(Math.max(0, x)), ok = Math.abs(fh) <= gh + 1e-9;
+    q(el, '#out').innerHTML = (md === 'p' ? `f<sub>h</sub> = Σh<sub>đo</sub> − (H<sub>c</sub> − H<sub>đ</sub>) = ${fmt(sh)} − (${fmt(hc)} − ${fmt(hd)}) = ${fmt(sh)} − ${fmt(hc - hd)} = ` : `f<sub>h</sub> = Σh<sub>đo</sub> = `) + `<b>${fh >= 0 ? '+' : '−'}${fmt(Math.abs(fh), 0)} mm</b><br>Giới hạn: f<sub>h</sub><sup>gh</sup> = ±${k[1]}·√${k[0]} = ±${k[1]}·√${String(x).replace('.', ',')} = <b>±${fmt(gh, 1)} mm</b> ${ok ? '<span class="ok">→ |f<sub>h</sub>| ≤ giới hạn: đạt ✓</span>' : '<span class="bad">→ vượt giới hạn: phải đo lại ✗</span>'}${k[0] === 'N' && L > 0 && N / L < 25 ? `<br><span class="bad">Lưu ý: ${fmt(N / L, 1)} trạm/km &lt; 25 nên phải dùng công thức theo L.</span>` : ''}`; };
+  qa(el, 'input').forEach(i => i.oninput = f); q(el, '#k').onchange = f; tabs(el, '#md button', b => { md = b.dataset.m; f(); }); f();
+};
+
+W.sightCheck = el => {
+  mk(el, slider('a', 'Máy → mia sau', 5, 250, 1, 62, ' m') + slider('b', 'Máy → mia trước', 5, 250, 1, 65, ' m') + slider('c', 'Tổng chênh lệch khoảng cách đã tích lũy trên tuyến', 0, 80, 1, 12, ' m') + slider('d', 'Chênh lệch chênh cao giữa 2 mặt mia (hoặc 2 chiều cao máy)', 0, 12, .5, 2, ' mm') + `<div class="res" id="out"></div>`);
+  const f = () => { const a = +q(el, '#a').value, b = +q(el, '#b').value, c = +q(el, '#c').value, d = +q(el, '#d').value, r = (ok, s) => `<div>${ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} ${s}</div>`;
+    q(el, '#out').innerHTML = r(Math.max(a, b) <= 200, `Tia ngắm dài nhất ${Math.max(a, b)} m (cho phép ≤ 200 m; nên khoảng 120 m)`) + r(Math.abs(a - b) <= 5, `Chênh lệch khoảng cách sau – trước tại trạm: ${Math.abs(a - b)} m (cho phép ≤ 5 m)`) + r(c <= 50, `Tổng chênh lệch khoảng cách trên tuyến: ${c} m (cho phép ≤ 50 m)`) + r(d <= 5, `Chênh lệch chênh cao trên trạm: ${String(d).replace('.', ',')} mm (cho phép ≤ 5 mm)`); };
+  sliders(el, f, id => id === 'd' ? ' mm' : ' m'); f();
+};
+
+</script>
+<script>
+/* Khung ứng dụng: mục lục, tìm kiếm, định tuyến theo hash, tiến độ học, giao diện sáng/tối.
+   Không chứa câu hỏi kiểm tra (quiz làm ở web khác). */
 const SITE = { title: 'TRẮC ĐỊA CÔNG TRÌNH', sub: 'Giảng viên: TS. Đào Hồng Hải' };
-const CH = window.CHAPTERS;
+const CH = window.CHAPTERS, SUMS = window.SUMMARIES || {};
 const $ = (s, r = document) => r.querySelector(s);
 const side = $('#side'), main = $('#main');
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('tdct:'+k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('tdct:'+k, JSON.stringify(v)); } catch (e) {} }
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 let done = store.get('done', {});
-const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--accent)'];
+const colors = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'];
 const col = i => colors[i % colors.length];
+const plain = h => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+const fold = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+const INDEX = []; CH.forEach(c => c.sections.forEach(s => INDEX.push({ c, s, t: fold(s.title + ' ' + plain(s.html)), raw: plain(s.html) })));
+const totalN = () => INDEX.length;
+const gotN = () => INDEX.filter(x => done[x.c.id + '/' + x.s.id]).length;
 
 function buildSide() {
-  const total = CH.reduce((n, c) => n + c.sections.length, 0), got = Object.keys(done).length;
+  const total = totalN(), got = gotN(), qv = ($('#q') || {}).value || '';
   side.innerHTML = `<h1>${SITE.title}</h1><div class="sub">${SITE.sub}</div>
   <div class="bar"><i style="width:${Math.round(got / total * 100)}%"></i></div>
-  <div class="sub" style="margin-top:4px">Đã học ${got}/${total} mục</div>
+  <div class="sub" style="margin-top:4px">Đã học ${got}/${total} bài</div>
+  <input class="search" id="q" placeholder="🔍 Tìm trong bài giảng…" autocomplete="off"><div class="sres" id="sres"></div>
   <div class="chap"><button data-go="home"><span class="num" style="background:var(--accent)">⌂</span>Trang chủ</button></div>` +
     CH.map((c, i) => `<div class="chap" data-c="${c.id}"><button data-toggle="${c.id}"><span class="num" style="background:${col(i)}">${c.num}</span>${c.title}</button>
     <div class="sec">${c.sections.map(s => `<a href="#${c.id}/${s.id}" data-s="${c.id}/${s.id}"><span>${s.title}</span><span class="tick">${done[c.id + '/' + s.id] ? '✓' : ''}</span></a>`).join('')}</div></div>`).join('') +
-    `<div class="tools"><button id="theme">🌓 Sáng/Tối</button><button id="reset">↺ Xoá tiến độ</button></div>`;
+    `<div class="tools"><button id="theme">🌓 Sáng/Tối</button><button id="reset">↺ Xoá tiến độ</button></div>
+    <div class="sub" style="margin-top:12px">Phím <span class="kbd">←</span> <span class="kbd">→</span> để chuyển bài</div>`;
+  if (qv) { $('#q').value = qv; search(qv); }
 }
+function search(v) {
+  const box = $('#sres'), k = fold(v.trim()); if (k.length < 2) { box.innerHTML = ''; return; }
+  const hit = INDEX.filter(x => x.t.includes(k)).slice(0, 8);
+  box.innerHTML = hit.length ? hit.map(x => { const p = fold(x.raw).indexOf(k); const sn = p >= 0 ? '…' + x.raw.slice(Math.max(0, p - 30), p + 50) + '…' : ''; return `<a href="#${x.c.id}/${x.s.id}"><b>${x.s.title}</b><small>Chương ${x.c.num}${sn ? ' · ' + sn : ''}</small></a>`; }).join('') : '<div class="sub" style="margin:6px 10px">Không tìm thấy.</div>';
+}
+side.addEventListener('input', e => { if (e.target.id === 'q') search(e.target.value); });
 side.addEventListener('click', e => {
   const t = e.target.closest('[data-toggle]');
   if (t) { t.parentElement.classList.toggle('open'); return; }
   const g = e.target.closest('[data-go]');
   if (g) { location.hash = ''; side.classList.remove('on'); }
   if (e.target.closest('a')) side.classList.remove('on');
-  if (e.target.id === 'theme') { const d = document.documentElement.dataset.theme === 'dark'; document.documentElement.dataset.theme = d ? '' : 'dark'; store.set('theme', d ? '' : 'dark'); }
+  if (e.target.id === 'theme') { const d = document.documentElement.dataset.theme === 'dark'; document.documentElement.dataset.theme = d ? '' : 'dark'; store.set('theme', d ? '' : 'dark'); route(true); }
   if (e.target.id === 'reset' && confirm('Xoá toàn bộ tiến độ học?')) { done = {}; store.set('done', done); buildSide(); route(); }
 });
 $('#menuBtn').onclick = () => side.classList.toggle('on');
@@ -1149,22 +2020,27 @@ document.documentElement.dataset.theme = store.get('theme', '');
 function mark(key) { if (!done[key]) { done[key] = 1; store.set('done', done); buildSide(); openActive(); } }
 function openActive() {
   const h = location.hash.slice(1), cid = h.split('/')[0];
-  document.querySelectorAll('.chap').forEach(c => c.classList.toggle('open', c.dataset.c === cid));
+  document.querySelectorAll('.chap').forEach(c => { if (c.dataset.c === cid) c.classList.add('open'); else if (c.dataset.c) c.classList.remove('open'); });
   document.querySelectorAll('.sec a').forEach(a => a.classList.toggle('active', a.dataset.s === h));
 }
 function home() {
-  main.innerHTML = `<div class="hero"><span class="pill">Web học tập tương tác</span><h2>${SITE.title}</h2><p>Bài giảng từng chương, có hình minh hoạ tương tác.</p></div>
-  <div class="grid">${CH.map((c, i) => `<a class="mini click" style="text-decoration:none;color:inherit;border-top:5px solid ${col(i)}" href="#${c.id}/${c.sections[0].id}"><h4>Chương ${c.num}. ${c.title}</h4><div style="font-size:14px;color:var(--muted)">${c.blurb || ''}</div><div style="margin-top:8px;font-size:13px"><b>${c.sections.length}</b> bài</div></a>`).join('')}</div>`;
+  const next = INDEX.find(x => !done[x.c.id + '/' + x.s.id]) || INDEX[0], got = gotN();
+  main.innerHTML = `<div class="hero"><span class="pill">Web học tập tương tác</span><h2>${SITE.title}</h2><p>${CH.length} chương · ${totalN()} bài giảng · mỗi bài có hình minh hoạ và mô phỏng để tự thử.</p>
+  <a class="cta" href="#${next.c.id}/${next.s.id}">${got ? 'Học tiếp' : 'Bắt đầu học'}: ${next.s.title} →</a></div>
+  <div class="grid">${CH.map((c, i) => { const d = c.sections.filter(s => done[c.id + '/' + s.id]).length; return `<a class="mini click" style="text-decoration:none;color:inherit;border-top:5px solid ${col(i)}" href="#${c.id}/${c.sections[0].id}"><h4>Chương ${c.num}. ${c.title}</h4><div style="font-size:14px;color:var(--muted)">${c.blurb || ''}</div><div style="margin-top:8px;font-size:13px"><b>${d}/${c.sections.length}</b> bài đã học</div><div class="homeprog"><i style="width:${d / c.sections.length * 100}%"></i></div></a>`; }).join('')}</div>
+  <div class="note" style="margin-top:22px"><b>Cách học hiệu quả</b>Đọc phần giảng, rồi kéo các thanh trượt và đổi số trong khung 🧪 để xem kết quả thay đổi; bấm vào các ví dụ để mở lời giải từng bước; cuối mỗi bài có mục “Điểm cần nhớ”.</div>`;
   mountWidgets(main); openActive();
 }
 function chapterPage(c, s) {
-  const i = c.sections.indexOf(s), prev = c.sections[i - 1], next = c.sections[i + 1];
-  main.innerHTML = `<div class="crumb">Chương ${c.num} · ${c.title}</div><h2 class="st">${s.title}</h2>${s.html}
-  <div class="pager">${prev ? `<a class="btn" href="#${c.id}/${prev.id}">← ${prev.title}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#${c.id}/${next.id}">${next.title} →</a>` : '<span></span>'}</div>`;
+  const i = c.sections.indexOf(s), gi = INDEX.findIndex(x => x.s === s), P = INDEX[gi - 1], N = INDEX[gi + 1], sm = SUMS[c.id + '/' + s.id];
+  main.innerHTML = `<div class="crumb">Chương ${c.num} · ${c.title}</div><h2 class="st">${s.title}</h2>
+  <div class="lbar"><span>Bài ${i + 1}/${c.sections.length}</span><span class="dots">${c.sections.map((x, j) => `<a href="#${c.id}/${x.id}" title="${x.title}" class="${j === i ? 'cur' : done[c.id + '/' + x.id] ? 'done' : ''}"></a>`).join('')}</span></div>
+  ${s.html}${sm ? `<div class="sum"><b class="h">ĐIỂM CẦN NHỚ</b><ul>${sm.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+  <div class="pager">${P ? `<a class="btn" id="pv" href="#${P.c.id}/${P.s.id}">← ${P.s.title}</a>` : '<span></span>'}${N ? `<a class="btn primary" id="nx" href="#${N.c.id}/${N.s.id}">${N.s.title} →</a>` : '<span></span>'}</div>`;
   mountWidgets(main); mark(c.id + '/' + s.id);
 }
-function route() {
-  const h = location.hash.slice(1); window.scrollTo(0, 0);
+function route(keep) {
+  const h = location.hash.slice(1); if (keep !== true) window.scrollTo(0, 0);
   if (!h) home();
   else {
     const [cid, sid] = h.split('/'), c = CH.find(x => x.id === cid);
@@ -1172,7 +2048,13 @@ function route() {
   }
   openActive();
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => route());
+document.addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const a = e.key === 'ArrowRight' ? $('#nx') : e.key === 'ArrowLeft' ? $('#pv') : null; if (a) location.hash = a.getAttribute('href');
+});
+const tt = document.createElement('button'); tt.className = 'totop'; tt.textContent = '↑'; tt.title = 'Lên đầu trang'; tt.onclick = () => window.scrollTo(0, 0); document.body.appendChild(tt);
+window.addEventListener('scroll', () => { tt.style.display = scrollY > 600 ? 'block' : 'none'; });
 buildSide(); route();
 
 </script>
