@@ -93,7 +93,7 @@ const srcText=q=>q.source.map(s=>esc(DOC[s.doc]||s.doc)+' – '+esc(s.page)).joi
 const chTitle=id=>(CH.find(c=>c.id===id)||{}).title||id;
 function record(q,ok){const r=st.q[q.id]||{n:0,c:0};r.n++;if(ok)r.c++;r.last=ok?1:0;st.q[q.id]=r;save()}
 function stats(list){const done=list.filter(q=>st.q[q.id]),ok=list.filter(q=>st.q[q.id]&&st.q[q.id].last===1);return{n:list.length,done:done.length,ok:ok.length}}
-document.getElementById('hsub').textContent=BANK.meta.code+' · '+Q.length+' câu · 3 chế độ ôn';
+document.getElementById('hsub').textContent=BANK.meta.code+' · '+Q.length+' câu · 4 chế độ ôn';
 
 function home(){
   const s=stats(Q), best=st.exams.length?Math.max(...st.exams.map(e=>e.score)):null;
@@ -101,10 +101,11 @@ function home(){
   <div class="modes">
    <div class="card mode" data-m="past"><div class="ic">📝</div><h3>Đề thi năm trước (mã 0221)</h3><p>${Q.filter(q=>q.source[0].doc==='P').length} câu trắc nghiệm của đề cuối kỳ 24/12/2025, có giải thích từng câu.</p></div>
    <div class="card mode" data-m="moodle"><div class="ic">⭐</div><h3>50 câu đề Moodle lớp</h3><p>${Q.filter(q=>q.source[0].doc==='M').length} câu bạn chụp từ đề Moodle, dạng gần nhất với đề thi. Làm lần lượt, có giải thích.</p></div>
+   <div class="card mode" data-m="extra"><div class="ic">➕</div><h3>Câu bổ sung từ bài giảng</h3><p>${Q.filter(q=>q.source[0].doc==='B').length} câu soạn thêm từ bài giảng web, phủ những ý đề Moodle và đề năm trước chưa hỏi. Có giải thích.</p></div>
    <div class="card mode" data-m="topic"><div class="ic">📚</div><h3>Luyện theo chủ đề</h3><p>Chọn chủ đề, làm từng câu và xem giải thích ngay sau khi trả lời.</p></div>
    <div class="card mode" data-m="exam"><div class="ic">⏱️</div><h3>Đề thi thử</h3><p>${EXAM.size} câu ngẫu nhiên theo đúng tỉ lệ chủ đề, ${EXAM.minutes} phút, chấm thang 10, xem lại câu sai.</p></div>
   </div>`;
-  app.querySelectorAll('.mode').forEach(m=>m.onclick=()=>m.dataset.m==='past'?practice(Q.filter(q=>q.source[0].doc==='P'),'Đề thi năm trước'):m.dataset.m==='moodle'?practice(Q.filter(q=>q.source[0].doc==='M'),'50 câu đề Moodle lớp'):m.dataset.m==='topic'?topicPick():m.dataset.m==='term'?practice(Q.filter(q=>q.kind==='term'),'Thuật ngữ tiếng Anh'):examStart());
+  app.querySelectorAll('.mode').forEach(m=>m.onclick=()=>m.dataset.m==='past'?practice(Q.filter(q=>q.source[0].doc==='P'),'Đề thi năm trước'):m.dataset.m==='moodle'?practice(Q.filter(q=>q.source[0].doc==='M'),'50 câu đề Moodle lớp'):m.dataset.m==='extra'?practice(Q.filter(q=>q.source[0].doc==='B'),'Câu bổ sung từ bài giảng'):m.dataset.m==='topic'?topicPick():m.dataset.m==='term'?practice(Q.filter(q=>q.kind==='term'),'Thuật ngữ tiếng Anh'):examStart());
 }
 function topicPick(){
   let sel=new Set(CH.map(c=>c.id)), filt='all';
