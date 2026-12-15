@@ -116,23 +116,26 @@ const arc=(o,col,w,dash)=>{const [x,y]=P(o.a+180,R*Math.tan(o.b*D));return `<cir
 const mark=(a,col,txt)=>{const [x1,y1]=P(a,R-6),[x2,y2]=P(a,R+12),[tx,ty]=P(a,R+24);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><text x="${tx}" y="${ty}" fill="${col}" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate(${a} ${tx} ${ty})">${txt}</text>`;};
 const dot=(a,b,col,r=5)=>{const [x,y]=P(a,dist(b));return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="var(--card)" stroke-width="1.5"/>`;};
 const xlab=(x,txt)=>{const [px,py]=P(x.T,dist(x.Pl));return `<text x="${px+9}" y="${py-9}" fill="var(--x)" font-size="12" font-weight="700">${txt}</text>`;};
+const SIDE=a=>norm(a)<=180?90:270;
+function rule(a,lab){const sd=SIDE(a),d=f(norm(a)-sd);return `<p>${lab} = ${f(a)}° nằm trong khoảng <b>${sd===90?'0–180°':'180–360°'}</b> nên đưa về đầu <b>${sd===90?'Đ (90°)':'T (270°)'}</b> của lưới (đường tô vàng). Tính ${f(a)} − ${sd} = <b>${d}</b>: ${d>0?`dương nên xoay giấy can <b>ngược chiều kim đồng hồ ${d}°</b>`:d<0?`âm nên xoay giấy can <b>cùng chiều kim đồng hồ ${-d}°</b>`:'bằng 0, không cần xoay'}.</p>`;}
+const strike=a=>{const s1=norm(a-90);return `${f(s1)}° – ${f(norm(s1+180))}°`;};
 function target(s){const t=steps[s];
- if(['rot','count','arc'].includes(t.k))return 90-pl[t.i].a;
- if(t.k==='xpl'&&!X[t.j].par)return 90-X[t.j].T;return 0;}
+ if(['rot','count','arc'].includes(t.k))return SIDE(pl[t.i].a)-pl[t.i].a;
+ if(t.k==='xpl'&&!X[t.j].par)return SIDE(X[t.j].T)-X[t.j].T;return 0;}
 function text(t){const i=t.i,o=pl[i],c=`k${i}`,n=i+1,s=SUB[i];
  const x=t.j!==undefined?X[t.j]:null,xn=x?`G<sub>${x.nm}</sub>`:'';
  switch(t.k){
  case'pin':return['Ghim giấy can lên lưới','<p>Đặt giấy can lên lưới Wulff, ghim đúng tâm, rồi vẽ lại vòng tròn ngoài và đánh dấu <b>B</b> (Bắc).</p><p>Từ giờ lưới đứng yên, chỉ xoay giấy can. Ba mặt làm lần lượt theo cùng một quy trình 5 bước.</p>'];
  case'mark':return[`Mặt ${n}: đánh dấu hướng dốc`,`<p>Trên vòng ngoài, đếm từ B theo chiều kim đồng hồ đến <b class="${c}">β${s} = ${f(o.a)}°</b> rồi đánh dấu.</p>`];
- case'rot':return[`Xoay β${s} về đầu Đ của lưới`,`<p>Xoay giấy can đến khi dấu β${s} nằm đúng đầu <b>Đ</b> của đường kính Đông–Tây (đường tô vàng).</p><p>Giấy can xoay ${f(norm(90-o.a))}° theo chiều kim đồng hồ.</p>`];
+ case'rot':return[`Xoay β${s} về đường kính Đ–T`,rule(o.a,`β${s}`)+'<p class="no">Quy tắc: 0–180° đưa về Đ, lấy β − 90; 180–360° đưa về T, lấy β − 270. Kết quả dương thì xoay ngược, âm thì xoay cùng chiều kim đồng hồ.</p>'];
  case'count':return[`Đếm góc dốc α${s} từ mép vào`,`<p>Từ dấu ở mép, đếm vào tâm <b class="${c}">α${s} = ${f(o.b)}°</b> dọc theo đường kính Đ–T (đoạn vàng) rồi chấm điểm.</p>`];
- case'arc':return[`Đồ cung mặt ${n}`,`<p>Đồ lại <b>cung kinh tuyến</b> của lưới đi qua điểm vừa chấm. Cung chạy tới 2 đầu B và N của lưới (2 chấm xám), là 2 đầu đường phương.</p><p>Cung này là <b class="${c}">mặt ${n}</b>.</p>`];
+ case'arc':return[`Đồ cung mặt ${n}`,`<p>Đồ lại <b>cung kinh tuyến</b> của lưới đi qua điểm vừa chấm. Cung chạy tới 2 đầu B và N của lưới (2 chấm xám), là 2 đầu đường phương.</p><p>Cung này là <b class="${c}">mặt ${n}</b>. Đường phương = β − 90 (âm thì cộng 360) và đầu kia ± 180: <b>${strike(o.a)}</b>.</p><p class="no">Cực của mặt (dùng cho sơ đồ cực): hướng β ± 180 = ${f(norm(o.a+180))}°, góc chìm 90 − α = ${f(90-o.b)}°, tức cực ${f(norm(o.a+180))}∠${f(90-o.b)}. Cực nằm cách tâm ${f(o.b)}° về phía ngược hướng dốc.</p>`];
  case'back':return[`Xoay giấy can về B`,`<p>Xoay ngược lại cho chữ B trùng đỉnh lưới.${n<3?` Tiếp tục với mặt ${n+1}.`:' Ba cung giờ cắt nhau từng đôi một, tạo 3 giao điểm.'}</p>`];
  case'xmark':return x.par?[`Mặt ${x.nm[0]} và ${x.nm[1]} song song`,'<p>Hai mặt này song song nên không có giao tuyến.</p>']:[`Giao điểm ${xn}`,`<p>Chỗ cung mặt ${x.nm[0]} cắt cung mặt ${x.nm[1]} là <b class="kx">giao tuyến ${xn}</b>.</p>`];
- case'xpl':return x.par?['—','<p>Không có giao tuyến.</p>']:[`Đọc góc cắm ${xn}`,`<p>Xoay giấy can để ${xn} nằm trên đường kính Đ–T. Đếm từ mép vào đến điểm (đoạn vàng) được <b class="kx">góc cắm ≈ ${f(x.Pl)}°</b>.</p>`];
+ case'xpl':return x.par?['—','<p>Không có giao tuyến.</p>']:[`Đọc góc cắm ${xn}`,rule(x.T,`Hướng của ${xn}`)+`<p>Lúc này ${xn} nằm trên đường kính Đ–T. Đếm từ mép vào đến điểm (đoạn vàng) được <b class="kx">góc cắm ≈ ${f(x.Pl)}°</b>.</p>`];
  case'xtr':return x.par?['—','<p>Không có giao tuyến.</p>']:[`Đọc hướng cắm ${xn}`,`<p>Xoay về B. Kẻ tia từ tâm qua ${xn} ra vòng ngoài, đọc phương vị: <b class="kx">hướng cắm ≈ ${f(x.T)}°</b>.</p>`];
  default:return['Kết quả',res()];}}
-function res(){return X.map(x=>`<p>Giao tuyến G<sub>${x.nm}</sub>: ${x.par?'song song':`<b>${f(x.T)}° ∠ ${f(x.Pl)}°</b>`} · góc giữa 2 mặt ≈ ${f(x.ang)}°</p>`).join('');}
+function res(){return pl.map((o,i)=>`<p>Mặt ${i+1} ${f(o.a)}∠${f(o.b)}: đường phương ${strike(o.a)} · cực ${f(norm(o.a+180))}∠${f(90-o.b)}</p>`).join('')+X.map(x=>`<p>Giao tuyến G<sub>${x.nm}</sub>: ${x.par?'song song':`<b>${f(x.T)}° ∠ ${f(x.Pl)}°</b>`} · góc giữa 2 mặt ≈ ${f(x.ang)}°</p>`).join('');}
 function draw(){
  const s=step,cur=steps[s],out=[`<circle cx="${C}" cy="${C}" r="${R+30}" fill="var(--paper)" stroke="var(--mut)" stroke-width=".8" stroke-dasharray="3 3"/>`,mark(0,'var(--ink)','B')];
  const seen=k=>steps.slice(0,s+1).some(k);
@@ -145,12 +148,13 @@ function draw(){
   out.push(dot(x.T,x.Pl,'var(--x)',cur.j===j?7:5.5),xlab(x,'G'+x.nm));});
  $('paper').innerHTML=out.join('');
  const ew=['rot','count','arc'].includes(cur.k)||(cur.k==='xpl'&&!X[cur.j].par);
+ const sd=['rot','count','arc'].includes(cur.k)?SIDE(pl[cur.i].a):(cur.k==='xpl'&&!X[cur.j].par?SIDE(X[cur.j].T):90),sg=sd===90?1:-1;
  const cnt=cur.k==='count'?pl[cur.i].b:(cur.k==='xpl'&&!X[cur.j].par?X[cur.j].Pl:undefined);
  $('fix').innerHTML=ew?`<line x1="${C-R}" y1="${C}" x2="${C+R}" y2="${C}" stroke="var(--hl)" stroke-width="5"/>`:'';
  let tp='';
- if(cnt!==undefined)tp+=`<line x1="${C+R}" y1="${C}" x2="${C+dist(cnt)}" y2="${C}" stroke="var(--cnt)" stroke-width="6" stroke-linecap="round"/><text x="${C+(R+dist(cnt))/2}" y="${C-12}" fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle">${f(cnt)}°</text>`;
+ if(cnt!==undefined)tp+=`<line x1="${C+sg*R}" y1="${C}" x2="${C+sg*dist(cnt)}" y2="${C}" stroke="var(--cnt)" stroke-width="6" stroke-linecap="round"/><text x="${C+sg*(R+dist(cnt))/2}" y="${C-12}" fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle">${f(cnt)}°</text>`;
  if(cur.k==='arc')tp+=`<circle cx="${C}" cy="${C-R}" r="5" fill="var(--mut)"/><circle cx="${C}" cy="${C+R}" r="5" fill="var(--mut)"/>`;
- if(ew)tp+=`<text x="${C+R+6}" y="${C+16}" fill="var(--mut)" font-size="12">Đ (lưới)</text>`;
+ if(ew)tp+=sg>0?`<text x="${C+R+6}" y="${C+16}" fill="var(--mut)" font-size="12">Đ (lưới)</text>`:`<text x="${C-R+4}" y="${C+18}" fill="var(--mut)" font-size="12">T (lưới)</text>`;
  $('top').innerHTML=tp;
  const [t,d]=text(cur);
  $('no').textContent=`Bước ${s+1} / ${steps.length}`;$('st').innerHTML=`<h2>${t}</h2>${d}`;
