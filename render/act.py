@@ -1,8 +1,8 @@
 import sys;sys.path.insert(0,'.')
 from lib import *
 EXT='.webp' if os.environ.get('WEBP') else '.png'
-H={'quartz':7,'orthoclase':6,'plagioclase':6.2,'olivine':6.7,'pyroxene':5.7,'hornblende':5.6,'biotite':2.7,'muscovite':2.5,'calcite':3,'dolomite':3.7,'gypsum':2,'halite':2.5,'fluorite':4,'apatite':5,'talc':1,'kaolinite':2.2,'garnet':7,'pyrite':6.2,'chalcopyrite':3.7,'galena':2.5,'sphalerite':3.7,'magnetite':6,'hematite':6,'goethite':5.2}
-VC=dict(orthoclase='f4f4ee',plagioclase='f4f4ee',pyroxene='c3cdbf',hornblende='c3cdbf',biotite='c9bfae',muscovite='f4f4ee',calcite='f4f4ee',dolomite='f4f4ee',gypsum='f4f4ee',halite='f4f4ee',fluorite='f4f4ee',apatite='f4f4ee',talc='eef3ec',kaolinite='f2ede2',pyrite='141d19',chalcopyrite='131a12',galena='33363a',sphalerite='d9b56e',magnetite='08090a',hematite='7c1d10',goethite='9a5d12')
+H={'topaz':8,'tourmaline':7.2,'aquamarine':7.7,'corundum':9,'aragonite':3.7,'quartz':7,'orthoclase':6,'plagioclase':6.2,'olivine':6.7,'pyroxene':5.7,'hornblende':5.6,'biotite':2.7,'muscovite':2.5,'calcite':3,'dolomite':3.7,'gypsum':2,'halite':2.5,'fluorite':4,'apatite':5,'talc':1,'kaolinite':2.2,'garnet':7,'pyrite':6.2,'chalcopyrite':3.7,'galena':2.5,'sphalerite':3.7,'magnetite':6,'hematite':6,'goethite':5.2}
+VC=dict(aragonite='f4f4ee',orthoclase='f4f4ee',plagioclase='f4f4ee',pyroxene='c3cdbf',hornblende='c3cdbf',biotite='c9bfae',muscovite='f4f4ee',calcite='f4f4ee',dolomite='f4f4ee',gypsum='f4f4ee',halite='f4f4ee',fluorite='f4f4ee',apatite='f4f4ee',talc='eef3ec',kaolinite='f2ede2',pyrite='141d19',chalcopyrite='131a12',galena='33363a',sphalerite='d9b56e',magnetite='08090a',hematite='7c1d10',goethite='9a5d12')
 lin=lambda h:tuple((int(h[i:i+2],16)/255)**2.2 for i in(0,2,4))
 def simple(name,c,r=.4,**kw):
     m,t,b=nmat(name);b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=r
@@ -97,9 +97,9 @@ if test in('vach','kinh'):
             if o.type=='LIGHT':o.visible_glossy=o.data.size<1.4
     if test=='vach':
         t=simple('sứ',(.86,.85,.82),.75);box((3.5,2.1,.12),Vector((0,0,-.06)),t)
-        if k in('quartz','olivine','garnet'):lim=mark(-1.25,1.25,-.25,.003,.035,(.42,.40,.37),.5)
+        if k in('quartz','olivine','garnet','topaz','tourmaline','aquamarine','corundum'):lim=mark(-1.25,1.25,-.25,.003,.035,(.42,.40,.37),.5)
         else:lim=mark(-1.25,1.25,-.25,.003,.17,lin(VC[k]) if VC[k][0] not in'ef' else (.98,.98,.97),1 if VC[k][0] not in 'ef' else .8)
-        if k not in('quartz','olivine','garnet') and VC[k][0] in 'ef':
+        if k not in('quartz','olivine','garnet','topaz','tourmaline','aquamarine','corundum') and VC[k][0] in 'ef':
             bpy.data.materials['sứ'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.022,.023,.025,1)
     else:
         g=simple('kính',(.93,.985,.965),.02,Transmission_Weight=1,IOR=1.5);box((3.5,2.1,.10),Vector((0,0,-.05)),g,.02)
@@ -131,7 +131,7 @@ elif test=='hcl':
     bm=bmesh.new();bmesh.ops.create_icosphere(bm,subdivisions=5,radius=1);
     for v in bm.verts:
         a=math.atan2(v.co.y,v.co.x);q=1+.16*noise.noise(Vector((math.cos(a)*1.3,math.sin(a)*1.3,2)));v.co.x*=q;v.co.y*=q
-    pu=obj(bm,'p',[wa],bevel=0,smooth=True);fm=simple('bọt',(.98,.99,.99),.06,Transmission_Weight=.45,IOR=1.2,Coat_Weight=1);nb={'calcite':420,'dolomite':16}.get(k,0);R=random.Random(4);B=[]
+    pu=obj(bm,'p',[wa],bevel=0,smooth=True);fm=simple('bọt',(.98,.99,.99),.06,Transmission_Weight=.45,IOR=1.2,Coat_Weight=1);nb={'calcite':420,'aragonite':420,'dolomite':16}.get(k,0);R=random.Random(4);B=[]
     bm=bmesh.new();bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1);bme=bpy.data.meshes.new('b');bm.to_mesh(bme);bm.free();bme.materials.append(fm);[setattr(q,'use_smooth',True) for q in bme.polygons]
     for i in range(nb):
         o=link(bpy.data.objects.new('gb',bme));a=R.uniform(0,6.28);rr=.62*math.sqrt(R.random());B.append((o,a,rr,R.uniform(.02,.075) if nb>50 else R.uniform(.012,.03),R.random(),R.random()))

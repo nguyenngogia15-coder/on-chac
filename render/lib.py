@@ -56,6 +56,11 @@ P={ # c1,c2 màu; r nhám; t trong; s sss; m kim loại; b gồ; ns cỡ vân
 'talc':dict(c=[(.62,.70,.62),(.80,.85,.79),(.92,.94,.90)],r=.38,s=.3,b=.10,ns=5,coat=.35,sheet=1),
 'kaolinite':dict(c=[(.74,.70,.62),(.85,.82,.75),(.92,.90,.86)],r=.95,s=.05,b=.35,ns=9),
 'garnet':dict(c=[(.10,.006,.010),(.22,.014,.018),(.34,.03,.025)],r=.12,t=.3,ior=1.78,b=.12,ns=5,coat=.6),
+'topaz':dict(c=[(.80,.52,.24),(.92,.70,.42),(.96,.82,.60)],r=.07,t=.9,ior=1.62,b=.5,ns=4,milk=.12,str=('fib',38,1.3)),
+'tourmaline':dict(c=[(.004,.004,.005),(.009,.010,.011),(.018,.019,.020)],r=.14,b=.6,ns=5,coat=.7,str=('fib',40,1.8)),
+'aquamarine':dict(c=[(.42,.74,.80),(.62,.86,.90),(.80,.94,.95)],r=.07,t=.88,ior=1.58,b=.05,ns=3,milk=.12,str=('fib',35,.12)),
+'corundum':dict(c=[(.10,.09,.075),(.20,.18,.15),(.30,.25,.22)],r=.30,s=.05,b=.4,ns=6,coat=.4,str=('hor',16,1.2)),
+'aragonite':dict(c=[(.80,.76,.68),(.92,.90,.85),(.97,.96,.94)],r=.2,s=.3,t=.25,ior=1.6,b=.08,ns=6,coat=.4,str=('fib',40,.2)),
 'pyrite':dict(c=[(.50,.43,.27),(.66,.58,.39)],r=.17,m=1,b=.06,ns=5,str=('cube',34,.35)),
 'chalcopyrite':dict(c=[(.70,.42,.10),(.82,.54,.16),(.42,.25,.46),(.20,.32,.52)],r=.24,m=1,b=.18,ns=2.2),
 'galena':dict(c=[(.40,.43,.48),(.58,.61,.66)],r=.18,m=1,b=.07,ns=4,step=1),
@@ -98,6 +103,7 @@ def mat(k,frac=False,bands=True):
             sx=N.new('ShaderNodeVectorMath');sx.operation='DOT_PRODUCT';sx.inputs[1].default_value=v;L(co,sx.inputs[0]);n1=N.new('ShaderNodeTexNoise');n1.noise_dimensions='1D';n1.inputs['Scale'].default_value=fr;n1.inputs['Detail'].default_value=3;L(sx.outputs['Value'],n1.inputs['W']);return n1.outputs[0]
         if ax=='fib':
             mp=N.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(fr*.4,fr*.4,.8);L(co,mp.inputs[0]);n1=N.new('ShaderNodeTexNoise');n1.inputs['Scale'].default_value=1;n1.inputs['Detail'].default_value=4;L(mp.outputs[0],n1.inputs['Vector']);h=add(h,n1.outputs[0],1,am)
+        elif ax=='hor':h=add(h,band((0,0,1),fr),1,am)
         elif ax=='cube':
             g=N.new('ShaderNodeNewGeometry');vt=N.new('ShaderNodeVectorTransform');vt.vector_type='NORMAL';vt.convert_from='WORLD';vt.convert_to='OBJECT';L(g.outputs['True Normal'],vt.inputs[0]);ab=N.new('ShaderNodeVectorMath');ab.operation='ABSOLUTE';L(vt.outputs[0],ab.inputs[0]);sp=N.new('ShaderNodeSeparateXYZ');L(ab.outputs[0],sp.inputs[0])
             for i,v in enumerate([(0,1,0),(0,0,1),(1,0,0)]):
@@ -160,7 +166,7 @@ def dents(bm,a,f=2.5,seed=0):
     for v in bm.verts:
         q=v.co*f+Vector((seed*3.1,0,0));v.co+=v.normal*a*(noise.fractal(q,1,2,5))
 def rndrot(r,t=math.pi):return Euler((r.uniform(-t,t),r.uniform(-t,t),r.uniform(-math.pi,math.pi))).to_matrix().to_4x4()
-NOCUT={'quartz':'shell','olivine':'shell','garnet':'shell','apatite':'shell','pyrite':'rough','magnetite':'rough','hematite':'rough','chalcopyrite':'rough','kaolinite':'rough'}
+NOCUT={'tourmaline':'shell','aquamarine':'shell','corundum':'shell','quartz':'shell','olivine':'shell','garnet':'shell','apatite':'shell','pyrite':'rough','magnetite':'rough','hematite':'rough','chalcopyrite':'rough','kaolinite':'rough'}
 def cellplanes(cells,r):
     pl=[]
     for c in cells:
@@ -254,6 +260,18 @@ def lump(k,root,ex,r,mats):
         if ex:bm=b;b.transform(Matrix.Translation(c*.6*ex))
         o=obj(b,'l',mats,bevel=0,smooth=True,parent=root)
         for p_ in o.data.polygons:p_.use_smooth=p_.material_index==0 or k=='kaolinite'
+def needles(root,ex,r,m):
+    # aragonite: que nhon toa tia
+    N=110;ga=math.pi*(3-math.sqrt(5))
+    for i in range(N):
+        z=1-1.55*(i+.5)/N;a=i*ga+r.uniform(-.25,.25);q=math.sqrt(1-z*z);d=Vector((q*math.cos(a),q*math.sin(a),z+r.uniform(-.1,.1))).normalized()
+        L=r.uniform(.75,1.35);w=r.uniform(.055,.105);bm=bmesh.new();R=[]
+        for h,s in((0,.75),(.55*L,1),(.86*L,.8)):R.append([bm.verts.new((w*s*math.cos(j*math.pi/3),w*s*.8*math.sin(j*math.pi/3),h)) for j in range(6)])
+        t=bm.verts.new((r.uniform(-.2,.2)*w,0,L));b=bm.verts.new((0,0,0))
+        for A,B in zip(R,R[1:]):
+            for j in range(6):bm.faces.new((A[j],A[(j+1)%6],B[(j+1)%6],B[j]))
+        for j in range(6):bm.faces.new((R[-1][j],R[-1][(j+1)%6],t));bm.faces.new((R[0][(j+1)%6],R[0][j],b))
+        M=d.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Rotation(r.uniform(0,6),4,'Z');bm.transform(Matrix.Translation(d*(.05+ex*r.uniform(.25,.75)))@M);obj(bm,'n',[m],bevel=.004,parent=root)
 def specimen(k,ex=0,sats=True):
     r=random.Random(len(k)*31+ord(k[0]));root=link(bpy.data.objects.new('root',None));M=[mat(k),mat(k,True)]
     if P[k].get('sheet'):sheets(k,root,ex,r,M);return root
@@ -263,6 +281,7 @@ def specimen(k,ex=0,sats=True):
             q=mat(k);g.append(q)
             for e in [n for n in q.node_tree.nodes if n.type=='VALTORGB'][0].color_ramp.elements:e.color=tuple(min(1,c*f) for c in e.color[:3])+(1,)
         grains(root,ex,r,g);return root
+    if k=='aragonite':needles(root,ex,r,M[0]);return root
     if k in('kaolinite','goethite'):lump(k,root,ex,r,M);return root
     G=GEO[k];kind=NOCUT.get(k)
     if ex==0:
@@ -315,5 +334,5 @@ def fit(root,R=1.42,ground=-1.4):
     """chuẩn hoá kích thước, đặt lên nền"""
     dg=bpy.context.evaluated_depsgraph_get();dg.update();pts=[]
     for o in root.children:
-        M=o.matrix_world;pts+=[M@Vector(c) for c in o.bound_box] if o.name[0]=='g' else [M@v.co for v in list(o.data.vertices)[::3]]
+        M=o.matrix_world;pts+=[M@Vector(c) for c in o.bound_box] if o.name[0]=='g' else [M@v.co for v in list(o.data.vertices)[::3 if len(o.data.vertices)>300 else 1]]
     z0=min(p.z for p in pts);z1=max(p.z for p in pts);rx=max(math.hypot(p.x,p.y) for p in pts);s=min(R*1.12/rx,2*R/(z1-z0));return s,z0,z1
