@@ -43,6 +43,9 @@ details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer
 a.back{display:inline-block;padding:8px 0;color:var(--ac);text-decoration:none;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.fade{animation:f .22s}@keyframes f{from{opacity:.3}}}
 main td a{color:var(--ac);font-weight:650}.mg td:not(:first-child){white-space:nowrap}.cmp{table-layout:fixed}nav a{white-space:nowrap;letter-spacing:-.01em;font-size:12px}
+.v3 .rc,.cl .rc{width:100%;height:100%;object-fit:cover;display:block;cursor:grab;touch-action:pan-y}
+.v3:has(.rc){background:#8b9294;height:auto;aspect-ratio:1;max-width:560px;margin:0 auto}.two .v3:has(.rc){height:auto}
+.ld{margin:0;padding:18px;color:#26312f}.clips{margin-top:10px}.cl{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#8b9294;max-width:600px;margin:0 auto}.cl.sq{aspect-ratio:1;max-width:480px}.clips p{margin:4px 0;text-align:center}
 </style></head><body><main id="v"></main><nav aria-label="Mục chính"><a href="#hoc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>Học</a><a href="#kv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 6-7 12L5 9zM5 9h14"/></svg>Khoáng vật</a><a href="#ss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12l-3-3M20 17H8l3 3"/></svg>So sánh</a><a href="#kinh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h4v9H9zM11 12v3M6 20h12M15 6a7 7 0 0 1 0 14"/></svg>Kính ảo</a><a href="#da"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M6 10l6 3 5-5M12 13v7"/></svg>Đá</a><a href="#thi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Thi thử</a></nav>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -530,6 +533,119 @@ function drawThin(cv,id,si,ang,xpl){const g=cv.getContext('2d'),W=cv.width,R=W/2
  g.save();g.strokeStyle=xpl?'rgba(255,255,255,.35)':'rgba(0,0,0,.35)';g.lineWidth=W/360;g.beginPath();g.moveTo(R,0);g.lineTo(R,W);g.moveTo(0,R);g.lineTo(W,R);g.stroke();g.restore();
  return{I:I(0),s}}
 
+/* ===== Ảnh render sẵn (Blender): kéo để xoay, bấm để chạy phép thử ===== */
+const RB=location.protocol==='file:'?'https://nguyenngogia15-coder.github.io/on-chac/kv3d/':'kv3d/';
+const RC=new Map();
+function sheet(n){
+ if(!RC.has(n)){
+  if(RC.size>14)RC.delete(RC.keys().next().value);
+  RC.set(n,new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?i.decode():Promise.resolve()).then(()=>ok(i),()=>ok(i));i.onerror=()=>{RC.delete(n);no()};i.src=RB+n+'.webp?v=1'}));
+ }
+ return RC.get(n)}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+class Spin{
+ constructor(host,id,o={}){
+  this.id=id;this.f=0;this.k=0;this.kt=0;this.spin=!calm;host.innerHTML='<p class="ld">Đang tải hình…</p>';
+  sheet(id+'_0').then(a=>{
+   if(!host.isConnected||this.dead)return;
+   this.a=a;const c=this.c=document.createElement('canvas');c.width=c.height=a.width/6;c.className='rc';
+   c.setAttribute('role','img');c.setAttribute('aria-label','Hình khoáng vật, kéo ngang để xoay');
+   host.innerHTML='';host.append(c);this.g=c.getContext('2d');this.bind();if(this.want)this.toggle(true);this.loop(performance.now());
+  },()=>{if(host.isConnected&&!this.dead&&o.fail)o.fail()});
+ }
+ bind(){
+  let x=null;const c=this.c;
+  c.addEventListener('pointerdown',e=>{x=e.clientX;this.spin=false;try{c.setPointerCapture(e.pointerId)}catch(_){}});
+  c.addEventListener('pointermove',e=>{if(x==null)return;const d=(e.clientX-x)/c.clientWidth*40;x=e.clientX;this.f=(this.f+d+36)%36;if(this.peer){this.peer.f=this.f;this.peer.spin=false}});
+  const u=()=>x=null;c.addEventListener('pointerup',u);c.addEventListener('pointercancel',u);
+ }
+ toggle(v){
+  this.want=v??!this.want;
+  if(this.want&&!this.b)sheet(this.id+'_1').then(b=>{this.b=b;this.kt=this.want?1:0},()=>{});else this.kt=this.want?1:0;
+  return this.want}
+ draw(){
+  const s=this.c.width,i=Math.round(this.f)%36,k=this.k,key=i+'|'+k.toFixed(2);if(key===this.last)return;this.last=key;
+  const p=(im,al)=>{const q=im.width/6;this.g.globalAlpha=al;this.g.drawImage(im,i%6*q,(i/6|0)*q,q,q,0,0,s,s)};
+  if(k<1)p(this.a,1);if(k>0&&this.b)p(this.b,k)}
+ loop(t){
+  if(!this.c.isConnected)return;requestAnimationFrame(n=>this.loop(n));
+  const d=Math.min(60,t-(this.t||t));this.t=t;if(this.c.offsetParent===null)return;
+  if(this.spin)this.f=(this.f+d*.0045)%36;
+  if(this.k!==this.kt){const s=d/260;this.k=this.kt>this.k?Math.min(1,this.k+s):Math.max(0,this.k-s)}
+  this.draw()}
+}
+class Clip{
+ constructor(host,name){
+  host.innerHTML='<p class="ld">Đang tải cảnh…</p>';
+  sheet(name).then(a=>{
+   if(!host.isConnected)return;
+   const c=this.c=document.createElement('canvas');c.width=a.width/4;c.height=a.height/4;c.className='rc';
+   c.setAttribute('role','img');c.setAttribute('aria-label','Cảnh phép thử, bấm để chạy lại, kéo ngang để tua');
+   host.innerHTML='';host.append(c);this.a=a;this.g=c.getContext('2d');this.p=calm?15:0;this.run=!calm;
+   let x=null,mv=0;
+   c.onpointerdown=e=>{x=e.clientX;this.run=false;mv=0;try{c.setPointerCapture(e.pointerId)}catch(_){}};
+   c.onpointermove=e=>{if(x==null)return;const d=(e.clientX-x)/c.clientWidth*18;mv+=Math.abs(d);x=e.clientX;this.p=Math.max(0,Math.min(15,this.p+d));this.draw()};
+   c.onpointerup=()=>{if(x!=null&&mv<.4){this.p=0;this.t=0;this.run=true;this.go()}x=null};c.onpointercancel=()=>x=null;
+   this.draw();this.go();
+  },()=>{if(host.isConnected)host.remove()});
+ }
+ draw(){
+  const i=Math.floor(this.p),f=this.p-i,w=this.c.width,h=this.c.height;
+  const q=(n,al)=>{this.g.globalAlpha=al;this.g.drawImage(this.a,n%4*w,(n/4|0)*h,w,h,0,0,w,h)};q(i,1);if(f>.03&&i<15)q(i+1,f)}
+ go(){
+  const L=t=>{if(!this.run||!this.c.isConnected)return;const d=Math.min(60,t-(this.t||t));this.t=t;this.p=Math.min(15,this.p+d*.0062);this.draw();if(this.p<15)requestAnimationFrame(L);else this.run=false};
+  requestAnimationFrame(L)}
+}
+/* khung hình: mặc định ảnh như thật, đổi sang mô hình hình học được */
+function show3(host,ctl,i,m){
+ let no=false,s=null;
+ const geo=()=>{if(s)s.dead=true;v3(i,host,m.id);ctl3(ctl,i);const h=ctl.onclick;if(!no)ctl.insertAdjacentHTML('beforeend','<button data-a="r">Hình như thật</button>');ctl.onclick=e=>e.target.dataset.a==='r'?real():h(e)};
+ const real=()=>{
+  s=new Spin(host,m.id,{fail:()=>{no=true;geo()}});
+  ctl.innerHTML='<button data-a="d" class="pri">Đập</button><button data-a="s">Tự xoay</button><button data-a="g">Mô hình góc cát khai</button>';
+  ctl.onclick=e=>{const a=e.target.dataset.a;if(a==='d')e.target.textContent=s.toggle()?'Ghép lại':'Đập';if(a==='s')s.spin=!s.spin;if(a==='g')geo()}};
+ real()}
+function pair3(h0,h1,d,t,a,b){
+ let g=false,s0,s1;
+ const geo=()=>{if(g||!h0.isConnected)return;g=true;s0.dead=s1.dead=true;v3(0,h0,a.id);v3(1,h1,b.id);d.textContent='Đập cả hai';t.textContent='Nhìn dọc trục'};
+ s0=new Spin(h0,a.id,{fail:geo});s1=new Spin(h1,b.id,{fail:geo});s0.peer=s1;s1.peer=s0;
+ d.onclick=()=>{let o;if(g){if(pool[0].fail)return;pool[0].toggle();o=pool[1].toggle()}else{o=s0.toggle();s1.toggle(o)}d.textContent=o?'Ghép lại':'Đập cả hai'};
+ t.onclick=()=>{if(!g)geo();else if(!pool[0].fail)pool.forEach(v=>v.top())}}
+function clips(el,t,L){
+ const C=$('.clips',el);C.className='clips'+(L.length>1?' two':'');
+ C.innerHTML=L.map((x,i)=>`<div><div class="cl ${t==='xem'?'sq':''}"></div>${L.length>1?`<p class="sm mut">Mẫu ${'AB'[i]}</p>`:''}</div>`).join('');
+ $$('.cl',C).forEach((h,i)=>{if(t==='xem')new Spin(h,L[i].id,{fail:()=>h.remove()}).toggle(true);else new Clip(h,L[i].id+'_'+t)});
+ if(t==='vach'&&L.some(x=>DARK.has(x.id)))$('.out',el).insertAdjacentHTML('beforeend','<br><span class="sm mut">Vết vạch màu nhạt được vẽ trên tấm sứ đen cho dễ thấy.</span>')}
+const DARK=new Set('orthoclase plagioclase muscovite calcite dolomite gypsum halite fluorite apatite talc kaolinite'.split(' '));
+
+const TSD={"lut": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAABCAIAAAAn2YEhAAACpElEQVR4nE3TSW7kMBBE0ciR5fsf1lKOvZAKbuHjIUloRYKE5yMiEDETMbEQC7OyPBmriZioi7qYix4xVztv/qf5UXezo+7mbubmrmbmZqZvKmpiyqasSqakAhWYQGWUV3iUW6mFSqgFKUhGyiZv8AZN8Nw0QX1T33ise+t18968J2MeIzujIzurIyuqoys6cyomA5XIQCYyEa+UxZESJdEapdH2lOPxtB44ifP4F53iU3xWDvhAHOLQJ4MazKAKU5jCGSYwhjOc4IABDvjC580a3rASL7MyS7N0DbdwDddwuY/GkfvIffi/6P7QfXAfxMH92TiIM3k2fPJMead3e5d3W43XWI0WNN8kIQkO5mQOphQKpRCkbtiGbdqETfqEd3qld55KzzpZjyfKo8/dHu33+DV+j19r99r1BL2gvyTXG/8yX0wX0yW4hS7ZW/eWvXVuHdhAG9awgha8YAXLNw9YwgIW8HgH/e7od6kJCWhCCpKQAhe4wU3cTn1oPjQH+3nDZ/FZ/Cx9hj7DP8Of4Z+Wz1/6KT2ln9ZTdtK81Ms8zZ97K7M0LZM0LeM0KeUySuVSlKIVJVuyLdsyzd3cQ91cQzVUixzkIndjN7CBvTE3JjDX8ySoL+6L+ua6uC+uS+rmuqQuqfvrLXXra0iFdkildmpDGtqQ+bqQgTwCshBAAH6kNyIwg/7v/YkgBnGI7ddVXzkjvuIj53HkjPjwGfF+9SFv9mFv8iZr8iFrsoYOrKENnZXX5VmZ4VmeoVmaecIOpncHO7s9XwfdO4NpdGMK05iiKUzRJKZokyZp/+JHJCEY+URIpuTHt2JK5mIq5iIq5mZ+bKYmHubHfaUlXuYlAjGIAAYREQFERPyVAQbeI/5eiOzq4z7z6n6bZxjd1Zln8x/tm2pYEWVqmQAAAABJRU5ErkJggg==", "ta": [0.985, 0.985, 0.975, 0.955, 0.94, 0.915, 0.975, 0.975, 0.965, 0.955, 0.965, 0.915, 0.9, 0.905, 0.835, 0.24, 0.33, 0.12, 0.42, 0.46, 0.18, 0.2, 0.085, 0.028, 0.4, 0.2, 0.075, 0.975, 0.98, 0.965, 0.955, 0.95, 0.935, 0.93, 0.92, 0.895, 0.66, 0.5, 0.3, 0.02, 0.02, 0.02, 0.8, 0.85, 0.66, 0.8, 0.77, 0.7], "tb": [0.985, 0.985, 0.975, 0.955, 0.94, 0.915, 0.975, 0.975, 0.965, 0.955, 0.965, 0.915, 0.905, 0.9, 0.85, 0.76, 0.77, 0.44, 0.7, 0.7, 0.36, 0.88, 0.74, 0.47, 0.44, 0.23, 0.09, 0.97, 0.975, 0.96, 0.965, 0.96, 0.95, 0.95, 0.94, 0.92, 0.66, 0.5, 0.3, 0.02, 0.02, 0.02, 0.8, 0.85, 0.66, 0.8, 0.77, 0.7], "cc": [10, 11, 15]};
+
+/* ===== Kính ảo: lát mỏng nhiều hạt, tính màu theo quang học tinh thể trong WebGL ===== */
+// tâm hạt cần xem [x,y], góc trục quang của hạt (độ), độ phóng khi xem riêng
+const FV={quartz:[[0,0,25]],orthoclase:[[0,0,30]],plagioclase:[[0,0,28]],olivine:[[0,0,25]],pyroxene:[[-.36,.12,12],[.42,-.12,104]],hornblende:[[-.38,.14,15],[.44,-.08,84]],biotite:[[-.02,.04,25],[.38,-.55,10]],muscovite:[[0,.02,22]],calcite:[[-.12,.02,null]],dolomite:[[0,0,20]],glass:[[.02,.05,null]]};
+const FT={quartz:'Hạt lớn ở giữa là thạch anh: sạch, không cát khai. Xung quanh là feldspar bẩn hơn và vảy biotite nâu.',orthoclase:'Tấm lớn ở giữa là orthoclase: mặt lấm tấm nâu, song tinh chia đôi. Các hạt có sọc là plagioclase, vảy nâu là biotite.',plagioclase:'Thanh dài ở giữa là plagioclase. Các hạt có viền đậm, nhiều vết nứt xen giữa là pyroxene; hạt đen là quặng. Đây là kiểu đá gabbro.',olivine:'Hạt tròn cạnh ở giữa là olivine: viền đậm, nứt ngoằn ngoèo. Nền sáng xung quanh là plagioclase.',pyroxene:'Hạt 8 cạnh bên trái là pyroxene cắt ngang, hạt dài bên phải là cắt dọc. Nền có sọc là plagioclase.',hornblende:'Hạt 6 cạnh bên trái là hornblende cắt ngang, hạt dài bên phải là cắt dọc. Nền sáng là plagioclase.',biotite:'Các vảy dài màu nâu là biotite. Hạt 6 cạnh phía dưới là biotite nằm theo lớp nên không thấy cát khai. Nền là thạch anh, feldspar.',muscovite:'Các vảy dài không màu là muscovite, nằm giữa nền thạch anh.',calcite:'Toàn bộ là calcite, các hạt khít nhau như trong đá hoa.',dolomite:'Các hạt hình thoi là dolomite, nằm trên nền carbonate hạt mịn.',glass:'Nền nâu là thuỷ tinh. Que nhỏ sáng là plagioclase, hạt tròn viền đậm là olivine, hai ổ tròn trống là bọt khí.'};
+class Scope{
+ constructor(cv){this.cv=cv;const g=this.g=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});if(!g)throw 0;
+  const V='attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}';
+  const F=`precision highp float;varying vec2 q;uniform sampler2D A,Mx,U;uniform vec3 Ta[13],Tb[13];uniform float th,xp,zm,px;uniform vec2 ce;
+vec3 one(vec2 s){vec2 w=ce+mat2(cos(th),-sin(th),sin(th),cos(th))*s/zm;if(dot(w,w)>.985)return xp>.5?vec3(.004):vec3(.02);vec2 uv=vec2(w.x*.5+.5,.5-w.y*.5);
+vec4 t=texture2D(A,uv);float k=floor(texture2D(Mx,uv).r*255./12.+.5);vec3 a=vec3(1.),b=vec3(1.);for(int i=0;i<13;i++){if(abs(float(i)-k)<.5){a=Ta[i];b=Tb[i];}}
+float h=t.r*3.14159265+th,c2=cos(h)*cos(h),sh=t.b*255./160.,cc=(k>7.5&&k<9.5)||k>12.5?1.:0.;if(abs(k-CC0)<.5||abs(k-CC1)<.5||abs(k-CC2)<.5)cc=1.;else cc=0.;float s1=1.+(sh-1.)*mix(1.,.35+.65*c2,cc);
+if(xp<.5)return (a*c2+b*(1.-c2))*s1*vec3(.985,.97,.93);
+float I=sin(2.*h);I*=I;if(abs(k-CC2)<.5)I=.42;vec3 col=t.g>.99?vec3(.93,.86,.80):texture2D(U,vec2((t.g*2550./2560.*511.+.5)/512.,.5)).rgb*1.3;vec3 m=(a+b)*.5;return col*I*pow(m,vec3(1.5))*(1.+(s1-1.)*.85)*1.15+.004;}
+void main(){float r=length(q);if(r>1.){gl_FragColor=vec4(0.);return;}vec3 c=vec3(0.);for(int i=0;i<3;i++)for(int j=0;j<3;j++)c+=one(q+(vec2(float(i),float(j))-1.)*px*.36);c/=9.;
+c=pow(clamp(c,0.,1.),vec3(xp>.5?1./2.2:1./1.25));c*=1.-.22*smoothstep(.72,1.,r);float e=smoothstep(1.,1.-px*1.5,r);gl_FragColor=vec4(c*e,e);}`.replace(/CC(\d)/g,(m,i)=>TSD.cc[i]+'.').replace(/\b13\b/g,TSD.ta.length/3);
+  const P=this.p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,V],[g.FRAGMENT_SHADER,F]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw g.getShaderInfoLog(h);g.attachShader(P,h)}
+  g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))throw g.getProgramInfoLog(P);g.useProgram(P);const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+  this.u=n=>g.getUniformLocation(P,n);g.uniform3fv(this.u('Ta'),TSD.ta);g.uniform3fv(this.u('Tb'),TSD.tb);['A','Mx','U'].forEach((n,i)=>g.uniform1i(this.u(n),i));
+  this.z=1;this.c=[0,0];this.zz=1;this.cc=[0,0];this.lut=Scope.im(TSD.lut).then(i=>this.tex(2,i,true))}
+ static im(u){return new Promise((ok,no)=>{const i=new Image();if(location.protocol==='file:'&&/^http/.test(u))i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=u})}
+ tex(n,i,lin){const g=this.g;g.activeTexture(g.TEXTURE0+n);const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,i);for(const[k,v]of[[g.TEXTURE_MIN_FILTER,lin?g.LINEAR:g.NEAREST],[g.TEXTURE_MAG_FILTER,lin?g.LINEAR:g.NEAREST],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);if(this['t'+n])g.deleteTexture(this['t'+n]);this['t'+n]=t}
+ async load(id){this.id=id;const[a,m]=await Promise.all([Scope.im(RB+'ts_'+id+'_a.webp?v=1'),Scope.im(RB+'ts_'+id+'_m.webp?v=1'),this.lut]);if(this.id!==id)return false;this.tex(0,a);this.tex(1,m);this.ok=true;return true}
+ draw(ang,x){if(!this.ok)return;const g=this.g,w=Math.min(1100,Math.round(this.cv.clientWidth*Math.min(2,devicePixelRatio||1)))||760;if(this.cv.width!==w)this.cv.width=this.cv.height=w;g.viewport(0,0,w,w);g.uniform1f(this.u('th'),ang*Math.PI/180);g.uniform1f(this.u('xp'),x?1:0);g.uniform1f(this.u('zm'),this.zz);g.uniform1f(this.u('px'),2/w);g.uniform2f(this.u('ce'),this.cc[0],this.cc[1]);g.drawArrays(g.TRIANGLES,0,3)}
+}
+const FN={pyroxene:['Cắt ngang','Cắt dọc'],hornblende:['Cắt ngang','Cắt dọc'],biotite:['Cắt dọc','Theo lớp']};
+
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
 const LS={g(k,d){try{const v=localStorage.getItem('vd_'+k);return v?JSON.parse(v):d}catch(e){return d}},s(k,v){try{localStorage.setItem('vd_'+k,JSON.stringify(v))}catch(e){}}};
 const lc=s=>s?s[0].toLowerCase()+s.slice(1):s,uc=s=>s[0].toUpperCase()+s.slice(1),nm=m=>m.short||m.vi,shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -547,7 +663,7 @@ const TESTS={
  hcl:['Nhỏ HCl loãng',m=>m.id==='calcite'?'Sủi bọt mạnh ngay lập tức.':m.id==='dolomite'?'Gần như không sủi ở dạng khối. Nghiền thành bột thì sủi rõ.':m.id==='sphalerite'?'Lên bột: có mùi trứng thối (H₂S).':'Không sủi bọt.'],
  nam:['Đưa nam châm',m=>m.id==='magnetite'?'Hút mạnh.':m.id==='hematite'?'Không hút, hoặc rất yếu.':'Không hút.'],
  xem:['Xem mặt vỡ',m=>`Cát khai: ${lc(m.ck)}. Vết vỡ: ${lc(m.vo)}.`]};
-const tests=(el,m)=>{el.innerHTML=`<div class="row">${Object.entries(TESTS).map(([k,t])=>`<button data-t="${k}">${t[0]}</button>`).join('')}</div><div class="out mut" aria-live="polite">Chọn một phép thử.</div>`;el.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;$$('[data-t]',el).forEach(x=>x.classList.toggle('on',x===b));const o=$('.out',el);o.className='out';o.innerHTML=(Array.isArray(m)?m.map((x,i)=>`<b>Mẫu ${'AB'[i]}:</b> ${TESTS[b.dataset.t][1](x)}`).join('<br>'):TESTS[b.dataset.t][1](m))}};
+const tests=(el,m)=>{el.innerHTML=`<div class="row">${Object.entries(TESTS).map(([k,t])=>`<button data-t="${k}">${t[0]}</button>`).join('')}</div><div class="out mut" aria-live="polite">Chọn một phép thử.</div><div class="clips"></div>`;el.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;$$('[data-t]',el).forEach(x=>x.classList.toggle('on',x===b));const o=$('.out',el);o.className='out';o.innerHTML=(Array.isArray(m)?m.map((x,i)=>`<b>Mẫu ${'AB'[i]}:</b> ${TESTS[b.dataset.t][1](x)}`).join('<br>'):TESTS[b.dataset.t][1](m));clips(el,b.dataset.t,Array.isArray(m)?m:[m])}};
 const cap3=m=>({quartz:'Bấm Đập: thạch anh vỡ lộn xộn, không ra mặt phẳng song song. Mẫu thật vỡ cong như vỏ sò.',calcite:'Bấm Đập: vỡ thành nhiều khối mặt thoi nhỏ, góc xiên.',dolomite:'Bấm Đập: vỡ thành khối mặt thoi giống calcite.',halite:'Bấm Đập: vỡ thành các khối vuông.',galena:'Bấm Đập: vỡ thành các khối vuông.',fluorite:'Bấm Đập: bốn phương cát khai cắt mất các góc của khối lập phương, lõi còn lại là khối 8 mặt.',pyroxene:'Bấm Nhìn dọc trục rồi Đập: hai hướng nứt gần vuông góc (87°/93°).',hornblende:'Bấm Nhìn dọc trục rồi Đập: hai hướng nứt chéo nhau, 56° và 124°.',plagioclase:'Chú ý vân sọc song song (song tinh đa hợp). Đó là dấu hiệu nhận ra plagioclase.',orthoclase:'Bấm Đập: hai hướng mặt phẳng vuông góc nhau.',biotite:'Bấm Đập: tách thành từng lá như xấp giấy.',muscovite:'Bấm Đập: tách thành từng lá như xấp giấy.',talc:'Bấm Đập: tách thành từng lá.',gypsum:'Bấm Đập: tách thành từng tấm.',goethite:'Mẫu thật thường ở dạng khối, dạng thận hoặc đất, ít khi thấy tinh thể.',kaolinite:'Kaolinite là khối đất mịn, mắt thường không thấy tinh thể.',sphalerite:'Bấm Đập: có tới 6 phương cát khai nên vỡ ra rất nhiều mặt.',pyrite:'Chú ý các vân khía trên mặt khối lập phương.'}[m.id]||(m.ckn?'Bấm Đập để thấy hướng cát khai.':'Bấm Đập: không có cát khai nên vỡ lộn xộn.'));
 function ctl3(el,i){const v=pool[i];el.innerHTML=`<button data-a="d" class="pri">Đập</button><button data-a="t">Nhìn dọc trục</button><button data-a="s">Tự xoay</button>`;el.onclick=e=>{const a=e.target.dataset.a;if(!a||v.fail)return;if(a==='d')e.target.textContent=v.toggle()?'Ghép lại':'Đập';if(a==='t')v.top();if(a==='s'){v.spin=!v.spin;v.flat=false}}}
 /* ---- Học ---- */
@@ -562,7 +678,7 @@ view.innerHTML=`<h1>Vấn đáp khoáng vật và đá</h1>${left>0?`<p class="c
 <h2>Từ cần hiểu</h2>${GLOS.map(g=>`<details><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join('')}
 <h2>Chỗ khác với file gốc của cô</h2><p class="sm mut">Nếu cô hỏi đúng theo file, trả lời theo file trước rồi bổ sung ý bên dưới.</p>
 <table>${MIN.filter(m=>m.diff).map(m=>`<tr><th>${nm(m)}</th><td>${m.diff}</td></tr>`).join('')}<tr><th>Thuỷ tinh núi lửa</th><td>File gốc ghi “đen tuyền”. Điều đó chỉ đúng ở 2 nicol. Ở 1 nicol thuỷ tinh trong hoặc nâu nhạt.</td></tr></table>
-<details><summary>Nguồn ảnh</summary><p class="sm">Ảnh lát mỏng: file “Nhận biết đá” của lớp, đã xoá chữ in trên ảnh. Bàn kính ảo và mô hình 3D là hình vẽ mô phỏng. Ảnh mẫu khoáng vật lấy từ Wikimedia Commons và USGS, đã cắt khung và thu nhỏ:</p><p class="sm">${MIN.flatMap(m=>m.img.map(x=>`${nm(m)}: ${x[2]}`)).join('<br>')}</p></details>`;
+<details><summary>Nguồn ảnh</summary><p class="sm">Ảnh lát mỏng: file “Nhận biết đá” của lớp, đã xoá chữ in trên ảnh. Ảnh quay 3D và thử tính chất dựng bằng Blender. Lát mỏng ở Kính ảo tính theo quang học tinh thể, không phải ảnh chụp. Ảnh mẫu khoáng vật lấy từ Wikimedia Commons và USGS, đã cắt khung và thu nhỏ:</p><p class="sm">${MIN.flatMap(m=>m.img.map(x=>`${nm(m)}: ${x[2]}`)).join('<br>')}</p></details>`;
 view.onchange=e=>{const s=e.target.dataset.s;if(s!=null){d[s]=e.target.checked;LS.s('steps',d)}}}
 /* ---- Khoáng vật ---- */
 let hide=false;
@@ -576,13 +692,13 @@ const optT=o=>[['Hình dạng','hinh'],['Màu (1 nicol)','mau'],['Đa sắc','da
 function kvd(m){const L=MIN,i=L.indexOf(m),ps=PAIRS.filter(p=>p[0]===m.id||p[1]===m.id);
 view.innerHTML=`<a class="back" href="#kv">Tất cả khoáng vật</a><h1>${m.vi}</h1><p class="mut">${m.f} · ${m.grp}</p><div class="ph">${m.img.map(x=>`<figure><img ${img(x[0])} alt="${x[1]}"><figcaption>${x[1]}. Ảnh: ${x[2]}</figcaption></figure>`).join('')}</div>
 <ol class="key">${m.key.map(k=>`<li>${k}</li>`).join('')}</ol>${sayBox('Nói với cô','Dạ thưa cô, '+m.say)}
-<h2>Mô hình 3D</h2><div class="v3" id="g0"></div><div class="row" id="c0"></div><p class="sm mut">Kéo để xoay. ${cap3(m)}${CR[m.id].cut?' Mặt ngả cam là mặt cát khai.':''} Đây là dạng lý tưởng, mẫu thật thường chỉ là mảnh vỡ.</p>
+<h2>Mô hình 3D</h2><div class="v3" id="g0"></div><div class="row" id="c0"></div><p class="sm mut">Kéo ngang để xoay. ${cap3(m).replace('Bấm Nhìn dọc trục rồi Đập','Bấm Mô hình góc cát khai, Nhìn dọc trục, rồi Đập')}${CR[m.id].cut?' Trong mô hình góc cát khai, mặt ngả cam là mặt cát khai.':''} Hình dựng bằng Blender; ảnh mẫu thật ở đầu trang.</p>
 <h2>Thử như cầm mẫu thật</h2><div id="ts"></div>
 <h2>Tính chất</h2><table>${[['Màu',m.mau],['Vết vạch',`<span class="sw" style="background:${m.vc}"></span>${m.vach}`],['Ánh',m.anh],['Độ cứng',m.ht],['Cát khai',m.ck],['Vết vỡ',m.vo],['Tỷ trọng',m.tt],['Dạng',m.hinh],['Đặc biệt',m.db],['Gặp ở',m.noi]].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
 ${m.opt?`<h2>Dưới kính hiển vi</h2><p><button data-go="kinh/${m.id}">Mở trên bàn kính ảo</button></p><table>${optT(m.opt)}</table>`:''}${m.diff?`<div class="warn"><b>Khác file gốc.</b> ${m.diff}</div>`:''}
 ${ps.length?`<h2>Dễ nhầm với</h2>${ps.map(p=>`<button class="pl" data-go="ss/${p[0]}/${p[1]}">${nm(M[p[0]===m.id?p[1]:p[0]])}<span>${p[2]}</span></button>`).join('')}`:''}
 <div class="row"><button data-go="kv/${L[(i+L.length-1)%L.length].id}">Loại trước</button><button class="pri" data-go="kv/${L[(i+1)%L.length].id}">Loại tiếp: ${nm(L[(i+1)%L.length])}</button></div>`;
-v3(0,$('#g0'),m.id);ctl3($('#c0'),0);tests($('#ts'),m);view.onclick=go}
+show3($('#g0'),$('#c0'),0,m);tests($('#ts'),m);view.onclick=go}
 const go=e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go};
 /* ---- So sánh ---- */
 const hx=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),num=s=>parseFloat(String(s).replace(',','.'));
@@ -594,33 +710,41 @@ const A=M[a],B=M[b],p=pair(a,b),d=diffs(A,B),sel=(x,i)=>`<select data-i="${i}" a
 const row=(t,k,f)=>`<tr class="${d[k]?'d':''}"><th>${t}</th><td>${f(A)}</td><td>${f(B)}</td></tr>`;
 view.innerHTML=`<a class="back" href="#ss">Danh sách cặp</a><div class="two">${sel(a,0)}${sel(b,1)}</div>${p?`<div class="warn"><b>Điểm quyết định.</b> ${p[2]}</div>`:''}
 <div class="two"><img ${img(A.img[0][0])} alt="${nm(A)}"><img ${img(B.img[0][0])} alt="${nm(B)}"></div>
-<div class="two" style="margin-top:10px"><div class="v3" id="g0"></div><div class="v3" id="g1"></div></div><div class="row"><button class="pri" id="dd">Đập cả hai</button><button id="tt">Nhìn dọc trục</button></div>
+<div class="two" style="margin-top:10px"><div class="v3" id="g0"></div><div class="v3" id="g1"></div></div><div class="row"><button class="pri" id="dd">Đập cả hai</button><button id="tt">Mô hình góc cát khai</button></div>
 ${sayBox('Nói với cô','Dạ thưa cô, '+(p?p[3]:lc(auto(A,B))))}
 <h2>Bảng so sánh</h2><p class="sm mut">Dòng tô màu là chỗ khác nhau rõ, nên nói trước.</p><table class="cmp"><thead><tr><th></th><th>${nm(A)}</th><th>${nm(B)}</th></tr></thead>${row('Độ cứng','h',m=>m.ht)}${row('Vết vạch','vach',m=>`<span class="sw" style="background:${m.vc}"></span><br>${m.vach}`)}${row('Cát khai','ck',m=>m.ck)}${row('Ánh','anh',m=>m.anh)}${row('Tỷ trọng','tt',m=>m.tt)}${row('Màu','',m=>m.mau)}${row('Dạng','',m=>m.hinh)}${row('Riêng','',m=>m.db)}${A.opt&&B.opt?row('Màu giao thoa','',m=>m.opt.gt)+row('Song tinh','',m=>m.opt.st)+row('Kiểu tắt','',m=>m.opt.tat):''}</table>`;
-v3(0,$('#g0'),a);v3(1,$('#g1'),b);$('#dd').onclick=e=>{if(pool[0].fail)return;pool[0].toggle();e.target.textContent=pool[1].toggle()?'Ghép lại':'Đập cả hai'};$('#tt').onclick=()=>pool[0].fail||pool.forEach(v=>v.top());
+pair3($('#g0'),$('#g1'),$('#dd'),$('#tt'),A,B);
 view.onclick=go;view.onchange=e=>{const i=e.target.dataset.i;if(i==null)return;const n=[a,b];n[i]=e.target.value;if(n[0]===n[1])n[1-i]=i==0?a:b;location.hash='ss/'+n.join('/')}}
 const pb=p=>`<button class="pl" data-go="ss/${p[0]}/${p[1]}"><b>${nm(M[p[0]])} và ${lc(nm(M[p[1]]))}</b><span>${p[2]}</span></button>`;
 /* ---- Kính ảo ---- */
 const TN={...Object.fromEntries(MIN.map(m=>[m.id,nm(m)])),glass:'Thuỷ tinh núi lửa'};
 const TIP={quartz:'2 nicol: màu xám trắng và bóng tối quét lượn qua hạt khi quay. Đó là tắt dợn sóng.',orthoclase:'2 nicol: hạt chia hai nửa, nửa này tối thì nửa kia sáng. Đó là song tinh đơn. 1 nicol: bề mặt bẩn do sét hoá.',plagioclase:'2 nicol: các sọc đen trắng xen kẽ, quay thì sọc đổi chỗ sáng tối. Đó là song tinh đa hợp.',olivine:'1 nicol: viền đậm, nứt ngoằn ngoèo. 2 nicol: màu rực xanh hồng.',pyroxene:'Cắt ngang thấy 2 hệ nứt gần vuông góc. Cắt dọc chỉ còn 1 hệ, tắt xiên khi các vạch nứt nghiêng khoảng 40° so với dây chữ thập.',hornblende:'1 nicol: quay thì màu đổi lục nhạt sang lục nâu. Cắt ngang thấy cát khai 56°/124°; cắt dọc tắt xiên góc nhỏ.',biotite:'1 nicol: quay thì đổi vàng nhạt sang nâu đậm. Đậm nhất khi cát khai nằm ngang, song song phương rung nicol dưới. 2 nicol: tắt thẳng, lấm tấm.',muscovite:'1 nicol: không màu. 2 nicol: rực rỡ, tắt thẳng khi cát khai song song dây chữ thập.',calcite:'1 nicol: quay thì viền và nứt lúc đậm lúc mờ (độ nổi đổi). 2 nicol: màu trắng ngà rất cao, có dải song tinh.',dolomite:'Giống calcite nhưng hạt hay có hình thoi hoàn chỉnh và ít song tinh.',glass:'1 nicol: trong hoặc nâu nhạt. 2 nicol: đen hoàn toàn, quay cũng không sáng.'};
 let raf=0;
-function kinh(id){const ids=Object.keys(TS);let gm=id==='doan';let cur=TS[id]?id:gm?ids[Math.random()*ids.length|0]:'plagioclase',sec=0,ang=20,x=false,play=false,done=false,opts=[];
-if(gm){opts=shuf([cur,...shuf(ids.filter(i=>i!==cur)).slice(0,3)]);sec=Math.random()*TS[cur].secs.length|0}
-view.innerHTML=`<h1>Bàn kính ảo</h1><p class="sm mut">Hình vẽ mô phỏng để tập thao tác. Ảnh lát mỏng thật nằm ở mục Đá.</p>
+function kinh(id){const ids=Object.keys(TS);let gm=id==='doan',S=null,osec=0;let cur=TS[id]?id:gm?ids[Math.random()*ids.length|0]:'plagioclase',sec=-1,ang=20,x=false,play=false,done=false,opts=[];
+if(gm){opts=shuf([cur,...shuf(ids.filter(i=>i!==cur)).slice(0,3)]);sec=Math.random()*FV[cur].length|0}
+view.innerHTML=`<h1>Bàn kính ảo</h1><p class="sm mut">Lát mỏng mô phỏng, màu tính theo quang học tinh thể. Ảnh chụp thật nằm ở mục Đá.</p>
 <div class="seg"><button data-n="0" class="on">1 nicol</button><button data-n="1">2 nicol</button></div><div class="scope"><canvas id="ts" width="760" height="760" aria-label="Lát mỏng mô phỏng"></canvas></div>
-<label class="sm">Quay bàn kính: <b id="an"></b><input type="range" id="rg" min="0" max="360" value="20" aria-label="Góc quay bàn kính"></label><div class="row"><button id="pl">Tự quay</button><span id="sc" class="row" style="margin:0"></span></div><p class="out" id="st" aria-live="off"></p>
+<label class="sm">Quay bàn kính: <b id="an"></b><input type="range" id="rg" min="0" max="360" value="20" aria-label="Góc quay bàn kính"></label><div class="row"><button id="pl">Tự quay</button><span id="sc" class="row" style="margin:0"></span></div><p class="out" id="st" aria-live="off"></p><p class="sm" id="ft"></p>
 ${gm?`<h2>Đây là khoáng vật nào?</h2><div class="two opts" id="op">${opts.map(o=>`<button data-o="${o}">${TN[o]}</button>`).join('')}</div><div id="rs"></div><div class="row"><button id="nx" class="pri">Câu khác</button><button data-go="kinh">Xem từng loại</button></div>`
 :`<div class="row"><button class="pri" data-go="kinh/doan">Đoán khoáng vật</button></div><h2>Chọn khoáng vật</h2><div class="row">${ids.map(i=>`<button data-k="${i}">${TN[i]}</button>`).join('')}</div><div id="inf"></div>
 <h2>Thang màu giao thoa</h2><div class="ml"><canvas id="mlc" width="900" height="42"></canvas></div><div style="display:flex;justify-content:space-between" class="sm mut"><span>Bậc 1</span><span>Bậc 2</span><span>Bậc 3</span></div><p class="sm">Xám trắng bậc 1: thạch anh, orthoclase, plagioclase. Cuối bậc 1 đến đầu bậc 2: hornblende. Đến bậc 2: augite. Bậc 2 đến 3: olivine, biotite, muscovite. Vượt xa bên phải, thành trắng ngà: calcite, dolomite.</p>`}`;
-const cv=$('#ts');const draw=()=>{const r=drawThin(cv,cur,sec,ang,x);$('#an').textContent=Math.round(ang)+'°';$('#rg').value=ang;
- const s=TS[cur].secs[sec];let t;if(cur==='glass')t=x?'Đen ở mọi góc: chất vô định hình.':'Trong, nâu nhạt, không có cát khai.';else if(x)t=s.und||s.half||(s.lam&&s.lamA==null)?'Các phần của hạt sáng tối lệch nhau khi quay.':r.I<.06?'Đang TẮT (tối nhất).':r.I>.94?'Sáng nhất, cách vị trí tắt 45°.':'Quay tiếp: cứ 90° lại tắt một lần.';else t=s.ppl2?(Math.pow(Math.sin(ang*Math.PI/180),2)>.8?'Màu đậm nhất.':Math.pow(Math.sin(ang*Math.PI/180),2)<.2?'Màu nhạt nhất.':'Màu đang đổi: có đa sắc.'):s.tw?'Để ý viền hạt lúc đậm lúc mờ.':'Màu không đổi khi quay: không đa sắc.';$('#st').textContent=t};
-const secs=()=>{const S=TS[cur].secs;$('#sc').innerHTML=S.length>1?S.map((s,i)=>`<button data-c="${i}" class="${i===sec?'on':''}">${gm?'Mặt cắt '+(i+1):s.n}</button>`).join(''):''};
+let cv=$('#ts');const stt=()=>{const a=FV[cur][Math.max(sec,0)][2],h=((a||0)+ang)*Math.PI/180,I=Math.sin(2*h)**2,c=Math.cos(h)**2,w=gm?'Hạt ở tâm':'Hạt chính';
+ if(cur==='glass')return x?'Nền đen ở mọi góc: chất vô định hình.':'Nền nâu, không có cát khai.';
+ if(x)return a==null?'Mỗi hạt sáng tối lệch nhau khi quay.':I<.06?w+' đang TẮT (tối nhất).':I>.94?w+' sáng nhất, cách vị trí tắt 45°.':'Quay tiếp: cứ 90° hạt lại tắt một lần.';
+ if(cur==='biotite'&&sec===1)return 'Nằm theo lớp nên màu hầu như không đổi khi quay.';
+ return cur==='biotite'||cur==='hornblende'?c>.8?w+' đậm màu nhất.':c<.2?w+' nhạt màu nhất.':'Màu đang đổi: có đa sắc.':cur==='calcite'||cur==='dolomite'?'Để ý viền hạt lúc đậm lúc mờ.':'Màu không đổi khi quay: không đa sắc.'};
+const aim=()=>{const f=FV[cur][Math.max(sec,0)];S.zz=sec<0?1:1.9;S.cc=sec<0?[0,0]:[f[0],f[1]]};
+const draw=()=>{if(S)S.draw(ang,x);else drawThin(cv,cur,osec,ang,x);$('#an').textContent=Math.round(ang)+'°';$('#rg').value=ang;$('#st').textContent=stt()};
+const old=()=>{S=null;const n=document.createElement('canvas');n.id='ts';n.width=n.height=760;cv.replaceWith(n);cv=n;bind();draw()};
+const load=()=>{if(!S)return draw();const me=cur;aim();S.load(cur).then(ok=>{if(ok&&cur===me&&cv.isConnected)draw()}).catch(()=>{if(cur===me&&cv.isConnected)old()})};
+const secs=()=>{const n=FN[cur]||['Phóng to'];$('#sc').innerHTML=gm?'':[-1,...FV[cur].keys()].map(i=>`<button data-c="${i}" class="${i===sec?'on':''}">${i<0?'Toàn cảnh':n[i]}</button>`).join('');$('#ft').textContent=gm?'Gọi tên hạt nằm ngay giữa thị trường.':FT[cur]};
 const inf=()=>{if(gm)return;$$('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===cur));$('#inf').innerHTML=`<h2>${TN[cur]}: nhìn gì?</h2><p>${TIP[cur]}</p>${M[cur]?`<table>${optT(M[cur].opt)}</table>`:''}`};
-secs();inf();draw();if(!gm)michel($('#mlc'));
-let px=null;cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();px=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);try{cv.setPointerCapture(e.pointerId)}catch(_){}stop()};cv.onpointermove=e=>{if(px==null)return;const r=cv.getBoundingClientRect(),n=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);let d=n-px;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;px=n;ang=(ang+d*180/Math.PI+360)%360;draw()};cv.onpointerup=cv.onpointercancel=()=>px=null;
+let px=null;const bind=()=>{cv.onpointerdown=e=>{const r=cv.getBoundingClientRect();px=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);try{cv.setPointerCapture(e.pointerId)}catch(_){}stop()};cv.onpointermove=e=>{if(px==null)return;const r=cv.getBoundingClientRect(),n=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);let d=n-px;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;px=n;ang=(ang+d*180/Math.PI+360)%360;draw()};cv.onpointerup=cv.onpointercancel=()=>px=null};
 $('#rg').oninput=e=>{stop();ang=+e.target.value;draw()};const stop=()=>{play=false;$('#pl').textContent='Tự quay'};
+try{if(!kinh.S){const c=document.createElement('canvas');c.id='ts';c.setAttribute('aria-label','Lát mỏng mô phỏng');kinh.S=new Scope(c)}S=kinh.S;S.ok=false;cv.replaceWith(S.cv);cv=S.cv}catch(e){kinh.S=null;S=null}
+bind();secs();inf();load();if(!gm)michel($('#mlc'));
 const tick=()=>{if(!play||!cv.isConnected)return;ang=(ang+.7)%360;draw();raf=requestAnimationFrame(tick)};
-view.onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.go)return go(e);if(D.n){x=D.n==='1';$$('[data-n]').forEach(q=>q.classList.toggle('on',q===b));draw()}else if(D.k){cur=D.k;sec=0;try{history.replaceState(null,'','#kinh/'+cur)}catch(_){}secs();inf();draw();scrollTo({top:0})}else if(D.c){sec=+D.c;secs();draw()}else if(b.id==='pl'){play=!play;b.textContent=play?'Dừng':'Tự quay';if(play)tick()}else if(b.id==='nx'){kinh('doan');scrollTo(0,0)}else if(D.o&&!done){done=true;$$('[data-o]').forEach(q=>q.classList.toggle('ok',q.dataset.o===cur));if(D.o!==cur)b.classList.add('no');$('#rs').innerHTML=`<div class="say"><b class="t">${D.o===cur?'Đúng':'Chưa đúng'}: ${TN[cur]}</b><p>${TIP[cur]}</p></div>`}}}
+view.onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.go)return go(e);if(D.n){x=D.n==='1';$$('[data-n]').forEach(q=>q.classList.toggle('on',q===b));draw()}else if(D.k){cur=D.k;sec=-1;try{history.replaceState(null,'','#kinh/'+cur)}catch(_){}secs();inf();load();scrollTo({top:0})}else if(D.c){sec=+D.c;osec=Math.min(Math.max(sec,0),TS[cur].secs.length-1);if(S)aim();secs();draw()}else if(b.id==='pl'){play=!play;b.textContent=play?'Dừng':'Tự quay';if(play)tick()}else if(b.id==='nx'){kinh('doan');scrollTo(0,0)}else if(D.o&&!done){done=true;$$('[data-o]').forEach(q=>q.classList.toggle('ok',q.dataset.o===cur));if(D.o!==cur)b.classList.add('no');$('#rs').innerHTML=`<div class="say"><b class="t">${D.o===cur?'Đúng':'Chưa đúng'}: ${TN[cur]}</b><p>${TIP[cur]}</p></div>`}}}
 function michel(c){const g=c.getContext('2d'),W=c.width;for(let i=0;i<W;i++){const G=i/W*1650;const f=(l,w)=>{let s=0,n=0;for(let k=-2;k<=2;k++){const e=Math.exp(-k*k/2);s+=e*Math.pow(Math.sin(Math.PI*G/(l+k*w)),2);n+=e}return Math.round(255*Math.pow(s/n,.6))};g.fillStyle=`rgb(${f(630,14)},${f(545,14)},${f(450,12)})`;g.fillRect(i,0,1.5,42)}g.fillStyle='#fff';[1/3,2/3].forEach(p=>g.fillRect(p*W-1,0,2,42))}
 /* ---- Đá ---- */
 const clean=s=>s.replace(/\.$/,'');
@@ -653,9 +777,9 @@ const opts=(ans,all)=>shuf([ans,...shuf(all.filter(x=>x!==ans)).slice(0,3)]);
 function qq(){const q=Q.L[Q.i];if(!q)return qend();const N=Q.L.length;const head=`<p class="sm mut">Câu ${Q.i+1} / ${N}</p><div class="bar"><i style="width:${Q.i/N*100}%"></i></div>`;
 if(q.t==='m'){const[a,b]=q.ab.map(i=>M[i]);const ids=(scp==='all'?MIN:MIN.filter(m=>m.main)).map(m=>m.id);q.o=q.o||q.ab.map(x=>opts(x,ids.filter(y=>y===x||!q.ab.includes(y))));
 view.innerHTML=head+`<h1>Đây là hai khoáng vật gì? Mô tả và phân biệt.</h1><div class="two">${q.im.map((k,i)=>`<div><h3>Mẫu ${'AB'[i]}</h3><img ${img(k)} alt="Mẫu ${'AB'[i]}"></div>`).join('')}</div>
-<details><summary>Xem 3D của hai mẫu (gợi ý)</summary><div class="two"><div class="v3" id="g0"></div><div class="v3" id="g1"></div></div><div class="row"><button id="dd">Đập cả hai</button><button id="tt">Nhìn dọc trục</button></div></details>
+<details><summary>Xem 3D của hai mẫu (gợi ý)</summary><div class="two"><div class="v3" id="g0"></div><div class="v3" id="g1"></div></div><div class="row"><button id="dd">Đập cả hai</button><button id="tt">Mô hình góc cát khai</button></div></details>
 <h3>Thử mẫu</h3><div id="ts"></div><h3>Gọi tên</h3><div class="two">${q.o.map((o,i)=>`<select data-w="${i}" aria-label="Tên mẫu ${'AB'[i]}"><option value="">Mẫu ${'AB'[i]} là…</option>${o.map(x=>`<option value="${x}">${nm(M[x])}</option>`).join('')}</select>`).join('')}</div><p>Giờ nói to: mô tả mẫu A, mô tả mẫu B, rồi điểm khác nhau.</p><button class="pri full" id="rv">Nói xong, xem đáp án</button><div id="an"></div>`;
-tests($('#ts'),[a,b]);$('details').ontoggle=e=>{if(e.target.open){v3(0,$('#g0'),a.id);v3(1,$('#g1'),b.id)}};$('#dd').onclick=e=>{if(pool[0].fail)return;pool[0].toggle();e.target.textContent=pool[1].toggle()?'Ghép lại':'Đập cả hai'};$('#tt').onclick=()=>pool[0].fail||pool.forEach(v=>v.top());
+tests($('#ts'),[a,b]);let o3=false;$('details').ontoggle=e=>{if(e.target.open&&!o3){o3=true;pair3($('#g0'),$('#g1'),$('#dd'),$('#tt'),a,b)}};
 $('#rv').onclick=()=>{$$('[data-w]').forEach((s,i)=>{s.disabled=true;s.classList.add(s.value===q.ab[i]?'ok':'no')});$('#rv').remove();$('#an').innerHTML=`<div class="warn"><b>Mẫu A là ${lc(nm(a))}, mẫu B là ${lc(nm(b))}.</b> ${q.p[2]}</div>${sayBox('Mẫu A','Dạ thưa cô, '+a.say)}${sayBox('Mẫu B',uc(b.say))}${sayBox('Phân biệt',uc(q.p[3]))}`+grade(['Gọi đúng tên cả hai mẫu','Nêu độ cứng và cát khai của từng mẫu','Nói đúng điểm quyết định để phân biệt'],pk(q.p));gb(pk(q.p))}}
 else{const r=q.r;q.o=q.o||opts(r.id,ROCK.map(x=>x.id));view.innerHTML=head+`<h1>Mô tả lát mỏng này và gọi tên đá.</h1><div id="sco"></div><h3>Tên đá</h3><div class="two opts">${q.o.map(o=>`<button data-o="${o}">${R[o].vi}</button>`).join('')}</div><p>Giờ nói to theo khung: 1 nicol, 2 nicol, kiến trúc, cấu tạo, tên đá.</p><button class="pri full" id="rv">Nói xong, xem đáp án</button><div id="an"></div>`;scope($('#sco'),r,false);let ch=null;
 $$('[data-o]').forEach(b=>b.onclick=()=>{if(!$('#rv'))return;ch=b.dataset.o;$$('[data-o]').forEach(x=>x.classList.toggle('on',x===b))});
