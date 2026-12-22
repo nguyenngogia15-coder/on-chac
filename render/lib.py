@@ -198,15 +198,15 @@ def sat(k,root,specs,ex,mats,scalebevel=.01):
     for (loc,s,rot) in specs:
         bm=tomesh(GEO[k]['whole'],scale=s);L=Vector(loc);bm.transform(Matrix.Translation(L*(1+.55*ex))@rot);obj(bm,'sat',[mats[0],mats[0]],bevel=scalebevel*s*2,parent=root)
 def grains(root,ex,r,m):
-    pts=[];ax=Vector((1.25,.95,.85));s=.15
+    pts=[];ax=Vector((1.25,.95,.85));s=.112;hp=[(Vector([r.gauss(0,1) for _ in range(3)]).normalized(),r.uniform(.72,.98)) for _ in range(14)]
     for x in np.arange(-1.4,1.4,s):
         for y in np.arange(-1.1,1.1,s):
             for z in np.arange(-1,1,s):
                 p=Vector((x,y,z))+Vector([r.uniform(-.3,.3)*s for _ in range(3)]);q=(p.x/ax.x)**2+(p.y/ax.y)**2+(p.z/ax.z)**2
-                if q*(1+.45*noise.noise(p*1.1))<1:pts.append(p)
+                if q<1.5 and all(Vector((p.x/ax.x,p.y/ax.y,p.z/ax.z)).dot(n)<d+.05*noise.noise(p*2.5) for n,d in hp):pts.append(p)
     pl=[(Vector([r.uniform(-1,1) for _ in range(3)]).normalized(),r.uniform(-.2,.2)) for _ in range(3)]
     base=[]
-    for i in range(10):
+    for i in range(16):
         bm=bmesh.new();bmesh.ops.create_icosphere(bm,subdivisions=2,radius=s*.95)
         for _ in range(9):
             n=Vector([r.uniform(-1,1) for _ in range(3)]).normalized();d=s*r.uniform(.5,.78)
@@ -218,7 +218,7 @@ def grains(root,ex,r,m):
     ks=[tuple(p.dot(n)>d for n,d in pl) for p in pts]
     for p,k in zip(pts,ks):ce.setdefault(k,[]).append(p)
     for p,k in zip(pts,ks):
-        c=sum(ce[k],Vector())/len(ce[k]);o=link(bpy.data.objects.new('g',r.choice(base)));o.location=p+c*.7*ex;o.rotation_euler=[r.uniform(0,6) for _ in range(3)];o.scale=[r.uniform(.8,1.2)]*3;o.parent=root
+        c=sum(ce[k],Vector())/len(ce[k]);o=link(bpy.data.objects.new('g',r.choice(base)));o.location=p+c*1.2*ex;o.rotation_euler=[r.uniform(0,6) for _ in range(3)];o.scale=[r.uniform(.8,1.12)]*3;o.parent=root
 def lump(k,root,ex,r,mats):
     """khối đất (kaolinite) hoặc dạng thận (goethite), bổ bằng mặt phẳng"""
     bm=bmesh.new()
@@ -256,7 +256,11 @@ def specimen(k,ex=0,sats=True):
     r=random.Random(len(k)*31+ord(k[0]));root=link(bpy.data.objects.new('root',None));M=[mat(k),mat(k,True)]
     if P[k].get('sheet'):sheets(k,root,ex,r,M);return root
     if k=='olivine':
-        g=[mat(k) for _ in range(3)];grains(root,ex,r,g);return root
+        g=[]
+        for f in(.55,1,1,1.5):
+            q=mat(k);g.append(q)
+            for e in [n for n in q.node_tree.nodes if n.type=='VALTORGB'][0].color_ramp.elements:e.color=tuple(min(1,c*f) for c in e.color[:3])+(1,)
+        grains(root,ex,r,g);return root
     if k in('kaolinite','goethite'):lump(k,root,ex,r,M);return root
     G=GEO[k];kind=NOCUT.get(k)
     if ex==0:
