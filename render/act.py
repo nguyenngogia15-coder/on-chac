@@ -19,7 +19,8 @@ def slab(k):
     for v in bm.verts:
         t=max(0,.75-v.co.z);w=min(1,t*6);v.co+=v.normal*(.07*w)*noise.fractal(v.co*2.6,1,2,5)
         if w==0:v.co.z+=.012*noise.noise(v.co*2)
-    bm.transform(Matrix.Translation((0,0,-.75)));o=obj(bm,'slab',[mat(k,True)],bevel=0)
+    bm.transform(Matrix.Translation((0,0,-.75)));o=obj(bm,'slab',[mat(k,True),mat(k,True,False)],bevel=0)
+    for q in o.data.polygons:q.material_index=0 if q.normal.z>.8 else 1
     if k in('kaolinite',):[setattr(p,'use_smooth',True) for p in o.data.polygons]
     return o
 def mark(x0,x1,y,z,w,col,dens,groove=False):
@@ -108,7 +109,7 @@ if test in('vach','kinh'):
         t=f/(n-1);a=ease(t/.12);p=ease((t-.12)/.66);l=ease((t-.8)/.2);x=-1.25+2.5*p;y=-.25+.05*math.sin(x*2.1);A.location=off+Vector((x+.25*l,y+.25*l*1.2,(1-a)*.5+l*.75));lim.default_value=p if test=='vach' or h>=5.5 else 0
 elif test=='tay':
     studio(ground=-1.45,cam=(0,-5.6,3.6),look=(0,0,-.12),lens=60);slab(k);d=1 if h<2.4 else .3 if h<=2.7 else 0
-    c=P[k]['c'][-1];lim=mark(-.95,.75,-.2,.03,.13 if d==1 else .05,tuple(min(1,.45+.55*v) for v in c),d if d else 0)
+    c=P[k]['c'][-1];lim=mark(-.95,.75,-.2,.03,.13 if d==1 else .05,tuple(v*.42 for v in c) if min(c)>.55 or k in('galena','halite') else tuple(min(1,.45+.55*v) for v in c),(1 if d==1 else .6) if d else 0)
     F=finger();F.rotation_euler=Euler((0,-.62,.42));M=F.rotation_euler.to_matrix();tip=M@Vector((-.22,0,.28));cr=[]
     m=mat(k,True);R=random.Random(2)
     if d==1:

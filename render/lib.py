@@ -39,7 +39,7 @@ def studio(ground=-1.4,g=(.30,.32,.325),cam=(0,-7.2,3.1),look=(0,0,-.1),lens=62)
     return co
 # ---------- vật liệu ----------
 P={ # c1,c2 màu; r nhám; t trong; s sss; m kim loại; b gồ; ns cỡ vân
-'quartz':dict(c=[(.93,.95,.97),(1,1,1)],r=.03,t=1,ior=1.545,b=.05,ns=3,milk=.28),
+'quartz':dict(c=[(.93,.95,.97),(1,1,1)],r=.03,t=1,ior=1.545,b=.05,ns=3,milk=.13),
 'orthoclase':dict(c=[(.62,.27,.18),(.80,.45,.33),(.86,.62,.52)],r=.32,s=.12,b=.12,ns=5,perth=1),
 'plagioclase':dict(c=[(.50,.52,.54),(.74,.74,.72),(.86,.86,.84)],r=.24,s=.2,b=.08,ns=4,coat=.4,str=((0,1,0),70,.35)),
 'olivine':dict(c=[(.16,.26,.03),(.34,.46,.07),(.52,.60,.16)],r=.16,t=.55,ior=1.67,b=.12,ns=6),
@@ -63,8 +63,10 @@ P={ # c1,c2 màu; r nhám; t trong; s sss; m kim loại; b gồ; ns cỡ vân
 'magnetite':dict(c=[(.045,.047,.052),(.10,.105,.115)],r=.33,m=.85,b=.16,ns=7),
 'hematite':dict(c=[(.13,.14,.16),(.26,.28,.32),(.24,.13,.12)],r=.2,m=1,b=.08,ns=3),
 'goethite':dict(c=[(.03,.014,.006),(.085,.036,.012),(.26,.12,.03)],r=.3,b=.18,ns=5,coat=.25)}
-def mat(k,frac=False):
-    p=P[k];m,t,b=nmat(k+('_f' if frac else ''));N=t.nodes;L=t.links.new
+def mat(k,frac=False,bands=True):
+    p=dict(P[k])
+    if not bands:p.pop('str',None)
+    m,t,b=nmat(k+('_f' if frac else ''));N=t.nodes;L=t.links.new
     tc=N.new('ShaderNodeTexCoord');co=tc.outputs['Object']
     def noi(s,d=6,r=.6,dist=0):
         n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=s;n.inputs['Detail'].default_value=d;n.inputs['Roughness'].default_value=r;n.inputs['Distortion'].default_value=dist;L(co,n.inputs['Vector']);return n.outputs[0]
