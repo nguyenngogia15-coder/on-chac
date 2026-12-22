@@ -668,15 +668,16 @@ dahoa:{tp:'calcite, có thể có thêm dolomite',kt:'hạt biến tinh, các h�
 quartzite:{tp:'thạch anh, trên 80%',kt:'hạt biến tinh, ranh giới hạt răng cưa',vi:'gần như toàn thạch anh, các hạt cài răng cưa, không còn xi măng'}};
 // đáp án dạng ghi giấy
 const kt0=i=>RS[i].kt.replace(/^kiến trúc /,'');
-const paper=(t,L)=>`<div class="say pp"><b class="t">${t}</b>${L.map(l=>`<p>- <b>${l[0]}:</b> ${l[1]}.</p>`).join('')}</div>`;
-const wr=(r,t='Ghi vào giấy')=>paper(t,[['Tên đá',lc(r.vi)],['Khoáng vật chủ yếu',RS[r.id].tp],['Kiến trúc',kt0(r.id)]]);
-const wc=(i,t='Ghi vào giấy')=>{const c=CT[i];return paper(t,[['Tên đá',`${lc(R[i].vi)} (${c[1]})`],['Cấu tạo',`${lc(c[0]).replace(/, (hoặc|đôi khi) .*/,'')}. ${(c[4]||c[2].split('. ')[0]).replace(/\.$/,'')}`],['Kiến trúc',kt0(i)]])};
-// câu 3 + 4: hai mẫu, chỉ ghi các tính chất khác nhau
-const wp=(a,b,p,t='Ghi vào giấy')=>paper(t,[['Mẫu A',`${lc(nm(a))}, ${a.f}`],['Mẫu B',`${lc(nm(b))}, ${b.f}`],...[['Màu','mau'],['Vết vạch','vach'],['Độ cứng','ht'],['Cát khai','ck'],['Vết vỡ','vo'],['Đặc biệt','db']].filter(([,k])=>a[k]!==b[k]).map(([n,k])=>[n,`A ${lc(a[k])}; B ${lc(b[k])}`])])+(p?`<div class="warn"><b>Khác nhau rõ nhất.</b> ${p[2]}</div>`:'');
-const wm=m=>paper('Ghi vào giấy',[['Tên',`${lc(nm(m))}, ${m.f}`],['Màu',lc(m.mau)],['Vết vạch',lc(m.vach)],['Ánh',lc(m.anh)],['Độ cứng',m.ht],['Cát khai',lc(m.ck)],['Vết vỡ',lc(m.vo)],['Đặc biệt',lc(m.db)]]);
+const paper=(t,L)=>`<div class="say pp"><b class="t">${t}</b>${L.map(l=>`<p>- <b>${l[0]}:</b> ${l[1]}</p>`).join('')}</div>`;
+// dạng ý ngắn: người dùng chỉ cần ý, không cần câu đầy đủ
+const KS={gabbro:['plagioclase, pyroxene','hiển tinh, nửa tự hình, khảm'],diorite:['plagioclase, amphibole','hiển tinh, nửa tự hình'],granite:['thạch anh, orthoclase, plagioclase, biotite','hiển tinh, nửa tự hình'],basalt:['plagioclase, pyroxene, olivine, thuỷ tinh','porphyr, nền vi tinh – thuỷ tinh'],andesite:['plagioclase, amphibole','porphyr, nền vi tinh – thuỷ tinh'],rhyolite:['thạch anh, orthoclase, plagioclase','porphyr, nền vi tinh – ẩn tinh'],catket:['thạch anh, xi măng','cát (0,1 – 1 mm)'],botket:['thạch anh, feldspar, mica, nền sét','bột (0,01 – 0,1 mm)'],voisv:['calcite','sinh vật'],voitc:['calcite','trứng cá'],dahoa:['calcite','hạt biến tinh'],quartzite:['thạch anh','hạt biến tinh, răng cưa']};
+const KM={quartz:['không màu, trắng','7','không có','vỏ sò','không có vết vạch'],orthoclase:['hồng thịt','6','2 phương, 90°','không đều','không có vân sọc'],plagioclase:['trắng xám','6 – 6,5','2 phương, gần 90°','không đều','có vân sọc song song'],olivine:['xanh ô liu','6,5 – 7','không rõ','vỏ sò','dạng hạt'],pyroxene:['đen lục','5,5 – 6','2 phương, 87°/93°','không đều','ngắn mập, 8 cạnh'],hornblende:['đen','5 – 6','2 phương, 56°/124°','không đều','dài, 6 cạnh'],biotite:['đen nâu','2,5 – 3','1 phương, rất hoàn toàn','tách lá','lá mỏng, đàn hồi'],muscovite:['trắng bạc, trong','2 – 2,5','1 phương, rất hoàn toàn','tách lá','lá mỏng, đàn hồi'],calcite:['trắng, không màu','3','3 phương, xiên','hiếm thấy','sủi HCl mạnh'],dolomite:['trắng, hồng nhạt','3,5 – 4','3 phương, xiên','không đều','HCl yếu, bột mới sủi']};
+const km=m=>KM[m.id]||[lc(m.mau),m.ht,lc(m.ck),lc(m.vo),lc(m.db)],KN=['Màu','Độ cứng','Cát khai','Vết vỡ','Riêng'];
+const wr=(r,t='Ghi vào giấy')=>paper(t,[['Tên',lc(r.vi)],['Khoáng vật',KS[r.id][0]],['Kiến trúc',KS[r.id][1]]]);
+const wc=(i,t='Ghi vào giấy')=>paper(t,[['Tên',lc(R[i].vi)],['Cấu tạo',lc(CT[i][0]).replace(/, (hoặc|đôi khi) .*/,'')],['Kiến trúc',KS[i][1]]]);
+const wp=(a,b,p,t='Ghi vào giấy')=>{const x=km(a),y=km(b);return `<div class="say pp"><b class="t">${t}</b><table class="cmp"><thead><tr><th></th><th>${nm(a)}</th><th>${nm(b)}</th></tr></thead>${KN.map((n,i)=>x[i]===y[i]?'':`<tr><th>${n}</th><td>${x[i]}</td><td>${y[i]}</td></tr>`).join('')}</table></div>${p?`<div class="warn"><b>Khác nhau rõ nhất.</b> ${p[2]}</div>`:''}`};
+const wm=m=>paper('Ghi vào giấy',[['Tên',lc(nm(m))],...KN.map((n,i)=>[n,km(m)[i]])]);
 const dn=r=>/^(đá|cát|bột) /.test(lc(r.vi))?lc(r.vi):'đá '+lc(r.vi);
-const rshort=r=>{const s=RS[r.id];return `Dạ thưa cô, đây là lát mỏng ${dn(r)}, vì ${s.vi}. Thành phần khoáng vật chủ yếu là ${s.tp}. Đá có kiến trúc ${s.kt.replace(/^kiến trúc /,'')}.`};
-const three=r=>`<ol class="key"><li>Tên: ${lc(r.vi)}</li><li>Khoáng vật chủ yếu: ${RS[r.id].tp}</li><li>Kiến trúc: ${RS[r.id].kt.replace(/^kiến trúc /,'')}</li></ol>`;
 const KHOI='Các khoáng vật phân bố đều, lấp đầy đá, không xếp theo hướng nào, không phân lớp, không có lỗ hổng.';
 // cấu tạo của từng đá, xếp theo kiểu
 const CT={
@@ -692,7 +693,6 @@ voisv:['Khối','đá trầm tích sinh hoá','Đá đặc, đồng nhất, có 
 voitc:['Trứng cá','đá trầm tích hoá học','Đá gồm rất nhiều hạt tròn nhỏ như trứng cá, trong mỗi hạt có vòng đồng tâm.','calcite bám dần quanh một nhân khi hạt bị sóng lăn qua lại'],
 dahoa:['Khối','đá biến chất từ đá vôi','Các hạt calcite khít nhau, phân bố đều, không định hướng.','đá vôi tái kết tinh do nhiệt'],
 quartzite:['Khối','đá biến chất từ cát kết thạch anh','Các hạt thạch anh cài chặt vào nhau, phân bố đều, không định hướng.','cát kết thạch anh tái kết tinh']};
-const csay=i=>{const c=CT[i];return `Dạ thưa cô, em chọn ${dn(R[i])}, là ${c[1]}. Đá có cấu tạo ${lc(c[0]).replace(/, (hoặc|đôi khi) .*/,'')}. ${(c[4]||c[2].split('. ')[0]).replace(/\.$/,'')}. Đá có kiến trúc ${RS[i].kt.replace(/^kiến trúc /,'')}. Lý do là ${c[3]}.`};
 function ct(id){const pick=R[id]?id:null;
 view.innerHTML=`<a class="back" href="#hoc">Về trang Học</a><h1>Câu 5 + 6: tự chọn một đá</h1><p>Câu này ghi vào giấy. Ghi cả cấu tạo và kiến trúc cho chắc. Thuộc gabbro, để granite dự phòng.</p>
 <h2>Học tủ: gabbro</h2>${wc('gabbro')}
@@ -700,7 +700,7 @@ view.innerHTML=`<a class="back" href="#hoc">Về trang Học</a><h1>Câu 5 + 6: 
 <h2>Nếu cô hỏi lại từ</h2><table><tr><th>Khối</th><td>Khoáng vật phân bố đều, không xếp theo hướng nào, không có lỗ hổng.</td></tr><tr><th>Hiển tinh</th><td>Hạt lớn, nhìn được bằng mắt thường, do magma nguội chậm.</td></tr><tr><th>Nửa tự hình</th><td>Hạt chỉ có một phần mặt tinh thể hoàn chỉnh.</td></tr><tr><th>Khảm</th><td>Các tinh thể plagioclase nằm gắn trong một tinh thể pyroxene lớn hơn.</td></tr></table>
 <h2>Dự phòng: granite</h2><p>Giống gabbro ở cấu tạo khối, hiển tinh, nửa tự hình. Khác ở chỗ sáng màu, có thạch anh.</p>${wc('granite')}
 <div class="warn"><b>Đừng lẫn.</b> Cấu tạo là cách các phần sắp xếp trong đá: khối, lỗ hổng, dòng chảy, phân lớp. Kiến trúc là cỡ hạt, hình dạng hạt: hiển tinh, porphyr.</div>
-<h2>Cả 12 đá</h2><table>${ROCK.map(r=>`<tr><th><a href="#ct/${r.id}">${r.vi}</a></th><td><b>Cấu tạo:</b> ${lc(CT[r.id][0])}.<br><b>Kiến trúc:</b> ${RS[r.id].kt.replace(/^kiến trúc /,'')}.</td></tr>`).join('')}</table>
+<h2>Cả 12 đá</h2><table>${ROCK.map(r=>`<tr><th><a href="#ct/${r.id}">${r.vi}</a></th><td><b>Cấu tạo:</b> ${lc(CT[r.id][0])}<br><b>Kiến trúc:</b> ${KS[r.id][1]}</td></tr>`).join('')}</table>
 ${pick?`<div id="pk"><h2>${R[pick].vi}</h2>${wc(pick)}</div>`:''}<div class="row"><button class="pri" data-go="tt">Tiếp: câu 10, dùng kính</button></div>`;view.onclick=go;if(pick)setTimeout(()=>$('#pk')&&$('#pk').scrollIntoView(),30)}
 /* ---- Câu 10: thao tác kính ---- */
 const OPS=[
@@ -832,7 +832,7 @@ function da(id){if(R[id])return dad(R[id]);view.innerHTML=`<h1>Đá dưới kín
 <table class="mg"><thead><tr><th>Khoáng vật chính</th><th>Xâm nhập</th><th>Phun trào</th></tr></thead><tr><td>Thạch anh, orthoclase, plagioclase (acid)</td><td><a href="#da/granite">Granite</a></td><td><a href="#da/rhyolite">Rhyolite</a></td></tr><tr><td>Plagioclase, amphibole (trung tính)</td><td><a href="#da/diorite">Diorite</a></td><td><a href="#da/andesite">Andesite</a></td></tr><tr><td>Plagioclase, pyroxene (mafic)</td><td><a href="#da/gabbro">Gabbro</a></td><td><a href="#da/basalt">Basalt</a></td></tr></table>
 <h3>Đá không phải magma</h3><p>Hạt vụn có xi măng: cát kết, hạt mịn hơn là bột kết. Vỏ sinh vật: đá vôi sinh vật. Hạt tròn đồng tâm: đá vôi trứng cá. Toàn calcite khít nhau: đá hoa. Toàn thạch anh răng cưa khít nhau: quartzite.</p>
 <h2>12 lát mỏng</h2><div class="grid">${ROCK.map(r=>`<button class="mc r" data-go="da/${r.id}"><img ${rk(r.x??r.p)} alt="${r.vi}" loading="lazy"><span>${r.vi}<em>${r.flag}</em></span></button>`).join('')}</div>
-<h2>Bảng học thuộc để ghi giấy</h2><table>${ROCK.map(r=>`<tr><th><a href="#da/${r.id}">${r.vi}</a></th><td><b>Khoáng vật:</b> ${RS[r.id].tp}.<br><b>Kiến trúc:</b> ${kt0(r.id)}.</td></tr>`).join('')}</table>
+<h2>Bảng học thuộc để ghi giấy</h2><table>${ROCK.map(r=>`<tr><th><a href="#da/${r.id}">${r.vi}</a></th><td><b>Khoáng vật:</b> ${KS[r.id][0]}<br><b>Kiến trúc:</b> ${KS[r.id][1]}</td></tr>`).join('')}</table>
 <h2>Cặp đá dễ nhầm</h2><table>${RP.map(p=>`<tr><th style="width:36%">${R[p[0]].vi} và ${lc(R[p[1]].vi)}</th><td>${p[2]}</td></tr>`).join('')}</table>`;view.onclick=go}
 function scope(el,r,sp){let x=false,cur=null;const S=SPOTS[r.x]||SPOTS[r.p]||{},on=SPOTS[r.x]?true:false,ks=Object.keys(S).filter(k=>r.sp&&r.sp[k]);
 el.innerHTML=`${r.x!=null?`<div class="seg"><button data-n="0">1 nicol</button><button data-n="1">2 nicol</button></div>`:''}<div class="scope"><img alt="Ảnh lát mỏng"><div class="ps"></div></div>${sp&&ks.length?'<p class="out" id="sx">Chuyển sang 2 nicol, chạm một số và tự đoán khoáng vật.</p>':''}`;
